@@ -33,7 +33,7 @@ Tests run inside a real Salesforce org via the browser, not Node/Jest/etc.
 
 1. Set up a Developer Edition org: deploy `test/` metadata (`sf deploy metadata -d test/ -o [org-alias]`), set user language to English, enable "Allow users to relate a contact to multiple accounts", ensure no namespace prefix, assign the `SfInspector` permission set.
 2. Navigate to `chrome-extension://<id>/test-framework.html?host=<org-domain>` (replace the filename of any extension page with `test-framework.html`).
-3. `test-framework.js` (`addon/test-framework.js`) auto-runs every suite registered in its `availableTests` map (currently `popupTest`, `csvParseTest`, `dataImportTest`, `dataExportTest`, `flowAnalyzeTest`, from the sibling `*-test.js` files) unless a `?test=`/`?tests=` query param names a subset. Watch the browser devtools console for failures; success prints "Salesforce Inspector unit test finished successfully".
+3. `test-framework.js` (`addon/test-framework.js`) auto-runs every suite registered in its `availableTests` map (currently `popupTest`, `csvParseTest`, `dataImportTest`, `dataExportTest`, `flowAnalyzeTest`, from the sibling `*-test.js` files) unless a `?test=`/`?tests=` query param names a subset. Watch the browser devtools console for failures; success prints "Forge Inspector unit test finished successfully".
 4. `*-test.js` files are stripped out of release builds (see filter in `scripts/release-build.js`) — they only ship in dev builds.
 
 When adding a feature, add/extend the matching `<feature>-test.js` file and register it in `test-framework.js`'s `availableTests` map if it's a new suite.

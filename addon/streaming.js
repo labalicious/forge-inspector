@@ -541,8 +541,8 @@ class Monitor extends React.Component {
                 )
               )
             ),
-            h("input", {type: "datetime-local", title: "Start date", value: model.startDate, className: "slds-input slds-m-right_x-small",onChange: this.onStartDateInput}),
-            h("input", {type: "datetime-local", title: "End date", value: model.endDate, className: "slds-input slds-m-right_x-small",onChange: this.onEndDateInput}),
+            h("input", {type: "datetime-local", title: "Start date", value: model.startDate, className: "slds-input slds-m-right_x-small", onChange: this.onStartDateInput}),
+            h("input", {type: "datetime-local", title: "End date", value: model.endDate, className: "slds-input slds-m-right_x-small", onChange: this.onEndDateInput}),
           )
         ),
       ),
@@ -568,16 +568,16 @@ class Graphic extends React.Component {
     if (!node.timestamp) return;
     let dt = new Date();
     dt.setTime(node.timestamp);
-    let isoDate = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().substring(0,16);
-    dt.setMinutes(dt.getMinutes()+1);
-    let endDate = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().substring(0,16);
+    let isoDate = new Date(dt.getTime() - (dt.getTimezoneOffset() * 60000)).toISOString().substring(0, 16);
+    dt.setMinutes(dt.getMinutes() + 1);
+    let endDate = new Date(dt.getTime() - (dt.getTimezoneOffset() * 60000)).toISOString().substring(0, 16);
     model.setStartDate(isoDate);
     model.setEndDate(endDate);
     model.selectTab(1);
     model.didUpdate();
     model.events.updateVisibility();
     model.updatedExportedData();
-    
+
   }
   toMark(record) {
     let createdDate = record?.data?.event?.createdDate || (new Date()).toISOString();
@@ -592,7 +592,7 @@ class Graphic extends React.Component {
   render() {
     let {model} = this.props;
     let marks = model.events.records.map(r => this.toMark(r));
-    
+
     let root = marks.reduce((acc, mark) => {
       if (acc.start === null || mark.timestamp < acc.start) {
         acc.start = mark.timestamp;
@@ -601,7 +601,7 @@ class Graphic extends React.Component {
         acc.end = mark.timestamp;
       }
       return acc;
-    }, {start: null, end: null, children: [], type:"root", name: "Events", duration: 0});
+    }, {start: null, end: null, children: [], type: "root", name: "Events", duration: 0});
     if (root.start !== null && root.end !== null) {
       root.duration = root.end - root.start + 50000;
     }

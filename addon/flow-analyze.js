@@ -490,7 +490,7 @@ export class Model {
 
   findHardcodedUrls(metadata) {
     const urls = [];
-    const urlPattern = /https?:\/\/[^\/]+(\.salesforce\.com|\.cloudforce\.com|\.salesforce\.mil|\.cloudforce\.mil|\.sfcrmproducts\.cn|\.force\.com|\.salesforce-setup\.com|\.visualforce\.com|\.sfcrmapps\.cn|\.force\.mil|\.visualforce\.mil|\.crmforce\.mil)/gi;
+    const urlPattern = /https?:\/\/[^/]+(\.salesforce\.com|\.cloudforce\.com|\.salesforce\.mil|\.cloudforce\.mil|\.sfcrmproducts\.cn|\.force\.com|\.salesforce-setup\.com|\.visualforce\.com|\.sfcrmapps\.cn|\.force\.mil|\.visualforce\.mil|\.crmforce\.mil)/gi;
 
     const searchUrls = (obj, path = "") => {
       if (typeof obj === "string") {

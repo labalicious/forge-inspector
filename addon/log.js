@@ -1064,13 +1064,13 @@ class WFNode extends LogNode {
     this.icon = "flow";
     this.fieldUpdates = [];
   }
-  setCriteria(l, logParser) { //WF_CRITERIA_BEGIN|[ObjectName: RecordName RecordID]|WorkflowRuleName|WorkflowRuleNameID
+  setCriteria(l) { //WF_CRITERIA_BEGIN|[ObjectName: RecordName RecordID]|WorkflowRuleName|WorkflowRuleNameID
     this.criteria = l.slice(2).join("|");
   }
-  setFormula(l, logParser) { //WF_FORMULA (multi line)
+  setFormula(l) { //WF_FORMULA (multi line)
     this.formula = l.slice(2).join("|");
   }
-  addFieldUpdate(l, logParser) { //WF_FIELD_UPDATE|[ObjectName Record Name RecordID]|WorkflowRuleName|WorkflowRuleNameID
+  addFieldUpdate(l) { //WF_FIELD_UPDATE|[ObjectName Record Name RecordID]|WorkflowRuleName|WorkflowRuleNameID
     this.fieldUpdates.push(l.slice(2).join("|"));
   }
 }
@@ -2188,7 +2188,7 @@ class LogViewer extends React.Component {
     //model.logviewScrollLog();
   }
 
-  renderNode(txtNode, i) {
+  renderNode(txtNode) {
     let {keywordColor, keywordCaseSensitive, model} = this.props;
     let remaining = txtNode.value;
 
