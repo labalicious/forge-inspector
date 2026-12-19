@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Salesforce Inspector Advanced is a Chrome/Firefox browser extension (fork of Salesforce Inspector Reloaded) that adds a metadata/productivity layer on top of the standard Salesforce UI: SOQL/SOSL data export, data import, Apex runner, log viewer/profiler, streaming/platform event monitor, flow analyzer, metadata retrieve, dependency viewer, org analyzer, etc.
+Forge Inspector is a Chrome/Firefox browser extension (fork of Salesforce Inspector Reloaded) that adds a metadata/productivity layer on top of the standard Salesforce UI: SOQL/SOSL data export, data import, Apex runner, log viewer/profiler, streaming/platform event monitor, flow analyzer, metadata retrieve, dependency viewer, org analyzer, etc.
 
 All extension source lives in `addon/` as **plain, unbundled JS/HTML/CSS** — there is no bundler, no JSX compilation step, and no framework beyond React loaded via `<script>` tags (`react.js`/`react-dom.js`, `.min.js` for release). UI code calls `React.createElement` directly (no JSX). Most feature modules are ES modules imported with `import`/`export` (`type="module"` in HTML/manifest); a few files that can't be modules (content scripts, background page, the React UMD bundles) are listed as exceptions in `.eslintrc.js`.
 

@@ -538,7 +538,7 @@ class Model {
     } catch (err) {
       if (err.name == "Unauthorized") {
         // Usually an expired OAuth token (External Client App), which getSession reuses without checking it
-        throw new Error(`The session of ${host} has expired (${err.message}). Open Salesforce Inspector on this org to log in again, then try again.`);
+        throw new Error(`The session of ${host} has expired (${err.message}). Open Forge Inspector on this org to log in again, then try again.`);
       }
       throw err;
     }
