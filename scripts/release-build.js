@@ -1,5 +1,5 @@
 /* eslint-env node */
-// This script makes Release builds of Salesforce Inspector.
+// This script makes Release builds of Forge Inspector.
 // Dev builds use a different method.
 // This script must be run through "npm run" so the PATH includes NPM dependencies.
 "use strict";
@@ -58,7 +58,10 @@ if (process.env.ENVIRONMENT_TYPE == "BETA") {
   });
 }
 
-zipdir(`target/${browser}/dist`, {saveTo: process.env.ZIP_FILE_NAME || `target/${browser}/${browser}-release-build.zip`}, err => {
+let builtManifest = JSON.parse(fs.readFileSync(`${target}/manifest.json`, "utf8"));
+let zipFileName = process.env.ZIP_FILE_NAME || `target/${browser}/forge-inspector-${browser}-${builtManifest.version}.zip`;
+
+zipdir(`target/${browser}/dist`, {saveTo: zipFileName}, err => {
   if (err) {
     process.exitCode = 1;
     console.error(err);
