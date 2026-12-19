@@ -4,12 +4,12 @@
 
 ### Blank popup
 
-You've just installed Salesforce Inspector Advanced and ... the popup is blank 😥
+You've just installed Forge Inspector and ... the popup is blank 😥
 Make sure that third party cookies are enabled in your browser:
 
 ![image](screenshots/allow_cookie.png?raw=true)
 
-### Salesforce Inspector Advanced is not working anymore
+### Forge Inspector is not working anymore
 
 One of the cause can be a domain update (Hyperforce migration, MyDomain change ...).
 What you need to do is to delete the sid cookie (and website associated cookies if sid did not worked).

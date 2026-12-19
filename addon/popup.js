@@ -680,7 +680,7 @@ class App extends React.PureComponent {
             h("div", {className: "slds-page-header__col-title"},
               h("div", {className: "slds-media"},
                 h("div", {className: "slds-media__figure popup-media__figure"},
-                  h("span", {className: "popup-icon_container", title: "Close Salesforce Inspector Advanced"},
+                  h("span", {className: "popup-icon_container", title: "Close Forge Inspector"},
                     h("svg", {className: "slds-icon popup-header__icon", viewBox: "0 0 24 24", onClick: closePopup},
                       h("path", {
                         d: `
@@ -698,7 +698,7 @@ class App extends React.PureComponent {
                 h("div", {className: "slds-media__body"},
                   h("div", {className: "popup-header__name-title"},
                     h("h1", {},
-                      h("span", {className: "popup-header__title popup-title slds-truncate", title: "Salesforce Inspector Advanced"}, "Salesforce Inspector Advanced")
+                      h("span", {className: "popup-header__title popup-title slds-truncate", title: "Forge Inspector"}, "Forge Inspector")
                     )
                   )
                 )

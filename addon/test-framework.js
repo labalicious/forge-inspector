@@ -146,10 +146,10 @@ addEventListener("load", () => {
       }
 
       test.assert(!seenError, "Expected no error");
-      console.log("Salesforce Inspector unit test finished successfully");
-      window.result.textContent = "Salesforce Inspector unit test finished successfully";
+      console.log("Forge Inspector unit test finished successfully");
+      window.result.textContent = "Forge Inspector unit test finished successfully";
       window.result.style.background = "green";
-      window.page.src = "data:text/plain,Salesforce Inspector unit test finished successfully";
+      window.page.src = "data:text/plain,Forge Inspector unit test finished successfully";
     } catch (e) {
       console.error("error", e);
       window.result.textContent = "Error: " + e;

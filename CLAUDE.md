@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Salesforce Inspector Advanced is a Chrome/Firefox browser extension (fork of Salesforce Inspector Reloaded) that adds a metadata/productivity layer on top of the standard Salesforce UI: SOQL/SOSL data export, data import, Apex runner, log viewer/profiler, streaming/platform event monitor, flow analyzer, metadata retrieve, dependency viewer, org analyzer, etc.
+Forge Inspector is a Chrome/Firefox browser extension (fork of Salesforce Inspector Reloaded) that adds a metadata/productivity layer on top of the standard Salesforce UI: SOQL/SOSL data export, data import, Apex runner, log viewer/profiler, streaming/platform event monitor, flow analyzer, metadata retrieve, dependency viewer, org analyzer, etc.
 
 All extension source lives in `addon/` as **plain, unbundled JS/HTML/CSS** — there is no bundler, no JSX compilation step, and no framework beyond React loaded via `<script>` tags (`react.js`/`react-dom.js`, `.min.js` for release). UI code calls `React.createElement` directly (no JSX). Most feature modules are ES modules imported with `import`/`export` (`type="module"` in HTML/manifest); a few files that can't be modules (content scripts, background page, the React UMD bundles) are listed as exceptions in `.eslintrc.js`.
 
@@ -33,7 +33,7 @@ Tests run inside a real Salesforce org via the browser, not Node/Jest/etc.
 
 1. Set up a Developer Edition org: deploy `test/` metadata (`sf deploy metadata -d test/ -o [org-alias]`), set user language to English, enable "Allow users to relate a contact to multiple accounts", ensure no namespace prefix, assign the `SfInspector` permission set.
 2. Navigate to `chrome-extension://<id>/test-framework.html?host=<org-domain>` (replace the filename of any extension page with `test-framework.html`).
-3. `test-framework.js` (`addon/test-framework.js`) auto-runs every suite registered in its `availableTests` map (currently `popupTest`, `csvParseTest`, `dataImportTest`, `dataExportTest`, `flowAnalyzeTest`, from the sibling `*-test.js` files) unless a `?test=`/`?tests=` query param names a subset. Watch the browser devtools console for failures; success prints "Salesforce Inspector unit test finished successfully".
+3. `test-framework.js` (`addon/test-framework.js`) auto-runs every suite registered in its `availableTests` map (currently `popupTest`, `csvParseTest`, `dataImportTest`, `dataExportTest`, `flowAnalyzeTest`, from the sibling `*-test.js` files) unless a `?test=`/`?tests=` query param names a subset. Watch the browser devtools console for failures; success prints "Forge Inspector unit test finished successfully".
 4. `*-test.js` files are stripped out of release builds (see filter in `scripts/release-build.js`) — they only ship in dev builds.
 
 When adding a feature, add/extend the matching `<feature>-test.js` file and register it in `test-framework.js`'s `availableTests` map if it's a new suite.

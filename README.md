@@ -1,6 +1,6 @@
 <img src="https://github.com/dufoli/Salesforce-Inspector-Advanced/blob/master/addon/icon128.png?raw=true" align="right">
 
-# Salesforce Inspector Advanced
+# Forge Inspector
 
 ![GitHub release](https://img.shields.io/github/v/release/dufoli/Salesforce-Inspector-Advanced?sort=semver)
 [![Chrome Web Store Installs](https://img.shields.io/chrome-web-store/users/dbfimaflmomgldabcphgolbeoamjogji)](https://chromewebstore.google.com/detail/salesforce-inspector-adva/dbfimaflmomgldabcphgolbeoamjogji)
@@ -9,9 +9,7 @@
 [![GitHub contributors](https://img.shields.io/github/contributors/dufoli/Salesforce-Inspector-Advanced.svg)](https://github.com/dufoli/Salesforce-Inspector-Advanced/graphs/contributors/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-Chrome and Firefox extension that adds a metadata layer on top of the standard Salesforce UI to improve the productivity and joy of Salesforce configuration, development, and integration work.
-
-Salesforce Inspector Advanced is a fork of [Salesforce Inspector Reloaded](https://github.com/tprouvot/Salesforce-Inspector-reloaded), itself a fork of the original [Salesforce Inspector](https://github.com/sorenkrabbe/Chrome-Salesforce-inspector) by Søren Krabbe. It takes a different direction: replace the Developer Console for day-to-day work (real code editor, Apex runner, log profiler, SOSL), go further on data tools (export, import, inspect, transfer to sandbox) and add analysis tools for orgs and flows — while staying a manual, ad-hoc tool (see [Design Principles](#design-principles)).
+Forge Inspector is a Chrome and Firefox extension that adds a metadata layer on top of the standard Salesforce UI to improve the productivity and joy of Salesforce configuration, development, and integration work. It replaces the Developer Console for day-to-day work (real code editor, Apex runner, log profiler, SOSL), goes further on data tools (export, import, inspect, transfer to sandbox) and adds analysis tools for orgs and flows — while staying a manual, ad-hoc tool (see [Design Principles](#design-principles)).
 
 ## Demo
 
@@ -21,7 +19,7 @@ Click a preview to play the video.
 |---|---|
 | https://github.com/user-attachments/assets/30932339-339f-44e9-a7a1-0762e341d90f | https://github.com/user-attachments/assets/37de7826-3bd1-46fe-b87d-ab614c281ac0 |
 
-- [Salesforce Inspector Advanced](#salesforce-inspector-advanced)
+- [Forge Inspector](#forge-inspector)
   - [Demo](#demo)
   - [Features](#features)
   - [Documentation](#documentation)
@@ -38,6 +36,7 @@ Click a preview to play the video.
     - [Linting](#linting)
   - [Design Principles](#design-principles)
   - [About](#about)
+  - [Credits](#credits)
   - [License](#license)
 
 ## Features
@@ -157,7 +156,7 @@ Contributions are welcome!
    4. Ensure the org has no _namespace prefix_ (Setup → Package Manager).
    5. Assign Permission Set `SfInspector` to your user.
 2. Navigate to one of the extension pages and replace the file name with `test-framework.html`, for example `chrome-extension://example/test-framework.html?host=example.my.salesforce.com`.
-3. Wait until "Salesforce Inspector unit test finished successfully" is shown.
+3. Wait until "Forge Inspector unit test finished successfully" is shown.
 4. If the test fails, open your browser's developer tools console to see error messages.
 
 ### Linting
@@ -198,6 +197,10 @@ By Olivier Dufour, forked from [Thomas Prouvot](https://github.com/tprouvot/Sale
 <!-- prettier-ignore-end -->
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
+
+## Credits
+
+Forge Inspector is a fork of [Salesforce Inspector Advanced](https://github.com/dufoli/Salesforce-Inspector-Advanced) by dufoli and the original [Salesforce Inspector](https://github.com/sorenkrabbe/Chrome-Salesforce-inspector) by Søren Krabbe. It is a fork under the MIT license.
 
 ## License
 

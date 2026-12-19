@@ -1,6 +1,6 @@
 # Welcome
 
-Thank you for installing **Salesforce Inspector Advanced**, a Chrome extension that helps you inspect, analyze, and optimize your Salesforce data and metadata.
+Thank you for installing **Forge Inspector**, a Chrome extension that helps you inspect, analyze, and optimize your Salesforce data and metadata.
 
 With this extension, you can:
 
@@ -11,11 +11,11 @@ With this extension, you can:
 - Run SOQL queries to query data and metadata from Salesforce.
 - Generate REST API requests from Explore API.
 
-You can enable the extension by clicking on the **Salesforce Inspector Advanced** icon in the toolbar, or by pressing `Ctrl+Shift+I` (Windows) / `Ctrl+Option+I` (Mac) on your keyboard.
+You can enable the extension by clicking on the **Forge Inspector** icon in the toolbar, or by pressing `Ctrl+Shift+I` (Windows) / `Ctrl+Option+I` (Mac) on your keyboard.
 
 For more information, please read this the [documentation page](https://dufoli.github.io/Salesforce-Inspector-Advanced/).
 
-We hope you will enjoy using **Salesforce Inspector Advanced** and find it useful for your Salesforce development and administration tasks. If you have any feedback, questions, or issues, please feel free to [open an issue](https://github.com/dufoli/Salesforce-Inspector-Advanced/issues) on GitHub.
+We hope you will enjoy using **Forge Inspector** and find it useful for your Salesforce development and administration tasks. If you have any feedback, questions, or issues, please feel free to [open an issue](https://github.com/dufoli/Salesforce-Inspector-Advanced/issues) on GitHub.
 
 Happy inspecting! 😊
 

@@ -54,14 +54,14 @@ function attachFormulaToggle(sfHost, textarea, enabled) {
   // SLDS-like checkbox toggle; SLDS isn't loaded on classic setup pages, hence own insext- classes.
   let toggle = document.createElement("label");
   toggle.className = "insext-formula-toggle";
-  toggle.title = "Salesforce Inspector Advanced: syntax highlighting and autocomplete (Ctrl+Space)";
+  toggle.title = "Forge Inspector: syntax highlighting and autocomplete (Ctrl+Space)";
   let checkbox = document.createElement("input");
   checkbox.type = "checkbox";
   let faux = document.createElement("span");
   faux.className = "insext-formula-toggle-faux";
   let label = document.createElement("span");
   label.className = "insext-formula-toggle-label";
-  label.textContent = "Salesforce Inspector Advanced Editor";
+  label.textContent = "Forge Inspector Editor";
   toggle.append(checkbox, faux, label);
   textarea.parentNode.insertBefore(toggle, textarea);
 
@@ -93,7 +93,7 @@ function attachFormulaToggle(sfHost, textarea, enabled) {
         continue;
       }
       if (foreignHides >= MAX_FOREIGN_EDITOR_HIDES) {
-        console.warn("Salesforce Inspector Advanced: another formula editor keeps being re-added, giving up hiding it", el);
+        console.warn("Forge Inspector: another formula editor keeps being re-added, giving up hiding it", el);
         foreignObserver.disconnect();
         return;
       }

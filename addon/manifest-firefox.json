@@ -1,19 +1,19 @@
 {
-  "name": "Salesforce Inspector Advanced",
+  "name": "Forge Inspector",
   "description": "Productivity tools for Salesforce administrators and developers to inspect data and metadata directly from the Salesforce UI.",
-  "version": "1.43",
-  "version_name": "1.43",
+  "version": "1.0.0",
+  "version_name": "1.0.0",
   "icons": {
     "128": "icon128.png"
   },
   "applications": {
     "gecko": {
-      "id": "salesforceinspector@advanced",
+      "id": "forge-inspector@theforgelabs.ai",
       "strict_min_version": "60.0"
     }
   },
   "browser_action": {
-    "default_title": "Salesforce Inspector Advanced - Orgs",
+    "default_title": "Forge Inspector - Orgs",
     "default_popup": "org-launcher.html"
   },
   "permissions": [

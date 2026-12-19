@@ -275,7 +275,7 @@ To create the "SF Inspector Advanced" external client app:
 
    ![Generate Token](screenshots/generateAccessToken.png)
 
-## Migrate saved queries from legacy extension to Salesforce Inspector Advanced
+## Migrate saved queries from legacy extension to Forge Inspector
 
 1. Open data export page on legacy extension
    ![Right click on data export and Inspect](assets/images/how-to/inspect-legacy.png)
@@ -497,19 +497,19 @@ Open it from the popup ("Download Metadata" button, shortcut `d`). The page is n
 
 A standalone tool for writing and cleaning up Salesforce formulas: syntax highlighting, line numbers, autocompletion of field names, objects and formula functions, and real-time error checks.
 
-- Open it from the **Salesforce Inspector Advanced Editor** toggle on the Setup page of a formula field or a validation rule (see below); it is no longer in the popup toolbar.
+- Open it from the **Forge Inspector Editor** toggle on the Setup page of a formula field or a validation rule (see below); it is no longer in the popup toolbar.
 - Pick an object at the top of the page to get field autocompletion (including relationship fields, e.g. typing `Owner.` suggests `User` fields) in addition to function/operator suggestions. Press `Ctrl+Space` to bring up suggestions.
 - The **Problems** panel below the editor lists client-side issues found as you type: unclosed/unmatched parentheses, unterminated strings, missing or misplaced commas, and function argument count mismatches. Click a problem to jump to its location in the editor. This is a local, best-effort check that complements — it does not call or replace — Salesforce's own "Check Syntax" button in Setup.
 - Click **Format** to pretty-print a nested formula (line breaks and indentation for deeply nested function calls); `Ctrl+Z` undoes it like any other edit.
 - Click **Copy result** to copy the current formula to the clipboard, ready to paste into the formula field/validation rule/flow you're editing in Salesforce Setup.
 
-### Salesforce Inspector Advanced Editor directly in Setup
+### Forge Inspector Editor directly in Setup
 
 You can use the Formula Helper editor directly on the Setup page of a formula field or a validation rule, without copying and pasting.
 
 ![Formula editor in Setup](screenshots/formula_inplace_editor.png)
 
-- A **Salesforce Inspector Advanced Editor** toggle is shown above the native formula textarea. Switch it on to replace the textarea with the Formula Helper editor; switch it off to go back to the native textarea. The toggle is off by default and its state is remembered for the next formula pages.
+- A **Forge Inspector Editor** toggle is shown above the native formula textarea. Switch it on to replace the textarea with the Formula Helper editor; switch it off to go back to the native textarea. The toggle is off by default and its state is remembered for the next formula pages.
 - **Object**: the object of the formula is detected from the page when possible (`Contact` in the screenshot); otherwise type it in this field. It drives the field autocompletion: fields, and lookup relationships (e.g. `Account` next to `AccountId`). Picking a relationship inserts `Account.` and lists the fields of the related object, to build `Account.Name`.
 - **Autocompletion**: functions (marked with `Σ`), operators and fields are suggested as you type, or with `Ctrl+Space` depending on the editor suggestions option.
 - **Problems** panel: errors are listed as you type, with their line and column, e.g. a missing argument before `)` or `IF() expects 3 argument(s), got 2` for an incomplete `IF(ISBLANK(Account.Name), )`. Click a problem to jump to it.
