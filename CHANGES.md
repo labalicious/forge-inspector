@@ -1,6 +1,7 @@
 # Release Notes
 ## Version 1.0.0
 
+- Privacy: network and permissions audit in docs/network-and-permissions.md; PRIVACY.md rewritten for Forge Inspector
 - Font: Salesforce Sans is removed; the UI uses the system font stack (-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif)
 - Icons: SLDS icons are shipped unmodified; recolored or edited copies were restored or replaced with Lucide; THIRD-PARTY-NOTICES.txt lists the icon inventory
 - Popup: the External Client App setup wizard opens when the person asks for it ("Secure with External Client App"), at once, and is not forced when no client id is saved
