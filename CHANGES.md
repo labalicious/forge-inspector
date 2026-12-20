@@ -1,6 +1,7 @@
 # Release Notes
 ## Version 1.0.0
 
+- Security: the background page calls only the OpenAI, Mistral, and Anthropic URLs the AI assistant uses; any other AI endpoint is refused, and a redirect from an allowed URL fails instead of being followed
 - Privacy: network and permissions audit in docs/network-and-permissions.md; PRIVACY.md rewritten for Forge Inspector
 - Font: Salesforce Sans is removed; the UI uses the system font stack (-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif)
 - Icons: SLDS icons are shipped unmodified; recolored or edited copies were restored or replaced with Lucide; THIRD-PARTY-NOTICES.txt lists the icon inventory

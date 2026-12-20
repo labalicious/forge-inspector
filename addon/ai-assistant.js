@@ -1,5 +1,6 @@
 /* global */
 import {sfConn, apiVersion} from "./inspector.js";
+import "./ai-endpoints.js";
 
 /**
  * AI Assistant module for Salesforce (ChatGPT, Mistral, Claude, AgentForce)
@@ -11,17 +12,17 @@ export class AIAssistant {
     this.providers = {
       openai: {
         name: "OpenAI (ChatGPT)",
-        endpoint: "https://api.openai.com/v1/chat/completions",
+        endpoint: self.AI_ENDPOINTS.openai,
         model: "gpt-4o-mini"
       },
       mistral: {
         name: "Mistral AI",
-        endpoint: "https://api.mistral.ai/v1/chat/completions",
+        endpoint: self.AI_ENDPOINTS.mistral,
         model: "mistral-small"
       },
       anthropic: {
         name: "Anthropic (Claude)",
-        endpoint: "https://api.anthropic.com/v1/messages",
+        endpoint: self.AI_ENDPOINTS.anthropic,
         model: "claude-3-5-sonnet-20241022"
       },
       agentforce: {

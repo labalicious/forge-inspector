@@ -24,6 +24,7 @@ module.exports = {
         "addon/inspect-inline.js",
         "addon/formula-inline.js",
         "addon/storage-reload.js",
+        "addon/ai-endpoints.js",
         // React cannot be loaded as modules yet. See https://github.com/facebook/react/issues/10021 and https://github.com/facebook/react/issues/11503
         "addon/react-dom.js",
         "addon/react-dom.min.js",
@@ -39,7 +40,8 @@ module.exports = {
         "node": true
       },
       "files": [
-        "addon/storage-reload.js"
+        "addon/storage-reload.js",
+        "addon/ai-endpoints.js"
       ]
     },
     {
