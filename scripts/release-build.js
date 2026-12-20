@@ -25,6 +25,7 @@ fs.copySync("addon", target, {
     return !file.startsWith("addon/test-") // Skip the test framework
       && !file.endsWith("-test.js") // Skip individual tests
       && !file.includes("addon/testing") // Skip the testing folder
+      && !file.includes("__snapshots__") // Skip Jest snapshot files
       // Skip files in .gitignore
       && !file.endsWith(".zip")
       && !file.endsWith(".xpi")
@@ -36,6 +37,9 @@ fs.copySync("addon", target, {
       && file != "addon/react-dom.js";
   }
 });
+
+// MIT requires the license notice in every copy, so it ships in each zip.
+fs.copySync("LICENSE", target + "/LICENSE");
 
 // Use minified versions of React. The development versions contain extra checks and validations, which gives better error messages when developing, but are slower.
 replace.sync({
@@ -61,7 +65,9 @@ if (process.env.ENVIRONMENT_TYPE == "BETA") {
 let builtManifest = JSON.parse(fs.readFileSync(`${target}/manifest.json`, "utf8"));
 let zipFileName = process.env.ZIP_FILE_NAME || `target/${browser}/forge-inspector-${browser}-${builtManifest.version}.zip`;
 
-zipdir(`target/${browser}/dist`, {saveTo: zipFileName}, err => {
+// Zip the folder that holds manifest.json, so it sits at the zip root (store
+// uploads and Load unpacked both need that; Chrome builds into dist/addon).
+zipdir(target, {saveTo: zipFileName}, err => {
   if (err) {
     process.exitCode = 1;
     console.error(err);

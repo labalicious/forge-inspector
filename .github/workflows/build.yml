@@ -22,7 +22,7 @@ jobs:
       - run: npx eslint .
       - run: npm run chrome-release-build
       - run: npm run firefox-release-build
-      - run: npx --yes web-ext@8 lint --source-dir target/firefox/dist
+      - run: npx --yes web-ext@8.10.0 lint --source-dir target/firefox/dist
       - uses: actions/upload-artifact@v4
         with:
           name: forge-inspector-chrome
