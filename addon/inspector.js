@@ -15,6 +15,9 @@ export let sfConn = {
   async authenticate(sfHost) {
     const browser = navigator.userAgent.includes("Chrome") ? "chrome" : "moz";
     const clientId = this.getClientId(sfHost);
+    if (!clientId) {
+      return;
+    }
     //generate code challenge and code verifier
     let pkceRsp = await fetch(`https://${sfHost}/services/oauth2/pkce/generator?`);
     let pkceData = await pkceRsp.json();
@@ -41,13 +44,7 @@ export let sfConn = {
     a.click();
   },
   getClientId(sfHost) {
-    let DEFAULT_CLIENT_ID;
-    if (chrome.i18n.getMessage("@@extension_id") != "dbfimaflmomgldabcphgolbeoamjogji") { //dev client id
-      DEFAULT_CLIENT_ID = "3MVG9HxRZv05HarSKNB3JdB1Ov7RF9odlfnYj4l765rcdwRU0s7ApmRj7W4pmLPGCie0bELYeaNzVBoRoZOnk";
-    } else { //prod client id
-      DEFAULT_CLIENT_ID = "3MVG9HxRZv05HarSKNB3JdB1Ov0GpOJszqSrGp5zIP4bQ2IIWODNmOo54LhwU5sTClY1BmrKC0i_hEeQCOlbk";
-    }
-    return localStorage.getItem(sfHost + "_clientId") ? localStorage.getItem(sfHost + "_clientId") : DEFAULT_CLIENT_ID;
+    return localStorage.getItem(sfHost + "_clientId") || null;
   },
   async getSession(sfHost) {
     const ACCESS_TOKEN = "access__token";
@@ -66,7 +63,8 @@ export let sfConn = {
     sfHost = getMyDomain(sfHost);
     this.instanceHostname = sfHost;
     this.otherOrg = !isMainConnection;
-    if (codeParam) {
+    const clientId = this.getClientId(sfHost);
+    if (codeParam && clientId) {
       try {
         const codeVerifier = localStorage.getItem(sfHost + "_codeVerifier");
         if (!codeVerifier) {
@@ -74,7 +72,7 @@ export let sfConn = {
         }
         const redirectUri = `${browser}-extension://${chrome.i18n.getMessage("@@extension_id")}/data-export.html`;
 
-        const formBody = `grant_type=authorization_code&code=${encodeURIComponent(codeParam)}&code_verifier=${encodeURIComponent(codeVerifier)}&client_id=${this.getClientId(sfHost)}&redirect_uri=${encodeURIComponent(redirectUri)}`;
+        const formBody = `grant_type=authorization_code&code=${encodeURIComponent(codeParam)}&code_verifier=${encodeURIComponent(codeVerifier)}&client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}`;
         const tokenResponse = await fetch(`https://${sfHost}/services/oauth2/token`, {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: formBody});
         const data = await tokenResponse.json();
         if (!tokenResponse.ok) {
@@ -93,6 +91,14 @@ export let sfConn = {
         history.replaceState(null, document.title, url);
       }
     } else {
+      if (codeParam) {
+        //no stored client id: do not exchange the code; keep the normal session path
+        params.delete("code");
+        params.delete("state");
+        params.set("host", sfHost);
+        url.search = params.toString();
+        history.replaceState(null, document.title, url);
+      }
       const oldToken = localStorage.getItem(sfHost + "_" + ACCESS_TOKEN);
       if (oldToken) {
         this.sessionId = oldToken;

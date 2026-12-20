@@ -112,13 +112,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
   return false;
 });
-chrome.runtime.onInstalled.addListener(({reason}) => {
-  if (reason === "install") {
-    chrome.tabs.create({
-      url: "https://dufoli.github.io/Salesforce-Inspector-Advanced/welcome/"
-    });
-  }
-});
 if (chrome.commands) {
   chrome.commands.onCommand.addListener(async (command, tab) => {
     //TODO home to open setup

@@ -530,6 +530,9 @@ class App extends React.PureComponent {
   onGetNewToken(e) {
     e.preventDefault();
     let {sfHost} = this.props;
+    if (!localStorage.getItem(sfHost + "_clientId")) {
+      return;
+    }
     //the OAuth callback (data-export.html) stores the token in the shared extension localStorage: reload the popup to restart all calls with it
     removeEventListener("storage", this.onTokenStored);
     addEventListener("storage", this.onTokenStored);
@@ -545,11 +548,16 @@ class App extends React.PureComponent {
     localStorage.setItem("showExternalClientAppBanner", "true");
   }
   getBannerInvalidToken(sessionError) {
+    let {sfHost} = this.props;
     let title;
     let bannerText;
     bannerText = sessionError?.text ?? "Access Token Expired";
     title = "Generate New Token";
-    return {link: {text: title, props: {href: "#", onClick: this.onGetNewToken, target: "_blank"}}, bannerText, iconName: "warning", iconTitle: "Warning"};
+    //OAuth starts only when a client id is stored for this org
+    let link = localStorage.getItem(sfHost + "_clientId")
+      ? {text: title, props: {href: "#", onClick: this.onGetNewToken, target: "_blank"}}
+      : null;
+    return {link, bannerText, iconName: "warning", iconTitle: "Warning"};
   }
 
   getBannerSecureApp(contextUrl) {
@@ -672,7 +680,7 @@ class App extends React.PureComponent {
     } else {
       bannerMessage = this.getBannerInvalidToken(sessionError);
     }
-    let withCustomerKey = localStorage.getItem(sfHost + "_clientId") !== null;
+    let withCustomerKey = !!localStorage.getItem(sfHost + "_clientId");
     return (
       h("div", {},
         h("div", {className: "slds-page-header slds-theme_shade popup-header"},
@@ -716,7 +724,7 @@ class App extends React.PureComponent {
           link: {
             text: "See What's New",
             props: {
-              href: "https://dufoli.github.io/Salesforce-Inspector-Advanced/release-note/#version-" + addonVersion.replace(".", ""),
+              href: "https://github.com/labalicious/forge-inspector/blob/master/CHANGES.md",
               target: "_blank",
               onClick: () => this.updateReleaseNotesViewed(addonVersion)
             }
@@ -914,7 +922,7 @@ class App extends React.PureComponent {
             h("a",
               {
                 ref: "bugBtn",
-                href: "https://github.com/dufoli/Salesforce-Inspector-Advanced/issues",
+                href: "https://theforgelabs.ai/contact",
                 title: "Report a bug",
                 onMouseEnter: () => { this.setButtonTooltip("Report issue or feature request"); },
                 onMouseLeave: () => { this.setButtonTooltip(""); },
@@ -937,7 +945,7 @@ class App extends React.PureComponent {
         ),
         h("div", {className: "slds-grid slds-theme_shade slds-p-around_x-small slds-border_top"},
           h("div", {className: "slds-col slds-size_5-of-12 footer-small-text slds-m-top_xx-small"},
-            h("a", {href: "https://dufoli.github.io/Salesforce-Inspector-Advanced/release-note/#version-" + addonVersion.replace(".", ""), title: "Release note", target: linkTarget}, "v" + addonVersion),
+            h("a", {href: "https://github.com/labalicious/forge-inspector/blob/master/CHANGES.md", title: "Release note", target: linkTarget}, "v" + addonVersion),
             h("span", {}, " / "),
             h("input", {
               className: "api-input",
@@ -950,15 +958,8 @@ class App extends React.PureComponent {
           h("div", {className: "slds-col slds-size_4-of-12 slds-text-align_left"},
             h("span", {className: "footer-small-text"}, (navigator.userAgentData && navigator.userAgentData.platform.toLowerCase().indexOf("mac") > -1) ? "[ctrl+option+i]" : "[ctrl+alt+i]" + " to open")
           ),
-          h("div", {className: "slds-col slds-size_1-of-12 slds-text-align_right slds-icon_container slds-m-right_small", title: "Donate"},
-            h("a", {href: "https://github.com/sponsors/dufoli", target: linkTarget},
-              h("svg", {className: "slds-button slds-icon_x-small slds-icon-text-default slds-m-top_xxx-small", viewBox: "0 0 52 52"},
-                h("use", {xlinkHref: "symbols.svg#heart", style: {fill: "#9c9c9c"}})
-              )
-            )
-          ),
           h("div", {className: "slds-col slds-size_1-of-12 slds-text-align_right slds-icon_container slds-m-right_small", title: "Documentation"},
-            h("a", {href: "https://dufoli.github.io/Salesforce-Inspector-Advanced/", target: linkTarget},
+            h("a", {href: "https://github.com/labalicious/forge-inspector/tree/master/docs", target: linkTarget},
               h("svg", {className: "slds-button slds-icon_x-small slds-icon-text-default slds-m-top_xxx-small", viewBox: "0 0 52 52"},
                 h("use", {xlinkHref: "symbols.svg#info_alt", style: {fill: "#9c9c9c"}})
               )

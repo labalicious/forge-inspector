@@ -41,6 +41,9 @@ fs.copySync("addon", target, {
 // MIT requires the license notice in every copy, so it ships in each zip.
 fs.copySync("LICENSE", target + "/LICENSE");
 
+// MIT and BSD third-party notices ship in each zip, next to LICENSE.
+fs.copySync("THIRD-PARTY-NOTICES.txt", target + "/THIRD-PARTY-NOTICES.txt");
+
 // Use minified versions of React. The development versions contain extra checks and validations, which gives better error messages when developing, but are slower.
 replace.sync({
   files: target + "/*.html",
