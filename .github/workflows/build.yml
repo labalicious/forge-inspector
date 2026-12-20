@@ -1,0 +1,35 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx eslint .
+      - run: npm run chrome-release-build
+      - run: npm run firefox-release-build
+      - run: npx --yes web-ext@8.10.0 lint --source-dir target/firefox/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forge-inspector-chrome
+          path: target/chrome/forge-inspector-chrome-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forge-inspector-firefox
+          path: target/firefox/forge-inspector-firefox-*.zip
+          if-no-files-found: error

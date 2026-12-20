@@ -12,7 +12,7 @@ All extension source lives in `addon/` as **plain, unbundled JS/HTML/CSS** — t
 
 ```
 npm install                    # install devDependencies (eslint, fs-extra, replace-in-file, zip-dir)
-npm run eslint                 # lint the whole repo (must pass; CI/Travis runs this)
+npm run eslint                 # lint the whole repo (must pass; GitHub Actions runs this)
 npm run chrome-dev-build       # copy addon/manifest-chrome.json (MV3) to addon/manifest.json
 npm run firefox-dev-build      # copy addon/manifest-firefox.json (MV2) to addon/manifest.json
 npm run chrome-release-build   # full release zip in target/chrome/
@@ -79,7 +79,7 @@ Any code that talks to Salesforce should go through `sfConn`, not raw `fetch`/`X
 
 ### Build/manifest split
 
-There are two hand-maintained manifests, the sources of truth: `addon/manifest-chrome.json` (MV3, `background.service_worker` + `type: module`, `action`, `host_permissions`, split incognito) and `addon/manifest-firefox.json` (MV2, `background.scripts`, `browser_action`, host patterns in `permissions`, spanning incognito, `applications.gecko`). `addon/manifest.json` is only the output of `scripts/dev-build.js` — never edit it directly. **Any manifest change (version bump, new page in `web_accessible_resources`, permission, content script, command) must be made in both files** — nothing checks they stay in sync. `background.js` must keep working in both contexts (e.g. `chrome.action || chrome.browserAction`). `scripts/release-build.js` reuses `dev-build.js`, copies `addon/` to `target/<browser>/dist` (excluding the `manifest-*.json` sources and test files), swaps in minified React, renames the extension with a " BETA" suffix when `ENVIRONMENT_TYPE=BETA`, and zips the result. CI (`.circleci/config.yml`) auto-publishes the Chrome build via `scripts/deploy_to_chrome_web_store.sh`; `.travis.yml` runs lint + both release builds as a check; `.github/workflows/ci.yml` deploys the `docs/` site (mkdocs-material) to GitHub Pages on push to master/main/beta.
+There are two hand-maintained manifests, the sources of truth: `addon/manifest-chrome.json` (MV3, `background.service_worker` + `type: module`, `action`, `host_permissions`, split incognito) and `addon/manifest-firefox.json` (MV2, `background.scripts`, `browser_action`, host patterns in `permissions`, spanning incognito, `applications.gecko`). `addon/manifest.json` is only the output of `scripts/dev-build.js` — never edit it directly. **Any manifest change (version bump, new page in `web_accessible_resources`, permission, content script, command) must be made in both files** — nothing checks they stay in sync. `background.js` must keep working in both contexts (e.g. `chrome.action || chrome.browserAction`). `scripts/release-build.js` reuses `dev-build.js`, copies `addon/` to `target/<browser>/dist` (excluding the `manifest-*.json` sources and test files), swaps in minified React, renames the extension with a " BETA" suffix when `ENVIRONMENT_TYPE=BETA`, and zips the result as `target/<browser>/forge-inspector-<browser>-<version>.zip`. GitHub Actions (`.github/workflows/build.yml`) runs lint, both release builds, and `web-ext` lint on pull requests and pushes to `master`.
 
 ## Design principles (from README — keep in mind for any UI/behavior change)
 
@@ -95,4 +95,4 @@ There are two hand-maintained manifests, the sources of truth: `addon/manifest-c
 
 - Branch from `master`; PRs target `master`.
 - Update `CHANGES.md` describing the fix/improvement as part of any user-facing change.
-- If a change adds/alters user-facing functionality, update the corresponding page in `docs/how-to.md` (published via mkdocs to the GitHub Pages docs site).
+- If a change adds/alters user-facing functionality, update the corresponding page in `docs/how-to.md`.
