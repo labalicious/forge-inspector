@@ -233,7 +233,10 @@ input[type=default] {
   border-radius: 0.25rem;
 }
 
-.search-control {
+/* input[type=search]/[type=save] sets padding: 5px 13px with higher specificity than a class,
+   so padding-left must be set on the element+class or the icon covers the placeholder. */
+input.search-control,
+input[type=search].search-control {
   background-image: url(images/search.svg);
   background-repeat: no-repeat;
   background-size: 1rem;
@@ -241,7 +244,8 @@ input[type=default] {
   padding-left: 35px;
 }
 
-.save-control {
+input.save-control,
+input[type=save].save-control {
   background-image: url(images/save.svg);
   background-repeat: no-repeat;
   background-size: 1rem;

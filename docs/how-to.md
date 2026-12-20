@@ -69,7 +69,7 @@ The Objects, Users and Shortcuts quick-search tabs in the popup each have filter
 
 ## User tab actions
 
-Selecting a user in the popup's Users tab shows, in addition to Enable Log:
+Selecting a user in the popup's Users tab shows language and locale as 2-letter country-code badges (hover for `Language: en_US` / `Locale: en_US`), and, in addition to Enable Log:
 
 - **Clone**: clone the current user with all permission set, permission set group, profile and role, a popup will ask you username.
 - **Login as Incognito**: opens a "Login As" session for that user in a new incognito/private window instead of the current one.

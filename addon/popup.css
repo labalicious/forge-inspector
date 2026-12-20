@@ -333,8 +333,16 @@ ul.small-tabs li:hover {
 
 .flag {
     vertical-align: middle;
-    opacity: 70%;
     display: inline-block;
+    border: 1px solid #706e6b;
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 2px 4px;
+    letter-spacing: 0.04em;
+    color: #16325c;
+    background: #fff;
 }
 
 .hide {
