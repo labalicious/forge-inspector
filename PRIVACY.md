@@ -10,13 +10,13 @@ A longer audit of network calls and permissions is in [docs/network-and-permissi
 
 Forge Inspector reads your Salesforce org through the official Salesforce APIs. It uses the session of the user who is logged in, or an OAuth token if you set up an External Client App for that org.
 
-It can read and change only what that Salesforce user is allowed to read and change. It reads the Salesforce `sid` cookie for Salesforce domains so it can reuse that session. Cookie access stays in the background page.
+It can read and change only what that Salesforce user is allowed to read and change. It reads the Salesforce `sid` cookie for Salesforce domains so it can reuse that session. The background page reads the cookie. It then passes the session value to the extension's own pages, which use it to call your org's API (`addon/background.js:74`, `addon/inspector.js:109`). "Login as Incognito" in the Users tab also puts the session in a URL on your own org (`/secur/frontdoor.jsp`), which it opens in an incognito window (`addon/popup.js:2229`).
 
 It also reads settings, history, and tokens that the extension itself stored in the browser.
 
 ## Where data goes
 
-Org data goes to your Salesforce org. Data Transfer can also send records to a second Salesforce org that you choose and are logged in to.
+Org data goes to your Salesforce org. Data Transfer can also send records to a second Salesforce org that you choose. That org must be one you are logged in to, or one you saved an OAuth token for (`addon/inspector.js:102`).
 
 No data is sent to a Forge Labs server.
 
@@ -26,7 +26,7 @@ These calls go outside your org:
 
 2. **OpenAI, Mistral, or Anthropic**, if you turn the AI assistant on and click Generate or Analyze. See the next section.
 
-3. **A favicon image URL**, if you save a custom favicon that starts with `http`. The Salesforce page then loads that image. The default favicon is a local icon.
+3. **A favicon image URL**, if you save a custom favicon that starts with `http`. Both the Salesforce page and the extension's own pages then load that image as their tab icon (`addon/button.js:59`, `addon/button.js:66`). The default favicon is a local icon.
 
 Links to Salesforce help, GitHub, The Forge Labs contact page, and AI provider key pages open only if you click them.
 
@@ -44,7 +44,7 @@ The prompt can include the text you typed, the current query, Apex, or formula, 
 
 To switch it off, set Default AI Provider back to empty, or clear the API key. The Generate and Analyze actions then do not call the provider.
 
-If you choose Agentforce, the request stays in your Salesforce org. It uses a prompt template in that org.
+If you choose Agentforce, the extension sends the request only to your Salesforce org, using a prompt template in that org (`addon/ai-assistant.js:520`). Salesforce then processes it under your agreement with Salesforce.
 
 ## What is stored locally
 
@@ -63,7 +63,19 @@ The extension stores data in the browser:
 - Query, script, and request history: `insextQueryHistory`, `insextSavedQueryHistory`, `insextScriptHistory`, `insextSavedScriptHistory`, `insextRequestHistory`, `insextSavedRequestHistory`
 - Templates: `queryTemplates`, `scriptTemplates`, `requestTemplates`
 - Data Transfer: `dataTransferConfigs`, `dataTransferIdMap_<targetHost>`
-- Other settings, for example `apiVersion`, `csvSeparator`, `popupWidth`, `popupHeight`, `openLinksInNewTab`, `cacheTTLHours`
+- Saved Apex test sets: `insextApexTestSets`
+- Custom REST headers for the Inspect page: `createUpdateRestCalloutHeaders` (whatever header names and values you type)
+- Other settings, for example `apiVersion`, `csvSeparator`, `openLinksInNewTab`, `cacheTTLHours`
+
+History, saved queries, scripts, requests and templates hold whatever you typed. That can include record data, Ids and field values.
+
+**`localStorage` of the Salesforce site (not the extension)**
+
+The Forge Inspector button runs inside Salesforce pages. When you move or resize it, it saves its layout in the Salesforce site's own `localStorage` (`addon/button.js:274`, `:275`, `:411`, `:412`):
+
+- `popupArrowOrientation`, `popupArrowPosition`, `popupWidth`, `popupHeight`
+
+These are layout numbers only. The Options page writes the same keys in the extension's storage too.
 
 **`chrome.storage.local`**
 
@@ -83,7 +95,7 @@ Forge Inspector has no analytics and no tracking. It does not load an analytics 
 
 ## How to remove the data
 
-Remove the extension from the browser. That removes the extension's stored data.
+Remove the extension from the browser. That removes the data in the extension's own storage. It does not remove the four layout keys kept on the Salesforce site. Clear the site data for your Salesforce domain in the browser to remove those.
 
 You can also clear the extension's stored data in the browser without removing the extension. The Options page has a Clear cache button. That button clears the metadata cache only. It does not clear tokens, history, saved orgs, or API keys.
 

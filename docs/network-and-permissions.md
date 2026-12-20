@@ -33,7 +33,7 @@ Agentforce is an AI provider too. It calls your org at `/services/data/v<apiVers
 
 ### User-chosen hosts
 
-If you set a custom favicon to an image URL that starts with `http`, the Salesforce page loads that image (`addon/button.js:59` and `addon/button.js:66`). The default favicon is a local SVG. This call happens only after you save such a URL.
+If you set a custom favicon to an image URL that starts with `http`, the Salesforce page and the extension's own pages load that image as their tab icon (`addon/button.js:59` and `addon/button.js:66`). The default favicon is a local SVG. This call happens only after you save such a URL.
 
 Custom links you add in Options are links you click. The extension does not fetch them.
 
