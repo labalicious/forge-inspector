@@ -2367,8 +2367,10 @@ class App extends React.Component {
         h("div", {className: "area"},
           h("div", {className: "slds-notification slds-notification_alert", role: "alert", hidden: !highApiUsageSelected, style: {backgroundColor: "#FFB75D", color: "#080707", padding: "12px", marginBottom: "16px", borderRadius: "4px", border: "1px solid #DDDBDA"}},
             h("div", {style: {display: "flex", alignItems: "center"}},
-              h("svg", {style: {width: "20px", height: "20px", marginRight: "8px", flexShrink: 0}, viewBox: "0 0 24 24", fill: "currentColor"},
-                h("path", {d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"})
+              h("svg", {style: {width: "20px", height: "20px", marginRight: "8px", flexShrink: 0}, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round"},
+                h("path", {d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}),
+                h("path", {d: "M12 9v4"}),
+                h("path", {d: "M12 17h.01"})
               ),
               h("div", {style: {flex: 1}},
                 h("strong", {style: {display: "block", marginBottom: "4px"}}, "Warning: High API Usage"),

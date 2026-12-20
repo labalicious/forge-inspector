@@ -334,6 +334,7 @@ ul.small-tabs li:hover {
 .flag {
     vertical-align: middle;
     opacity: 70%;
+    display: inline-block;
 }
 
 .hide {

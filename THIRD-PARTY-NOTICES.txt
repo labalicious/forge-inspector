@@ -1054,14 +1054,14 @@ Origin not confirmed
 These files look like third-party material, but the published package, version, or license text could not be determined. No license text is copied for them.
 
 - addon/slds-spinner.css. The selectors are Salesforce Lightning Design System spinner classes, but no published @salesforce-ux/design-system CSS file matches this copy (the closest overlap, 2.8.3, still differs in prefixes and numeric formatting). Version not confirmed.
-- addon/flags.css and addon/images/flags.png. flags.css says it was generated with CSS Flag Sprite generator (https://www.flag-sprites.com/). No published npm package with a LICENSE file was identified.
-- addon/images/lightning_blue_background.png and addon/images/lightning_red_background.png. They were not found by hash in the @salesforce-ux/design-system packages checked (2.0.3 through 2.30.7).
+- addon/flags.css and addon/images/flags.png: removed. Language and locale now use Unicode regional-indicator emoji.
+- addon/images/lightning_blue_background.png and addon/images/lightning_red_background.png: removed. Page backgrounds are CSS colors and linear-gradients.
 
 ==============================================================================
 Lucide static 0.469.0
 Source: https://www.npmjs.com/package/lucide-static/v/0.469.0
-Files: addon/images/copy.svg (unmodified icons/copy.svg), addon/images/save.svg (icons/save.svg with stroke recolored to #706E6B), addon/images/search.svg (icons/search.svg with stroke recolored to #B0ADAB)
-Match: npm pack lucide-static@0.469.0. copy.svg is the published file. save.svg and search.svg keep the Lucide path data; only the stroke color was changed, which the ISC license allows.
+Files: addon/images/copy.svg (unmodified icons/copy.svg), addon/images/save.svg (icons/save.svg with stroke recolored to #706E6B), addon/images/search.svg (icons/search.svg with stroke recolored to #B0ADAB). Inline uses: addon/button.js Salesforce favicon (icons/cloud.svg path, fill and stroke set to the per-org color), addon/button.js popup arrows (icons/chevron-left.svg and icons/chevron-up.svg, stroke #ffffff), addon/org-analyzer.js high-API warning (icons/triangle-alert.svg paths, stroke currentColor).
+Match: npm pack lucide-static@0.469.0. copy.svg is the published file. save.svg and search.svg keep the Lucide path data; only the stroke color was changed, which the ISC license allows. The inline cloud, chevron, and triangle-alert drawings keep the Lucide path data; fill, stroke, and size were set for this UI, which the ISC license allows.
 
 LICENSE (lucide-static@0.469.0):
 ISC License
@@ -1083,7 +1083,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ==============================================================================
 Icon inventory
 
-Each shipped icon file and sprite symbol, classified after comparing path data with published @salesforce-ux/design-system packages (npm pack). Classes: (A) byte-identical or symbol path-identical to SLDS; (B) SLDS but changed; (C) not SLDS; (D) origin unknown.
+Each shipped icon file, sprite symbol, inline drawing, and embedded image, classified after comparing path data with published @salesforce-ux/design-system packages (npm pack) and lucide-static@0.469.0. Classes: (A) byte-identical or symbol path-identical to SLDS; (B) SLDS but changed; (C) not SLDS; (D) origin unknown. Inline h("svg") / h("use") references to addon/symbols.svg are the sprite rows below. CSS mask and background-image uses of addon/images/*.svg are the file rows below.
 
 File or symbol | Class | Source package and version | Action taken
 --- | --- | --- | ---
@@ -1100,12 +1100,13 @@ addon/images/date.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/event
 addon/images/down.svg | A | @salesforce-ux/design-system@2.14.3 utility/down.svg | keep (byte-identical)
 addon/images/edit.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/edit.svg | restored exact SLDS original bytes; color via CSS mask
 addon/images/email.svg | A | @salesforce-ux/design-system@2.14.3 utility/email.svg | keep (byte-identical)
-addon/images/flags.png | C | CSS Flag Sprite generator (flag-sprites.com); npm LICENSE not found | keep; not SLDS
+addon/images/flags.png | C | CSS Flag Sprite generator (flag-sprites.com) | removed; popup language and locale use Unicode regional-indicator emoji
+addon/flags.css | C | CSS Flag Sprite generator (flag-sprites.com) | removed with flags.png
 addon/images/help.svg | A | @salesforce-ux/design-system@2.14.3 utility/help.svg | keep (byte-identical)
 addon/images/home.svg | A | @salesforce-ux/design-system@2.14.3 utility/home.svg | keep (byte-identical)
 addon/images/light_bulb.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/light_bulb.svg | restored exact SLDS original bytes; color via CSS mask
-addon/images/lightning_blue_background.png | D | origin unknown; not in packed SLDS assets by hash | kept: full-page background, not a replaceable glyph
-addon/images/lightning_red_background.png | D | origin unknown; not in packed SLDS assets by hash | kept: full-page background, not a replaceable glyph
+addon/images/lightning_blue_background.png | C | page background image, not in packed SLDS assets by hash | removed; CSS linear-gradient of the same blue tone (#B0C4DF)
+addon/images/lightning_red_background.png | C | page background image, not in packed SLDS assets by hash | removed; CSS linear-gradient of the same red tone (#e0a4b5)
 addon/images/link.svg | A | @salesforce-ux/design-system@2.14.3 utility/link.svg | keep (byte-identical)
 addon/images/location.svg | A | @salesforce-ux/design-system@2.14.3 utility/location.svg | keep (byte-identical)
 addon/images/lock.svg | A | @salesforce-ux/design-system@2.14.3 utility/lock.svg | keep (byte-identical)
@@ -1119,7 +1120,7 @@ addon/images/record_lookup.svg | A | @salesforce-ux/design-system@2.14.3 utility
 addon/images/relate.svg | A | @salesforce-ux/design-system@2.14.3 utility/relate.svg | keep (byte-identical)
 addon/images/salesforce-inspector-logo.svg | C | upstream Salesforce Inspector project logo (in the repo since commit 57fb634; covered by the MIT LICENSE shipped at the zip root, not by an SLDS license) | keep; used only as a CSS mask for the loading animation in data-import.css and data-load.css
 addon/images/salesforce1.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/salesforce1.svg | restored exact SLDS original bytes; color via CSS mask
-addon/images/save.svg | D | lucide-static@0.469.0 icons/save.svg (ISC) | replaced unknown save icon; Lucide stroke recolored to #706E6B
+addon/images/save.svg | C | lucide-static@0.469.0 icons/save.svg (ISC) | replaced previous save icon; Lucide stroke recolored to #706E6B
 addon/images/search.svg | B | was SLDS search, now lucide-static@0.469.0 icons/search.svg (ISC) | SLDS original is white and the file is used as background-image, so replaced with Lucide; stroke recolored to #B0ADAB
 addon/images/settings.svg | A | @salesforce-ux/design-system@2.21.1 utility/settings.svg | keep (byte-identical)
 addon/images/sobject.svg | A | @salesforce-ux/design-system@2.14.3 utility/sobject.svg | keep (byte-identical)
@@ -1133,6 +1134,17 @@ addon/icon16.png | C | The Forge Labs flame mark (own, TFL-11043) | keep
 addon/icon32.png | C | The Forge Labs flame mark (own, TFL-11043) | keep
 addon/icon48.png | C | The Forge Labs flame mark (own, TFL-11043) | keep
 addon/popup.js header close icon (inline path) | B | was merged SLDS info+search paths, fill #061c3f | replaced with symbols.svg#search and CSS/inline fill
+addon/button.js Salesforce favicon (inline Lucide cloud) | C | lucide-static@0.469.0 icons/cloud.svg (ISC) | replaced recolored Salesforce cloud; Lucide path with fill and stroke set to the per-org color
+addon/button.js extension favicon (inline flame mark) | C | The Forge Labs flame mark (own) | replaced recolored cloud and upstream label text; per-org color tints the charcoal square; ember flame stays #E8590C
+addon/button.js vertical popup arrow | C | lucide-static@0.469.0 icons/chevron-left.svg (ISC) | replaced embedded PNG; inline SVG data URI, white stroke, CSS size 10x15
+addon/button.js horizontal popup arrow | C | lucide-static@0.469.0 icons/chevron-up.svg (ISC) | replaced embedded PNG; inline SVG data URI, white stroke, CSS size 15x10
+addon/page-header.js Salesforce Home icon (inline path) | A | @salesforce-ux/design-system@2.5.2 standard-sprite symbols.svg#home | keep (path-identical)
+addon/inspect.js Back icon (inline path) | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#back | keep (path-identical)
+addon/org-analyzer.js high-API warning glyph | C | lucide-static@0.469.0 icons/triangle-alert.svg (ISC) | replaced unmatched filled circle-i path; Lucide paths, 20x20, stroke currentColor
+addon/limits.js spinner | C | own CSS (bordered circle, rotate animation) | replaced embedded GIF; 32px
+addon/formula-helper.js spinner | C | own CSS (bordered circle, rotate animation) | replaced embedded GIF; 32px page spinner and 16px embedded spinner
+addon/popup.js language and locale flags | C | Unicode regional-indicator emoji from the 2-letter country code | replaced flags.png / flags.css; tooltip unchanged; non A-Z codes shown as text
+addon/data-export.css, data-import.css, inspect.css, log.css, streaming.css, options.css page backgrounds | C | own CSS linear-gradient | replaced lightning_blue_background.png and lightning_red_background.png
 symbols.svg#add | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#add | keep (path-identical)
 symbols.svg#adduser | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#adduser | keep (path-identical)
 symbols.svg#announcement | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#announcement | keep (path-identical)

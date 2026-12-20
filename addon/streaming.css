@@ -13,10 +13,7 @@
     height: 100%;
     display: flex;
     background-color: #B0C4DF !important;
-    background-image: url(images/lightning_blue_background.png) !important;
-    background-repeat: no-repeat !important;
-    background-size: contain !important;
-    background-position: 0px 48px !important;
+    background-image: linear-gradient(180deg, #c5d4e8 0%, #B0C4DF 70%) !important;
   }
   #root {
     display: flex;
@@ -81,10 +78,7 @@
 
   .prod {
     background-color: #e0a4b5 !important;
-    background-image: url(images/lightning_red_background.png) !important;
-    background-repeat: no-repeat !important;
-    background-size: contain !important;
-    background-position: 0px 48px !important;
+    background-image: linear-gradient(180deg, #e8b8c4 0%, #e0a4b5 70%) !important;
   }
   #user-info {
     background: #f7f9fb;

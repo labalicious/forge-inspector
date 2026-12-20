@@ -195,6 +195,7 @@ class App extends React.PureComponent {
     this.onCloseBanner = this.onCloseBanner.bind(this);
     this.handleSecureWithConnectedApp = this.handleSecureWithConnectedApp.bind(this);
     this.onGetNewToken = this.onGetNewToken.bind(this);
+    this.onTokenStored = this.onTokenStored.bind(this);
     this.getBannerSecureApp = this.getBannerSecureApp.bind(this);
     this.getBannerInvalidToken = this.getBannerInvalidToken.bind(this);
     this.getFlowId = this.getFlowId.bind(this);
@@ -513,12 +514,14 @@ class App extends React.PureComponent {
     let {sfHost} = this.props;
     addEventListener("message", this.onContextUrlMessage);
     addEventListener("keydown", this.onShortcutKey);
+    addEventListener("storage", this.onTokenStored);
     parent.postMessage({insextLoaded: true}, "*");
     this.setOrgInfo(sfHost);
   }
   componentWillUnmount() {
     removeEventListener("message", this.onContextUrlMessage);
     removeEventListener("keydown", this.onShortcutKey);
+    removeEventListener("storage", this.onTokenStored);
   }
   setOrgInfo(sfHost) {
     let orgInfo = JSON.parse(sessionStorage.getItem(sfHost + "_orgInfo"));
@@ -541,6 +544,9 @@ class App extends React.PureComponent {
     sfConn.authenticate(sfHost);
   }
   onTokenStored(e) {
+    if (e.key == "showExternalClientAppBanner") {
+      this.setState({showExternalClientAppBanner: e.newValue === "true"});
+    }
     if (e.key?.endsWith("_access__token") && e.newValue) {
       location.reload();
     }
@@ -2511,9 +2517,9 @@ class UserDetails extends React.PureComponent {
               h("tr", {},
                 h("th", {}, "Language:"),
                 h("td", {},
-                  h("div", {className: "flag flag-" + sfLocaleKeyToCountryCode(user.LanguageLocaleKey), title: "Language: " + user.LanguageLocaleKey}),
+                  h("span", {className: "flag", title: "Language: " + user.LanguageLocaleKey}, countryCodeToFlag(sfLocaleKeyToCountryCode(user.LanguageLocaleKey))),
                   " | ",
-                  h("div", {className: "flag flag-" + sfLocaleKeyToCountryCode(user.LocaleSidKey), title: "Locale: " + user.LocaleSidKey})
+                  h("span", {className: "flag", title: "Locale: " + user.LocaleSidKey}, countryCodeToFlag(sfLocaleKeyToCountryCode(user.LocaleSidKey)))
                 )
               )
             )
@@ -3426,6 +3432,14 @@ function sfLocaleKeyToCountryCode(localeKey) {
   if (!localeKey) { return ""; }
   const splitted = localeKey.split("_");
   return splitted[(splitted.length > 1 && !localeKey.includes("_LATN_")) ? 1 : 0].toLowerCase();
+}
+function countryCodeToFlag(countryCode) {
+  //Unicode regional-indicator flag from a 2-letter country code, or the code as text.
+  if (!countryCode || !/^[A-Za-z]{2}$/.test(countryCode)) {
+    return countryCode || "";
+  }
+  let upper = countryCode.toUpperCase();
+  return String.fromCodePoint(0x1F1E6 + upper.charCodeAt(0) - 65, 0x1F1E6 + upper.charCodeAt(1) - 65);
 }
 
 function getLinkTarget(e) {

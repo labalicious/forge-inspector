@@ -22,10 +22,7 @@ body {
   overflow: hidden;
   margin: 0;
   background-color: #B0C4DF;
-  background-image: url(images/lightning_blue_background.png);
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: 0px 48px;
+  background-image: linear-gradient(180deg, #c5d4e8 0%, #B0C4DF 70%);
 }
 
 #user-info {
