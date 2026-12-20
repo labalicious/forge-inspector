@@ -1054,7 +1054,7 @@ Origin not confirmed
 These files look like third-party material, but the published package, version, or license text could not be determined. No license text is copied for them.
 
 - addon/slds-spinner.css. The selectors are Salesforce Lightning Design System spinner classes, but no published @salesforce-ux/design-system CSS file matches this copy (the closest overlap, 2.8.3, still differs in prefixes and numeric formatting). Version not confirmed.
-- addon/flags.css and addon/images/flags.png: removed. Language and locale now use Unicode regional-indicator emoji.
+- addon/flags.css and addon/images/flags.png: removed. Language and locale now show the 2-letter country code as text (no image, no emoji).
 - addon/images/lightning_blue_background.png and addon/images/lightning_red_background.png: removed. Page backgrounds are CSS colors and linear-gradients.
 
 ==============================================================================
@@ -1100,7 +1100,7 @@ addon/images/date.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/event
 addon/images/down.svg | A | @salesforce-ux/design-system@2.14.3 utility/down.svg | keep (byte-identical)
 addon/images/edit.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/edit.svg | restored exact SLDS original bytes; color via CSS mask
 addon/images/email.svg | A | @salesforce-ux/design-system@2.14.3 utility/email.svg | keep (byte-identical)
-addon/images/flags.png | C | CSS Flag Sprite generator (flag-sprites.com) | removed; popup language and locale use Unicode regional-indicator emoji
+addon/images/flags.png | C | CSS Flag Sprite generator (flag-sprites.com) | removed; popup language and locale show the 2-letter country code as text (no image, no emoji)
 addon/flags.css | C | CSS Flag Sprite generator (flag-sprites.com) | removed with flags.png
 addon/images/help.svg | A | @salesforce-ux/design-system@2.14.3 utility/help.svg | keep (byte-identical)
 addon/images/home.svg | A | @salesforce-ux/design-system@2.14.3 utility/home.svg | keep (byte-identical)
@@ -1143,7 +1143,7 @@ addon/inspect.js Back icon (inline path) | A | @salesforce-ux/design-system@2.5.
 addon/org-analyzer.js high-API warning glyph | C | lucide-static@0.469.0 icons/triangle-alert.svg (ISC) | replaced unmatched filled circle-i path; Lucide paths, 20x20, stroke currentColor
 addon/limits.js spinner | C | own CSS (bordered circle, rotate animation) | replaced embedded GIF; 32px
 addon/formula-helper.js spinner | C | own CSS (bordered circle, rotate animation) | replaced embedded GIF; 32px page spinner and 16px embedded spinner
-addon/popup.js language and locale flags | C | Unicode regional-indicator emoji from the 2-letter country code | replaced flags.png / flags.css; tooltip unchanged; non A-Z codes shown as text
+addon/popup.js language and locale country codes | C | 2-letter country code text in a badge (no image, no emoji) | replaced flags.png / flags.css; tooltip unchanged; Windows draws regional-indicator emoji as two letters
 addon/data-export.css, data-import.css, inspect.css, log.css, streaming.css, options.css page backgrounds | C | own CSS linear-gradient | replaced lightning_blue_background.png and lightning_red_background.png
 symbols.svg#add | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#add | keep (path-identical)
 symbols.svg#adduser | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#adduser | keep (path-identical)

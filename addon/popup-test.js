@@ -1,7 +1,13 @@
 export async function popupTest(test) {
   console.log("TEST popup");
   let {assertEquals, loadPage, sfHost} = test;
-  let {getRecordId, shouldShowExternalClientAppWizard} = await loadPage("test-page.html");
+  let {getRecordId, shouldShowExternalClientAppWizard, tokenStorageAction} = await loadPage("test-page.html");
+  let tokenKey = sfHost + "_access__token";
+  assertEquals("reload", tokenStorageAction(tokenKey, "new-token", sfHost, false)); // same org, no typed text
+  assertEquals("swap", tokenStorageAction(tokenKey, "new-token", sfHost, true)); // typed text: use the token now, do not reload
+  assertEquals("ignore", tokenStorageAction("other.my.salesforce.com_access__token", "new-token", sfHost, false));
+  assertEquals("ignore", tokenStorageAction(tokenKey, "", sfHost, false));
+  assertEquals("ignore", tokenStorageAction(sfHost + "_clientId", "saved-client-id", sfHost, false));
   let clientIdKey = sfHost + "_clientId";
   let savedClientId = localStorage.getItem(clientIdKey);
   let savedBanner = localStorage.getItem("showExternalClientAppBanner");

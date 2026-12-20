@@ -1,5 +1,5 @@
 /* global React ReactDOM */
-import {sfConn, apiVersion, sessionError} from "./inspector.js";
+import {sfConn, apiVersion, sessionError, getMyDomain} from "./inspector.js";
 import {queryActiveTraceFlags, enableTraceFlag, deleteTraceFlags} from "./trace-flag.js";
 import {getAllFieldSetupLinks} from "./setup-links.js";
 import {setupLinks} from "./links.js";
@@ -547,9 +547,16 @@ class App extends React.PureComponent {
     if (e.key == "showExternalClientAppBanner") {
       this.setState({showExternalClientAppBanner: e.newValue === "true"});
     }
-    if (e.key?.endsWith("_access__token") && e.newValue) {
-      location.reload();
-    }
+    //A new token for this org: reload, or, while text is typed, use it at once and keep the text.
+    window.handleTokenStorage(e.key, e.newValue, {
+      myDomainHost: getMyDomain(this.props.sfHost),
+      hasTypedText: popupHasTypedText(),
+      conn: sfConn,
+      doc: document,
+      wizardShown: this.state.showExternalClientAppBanner,
+      reload: () => location.reload(),
+      notifyParent: () => parent.postMessage({showInvalidTokenBanner: false}, "*")
+    });
   }
   handleSecureWithConnectedApp(e) {
     e.preventDefault();
@@ -3434,12 +3441,34 @@ function sfLocaleKeyToCountryCode(localeKey) {
   return splitted[(splitted.length > 1 && !localeKey.includes("_LATN_")) ? 1 : 0].toLowerCase();
 }
 function countryCodeToFlag(countryCode) {
-  //Unicode regional-indicator flag from a 2-letter country code, or the code as text.
-  if (!countryCode || !/^[A-Za-z]{2}$/.test(countryCode)) {
-    return countryCode || "";
+  //2-letter country code as text. Windows draws regional-indicator emoji as two letters,
+  //so every platform shows the code in a badge (tooltip still names Language / Locale).
+  if (!countryCode) {
+    return "";
   }
-  let upper = countryCode.toUpperCase();
-  return String.fromCodePoint(0x1F1E6 + upper.charCodeAt(0) - 65, 0x1F1E6 + upper.charCodeAt(1) - 65);
+  return countryCode.toUpperCase();
+}
+
+function popupHasTypedText() {
+  //Typed text is any text-like input or textarea with a non-empty value.
+  //Skip checkbox/radio/hidden and the always-filled API version number, which is not typed search text.
+  let fields = document.querySelectorAll("input, textarea");
+  for (let field of fields) {
+    if (field.tagName === "TEXTAREA") {
+      if (field.value) {
+        return true;
+      }
+      continue;
+    }
+    let type = (field.getAttribute("type") || "text").toLowerCase();
+    if (type === "checkbox" || type === "radio" || type === "hidden" || type === "button" || type === "submit" || type === "reset" || type === "file" || type === "number" || type === "range" || type === "color") {
+      continue;
+    }
+    if (field.value) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function getLinkTarget(e) {

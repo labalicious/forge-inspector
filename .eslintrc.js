@@ -23,6 +23,7 @@ module.exports = {
         "addon/button.js",
         "addon/inspect-inline.js",
         "addon/formula-inline.js",
+        "addon/storage-reload.js",
         // React cannot be loaded as modules yet. See https://github.com/facebook/react/issues/10021 and https://github.com/facebook/react/issues/11503
         "addon/react-dom.js",
         "addon/react-dom.min.js",
@@ -30,6 +31,30 @@ module.exports = {
         "addon/react.min.js",
         // Node.js support for ES modules is still experimental. See https://nodejs.org/dist/latest-v12.x/docs/api/esm.html
         "scripts/*"
+      ]
+    },
+    {
+      "env": {
+        "browser": true,
+        "node": true
+      },
+      "files": [
+        "addon/storage-reload.js"
+      ]
+    },
+    {
+      "env": {
+        "browser": false,
+        "node": true,
+        "webextensions": false
+      },
+      "parserOptions": {
+        "ecmaVersion": 2020,
+        "sourceType": "module"
+      },
+      "files": [
+        "test/**/*.mjs",
+        "test/**/*.js"
       ]
     }
   ],
