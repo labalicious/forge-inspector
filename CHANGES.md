@@ -1,6 +1,7 @@
 # Release Notes
 ## Version 1.0.0
 
+- Icons: toolbar and store icons at 16, 32, 48 and 128 px from The Forge Labs flame mark
 - License: keep the MIT copyright notice for Thomas Prouvot next to Olivier Dufour and The Forge Labs
 - README: drop upstream store badges and store links; install from source until Forge Inspector is published; point the icon and how-to at this repository
 - Credits: name Salesforce Inspector Reloaded by Thomas Prouvot as the project Salesforce Inspector Advanced builds on
