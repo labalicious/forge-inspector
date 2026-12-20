@@ -185,7 +185,7 @@ class App extends React.PureComponent {
       latestNotesViewed: localStorage.getItem("latestReleaseNotesVersionViewed") === this.props.addonVersion,
       buttonTooltip: "",
       //first render must already know whether the External Client App wizard is showing
-      showExternalClientAppBanner: shouldShowExternalClientAppWizard(sfHost)
+      showExternalClientAppBanner: shouldShowExternalClientAppWizard()
     };
     this.onContextUrlMessage = this.onContextUrlMessage.bind(this);
     this.onShortcutKey = this.onShortcutKey.bind(this);
@@ -3436,13 +3436,12 @@ function getLinkTarget(e) {
   }
 }
 
-function hasSavedClientId(sfHost) {
-  return !!localStorage.getItem(sfHost + "_clientId");
-}
-
-function shouldShowExternalClientAppWizard(sfHost) {
-  //empty saved client id: show the setup wizard on the first render, not after a later redraw
-  return !hasSavedClientId(sfHost) || localStorage.getItem("showExternalClientAppBanner") === "true";
+function shouldShowExternalClientAppWizard() {
+  //The setup wizard shows when the person asked for it ("Secure with External Client App"),
+  //read on the first render and set again by setState on click and close.
+  //An org with no saved client id does NOT get the wizard forced on it: sign-in then uses
+  //the browser's Salesforce session, and every tool must stay usable.
+  return localStorage.getItem("showExternalClientAppBanner") === "true";
 }
 
 window.getRecordId = getRecordId; // for unit tests

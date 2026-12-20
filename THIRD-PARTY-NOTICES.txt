@@ -1117,7 +1117,7 @@ addon/images/question_mark.svg | A | @salesforce-ux/design-system@2.14.3 utility
 addon/images/quotation_marks.svg | A | @salesforce-ux/design-system@2.14.3 utility/quotation_marks.svg | keep (byte-identical)
 addon/images/record_lookup.svg | A | @salesforce-ux/design-system@2.14.3 utility/record_lookup.svg | keep (byte-identical)
 addon/images/relate.svg | A | @salesforce-ux/design-system@2.14.3 utility/relate.svg | keep (byte-identical)
-addon/images/salesforce-inspector-logo.svg | C | Forge Inspector / Salesforce Inspector logo (own) | keep
+addon/images/salesforce-inspector-logo.svg | C | upstream Salesforce Inspector project logo (in the repo since commit 57fb634; covered by the MIT LICENSE shipped at the zip root, not by an SLDS license) | keep; used only as a CSS mask for the loading animation in data-import.css and data-load.css
 addon/images/salesforce1.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/salesforce1.svg | restored exact SLDS original bytes; color via CSS mask
 addon/images/save.svg | D | lucide-static@0.469.0 icons/save.svg (ISC) | replaced unknown save icon; Lucide stroke recolored to #706E6B
 addon/images/search.svg | B | was SLDS search, now lucide-static@0.469.0 icons/search.svg (ISC) | SLDS original is white and the file is used as background-image, so replaced with Lucide; stroke recolored to #B0ADAB

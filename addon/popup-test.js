@@ -7,13 +7,13 @@ export async function popupTest(test) {
   let savedBanner = localStorage.getItem("showExternalClientAppBanner");
   localStorage.removeItem(clientIdKey);
   localStorage.removeItem("showExternalClientAppBanner");
-  assertEquals(true, shouldShowExternalClientAppWizard(sfHost)); // empty client id: wizard on first render
+  assertEquals(false, shouldShowExternalClientAppWizard()); // no client id: tools stay usable, no forced wizard
   localStorage.setItem(clientIdKey, "");
-  assertEquals(true, shouldShowExternalClientAppWizard(sfHost)); // empty string is no key
+  assertEquals(false, shouldShowExternalClientAppWizard()); // empty string is no key, still no forced wizard
   localStorage.setItem(clientIdKey, "saved-client-id");
-  assertEquals(false, shouldShowExternalClientAppWizard(sfHost));
+  assertEquals(false, shouldShowExternalClientAppWizard());
   localStorage.setItem("showExternalClientAppBanner", "true");
-  assertEquals(true, shouldShowExternalClientAppWizard(sfHost));
+  assertEquals(true, shouldShowExternalClientAppWizard()); // asked for: shows on the first render
   if (savedClientId == null) {
     localStorage.removeItem(clientIdKey);
   } else {
