@@ -1,6 +1,13 @@
 "use strict";
 let sfHost = "";
 
+// Firefox lists ai-endpoints.js before this file, which sets self.isAllowedAIEndpoint.
+// Chrome loads this file as a module service worker, so the allow-list is imported here.
+// Use self.isAllowedAIEndpoint: a module does not see a bare global assigned on self.
+let aiEndpointsReady = typeof self.isAllowedAIEndpoint == "function"
+  ? Promise.resolve()
+  : import("./ai-endpoints.js");
+
 // Resolves the API host of the org a page belongs to, or null when the page has no Salesforce session (e.g. Trailhead).
 // When on a *.visual.force.com page, the session in the cookie does not have API access,
 // so we read the corresponding session from *.salesforce.com page.
@@ -90,21 +97,29 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   } else if (request.message == "callAIAPI") {
     // Faire les appels API IA depuis le background script pour éviter les problèmes CORS
     const {endpoint, body, headers} = request;
-    fetch(endpoint, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body)
-    }).then(response => {
-      if (!response.ok) {
-        return response.json().then(errorData => {
-          throw new Error(errorData.error?.message || `Erreur API: ${response.status} ${response.statusText}`);
-        }).catch(() => {
-          throw new Error(`Erreur API: ${response.status} ${response.statusText}`);
-        });
+    aiEndpointsReady.then(() => {
+      if (!self.isAllowedAIEndpoint(endpoint)) {
+        sendResponse({success: false, error: "AI endpoint is not allowed"});
+        return;
       }
-      return response.json();
-    }).then(data => {
-      sendResponse({success: true, data});
+      fetch(endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body)
+      }).then(response => {
+        if (!response.ok) {
+          return response.json().then(errorData => {
+            throw new Error(errorData.error?.message || `Erreur API: ${response.status} ${response.statusText}`);
+          }).catch(() => {
+            throw new Error(`Erreur API: ${response.status} ${response.statusText}`);
+          });
+        }
+        return response.json();
+      }).then(data => {
+        sendResponse({success: true, data});
+      }).catch(error => {
+        sendResponse({success: false, error: error.message});
+      });
     }).catch(error => {
       sendResponse({success: false, error: error.message});
     });

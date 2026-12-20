@@ -84,6 +84,7 @@
   ],
   "background": {
     "scripts": [
+      "ai-endpoints.js",
       "background.js"
     ]
   },

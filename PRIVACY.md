@@ -10,7 +10,7 @@ A longer audit of network calls and permissions is in [docs/network-and-permissi
 
 Forge Inspector reads your Salesforce org through the official Salesforce APIs. It uses the session of the user who is logged in, or an OAuth token if you set up an External Client App for that org.
 
-It can read and change only what that Salesforce user is allowed to read and change. It reads the Salesforce `sid` cookie for Salesforce domains so it can reuse that session. The background page reads the cookie. It then passes the session value to the extension's own pages, which use it to call your org's API (`addon/background.js:74`, `addon/inspector.js:109`). "Login as Incognito" in the Users tab also puts the session in a URL on your own org (`/secur/frontdoor.jsp`), which it opens in an incognito window (`addon/popup.js:2229`).
+It can read and change only what that Salesforce user is allowed to read and change. It reads the Salesforce `sid` cookie for Salesforce domains so it can reuse that session. The background page reads the cookie. It then passes the session value to the extension's own pages, which use it to call your org's API (`addon/background.js:81`, `addon/inspector.js:109`). "Login as Incognito" in the Users tab also puts the session in a URL on your own org (`/secur/frontdoor.jsp`), which it opens in an incognito window (`addon/popup.js:2229`).
 
 It also reads settings, history, and tokens that the extension itself stored in the browser.
 
@@ -40,11 +40,13 @@ If you choose OpenAI, Mistral, or Anthropic and click Generate or Analyze, the e
 - Mistral: `https://api.mistral.ai/v1/chat/completions`
 - Anthropic: `https://api.anthropic.com/v1/messages`
 
+The background page calls only those three exact URLs. Any other address on that path is refused before the request is sent.
+
 The prompt can include the text you typed, the current query, Apex, or formula, object and field names, custom metadata, Apex class bodies you mentioned, and full Flow metadata when you analyze a flow. The Salesforce session id is not sent to those providers.
 
 To switch it off, set Default AI Provider back to empty, or clear the API key. The Generate and Analyze actions then do not call the provider.
 
-If you choose Agentforce, the extension sends the request only to your Salesforce org, using a prompt template in that org (`addon/ai-assistant.js:520`). Salesforce then processes it under your agreement with Salesforce.
+If you choose Agentforce, the extension sends the request only to your Salesforce org, using a prompt template in that org (`addon/ai-assistant.js:521`). Salesforce then processes it under your agreement with Salesforce.
 
 ## What is stored locally
 
