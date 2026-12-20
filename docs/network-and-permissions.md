@@ -23,13 +23,13 @@ Most calls go to your own Salesforce org. Four hosts are outside that org.
 
 | Destination | Endpoint | File:line | What is sent | When | Can it be switched off? |
 |---|---|---|---|---|---|
-| User's own org | `https://<org-host>/...` on the instance host and on Salesforce hosts such as `*.salesforce.com`, `*.force.com`, `*.lightning.force.com`, `*.visual.force.com`, `*.vf.force.com`, `*.salesforce-setup.com`, `*.cloudforce.com`, `*.visualforce.com`, `*.builder.salesforce-experience.com`, China hosts `*.sfcrmapps.cn` and `*.sfcrmproducts.cn`, military hosts `*.salesforce.mil`, `*.force.mil`, `*.cloudforce.mil`, `*.visualforce.mil`, `*.crmforce.mil`, and Microsoft Defender proxy hosts `*.force.com.mcas.ms` and `*.lightning.force.com.mcas.ms` | REST: `addon/inspector.js:147` and `addon/inspector.js:151`. SOAP: `addon/inspector.js:345`. OAuth: `addon/inspector.js:22`, `addon/inspector.js:40`, `addon/inspector.js:76`. Apex test list: `addon/apex-code.js:268`. Agentforce: `addon/ai-assistant.js:521`. Cookie session: `addon/background.js:24` and `addon/inspector.js:135`. | REST and SOAP send `Authorization: Bearer <session or OAuth token>` or `X-SFDC-Session`. Bodies are the query, record, metadata, Apex, or API request the tool needs. OAuth sends the client id, PKCE verifier, and authorization code to the org. The first session of an org also queries `Organization` for sandbox and instance name (`addon/inspector.js:119`). Data Transfer talks to a second org you are logged in to, still with that org's session. Login-as in a private window puts the session id in a frontdoor URL on the same org (`addon/popup.js:2229`). | After you open a tool, or after you use a feature on a Salesforce page. The content script asks the background page for the session when it finds a Salesforce page (`addon/button.js:18`). Org API work then runs for that tool. | You can stop using the tool, or remove the extension. There is no setting that turns off org API calls while a tool is open. OAuth starts only when a client id is stored for that org. |
+| User's own org | `https://<org-host>/...` on the instance host and on Salesforce hosts such as `*.salesforce.com`, `*.force.com`, `*.lightning.force.com`, `*.visual.force.com`, `*.vf.force.com`, `*.salesforce-setup.com`, `*.cloudforce.com`, `*.visualforce.com`, `*.builder.salesforce-experience.com`, China hosts `*.sfcrmapps.cn` and `*.sfcrmproducts.cn`, military hosts `*.salesforce.mil`, `*.force.mil`, `*.cloudforce.mil`, `*.visualforce.mil`, `*.crmforce.mil`, and Microsoft Defender proxy hosts `*.force.com.mcas.ms` and `*.lightning.force.com.mcas.ms` | REST: `addon/inspector.js:147` and `addon/inspector.js:151`. SOAP: `addon/inspector.js:345`. OAuth: `addon/inspector.js:22`, `addon/inspector.js:40`, `addon/inspector.js:76`. Apex test list: `addon/apex-code.js:268`. Agentforce: `callAgentForce` in `addon/ai-assistant.js`. Cookie session: `findSfHost` in `addon/background.js` and `addon/inspector.js:135`. | REST and SOAP send `Authorization: Bearer <session or OAuth token>` or `X-SFDC-Session`. Bodies are the query, record, metadata, Apex, or API request the tool needs. OAuth sends the client id, PKCE verifier, and authorization code to the org. The first session of an org also queries `Organization` for sandbox and instance name (`addon/inspector.js:119`). Data Transfer talks to a second org you are logged in to, still with that org's session. Login-as in a private window puts the session id in a frontdoor URL on the same org (`addon/popup.js:2229`). | After you open a tool, or after you use a feature on a Salesforce page. The content script asks the background page for the session when it finds a Salesforce page (`addon/button.js:18`). Org API work then runs for that tool. | You can stop using the tool, or remove the extension. There is no setting that turns off org API calls while a tool is open. OAuth starts only when a client id is stored for that org. |
 | Salesforce status | `https://api.status.salesforce.com/v1/instances/<InstanceName>/status` | `addon/popup.js:2031` | A GET request. The path contains the org instance name, such as `NA45`. No session id, token, query, or record is sent. The browser still sends normal request headers, including your IP address, to Salesforce. | When you open the Org tab of the popup, if this tab session has not already stored the result in `sessionStorage` under `<sfHost>_instanceStatus`. The default popup tab is Objects, not Org (`addon/popup.js:995`). | There is no setting. Do not open the Org tab if you do not want this call. The result is reused for the rest of the browser tab session. |
-| OpenAI | `https://api.openai.com/v1/chat/completions` | Endpoint: `addon/ai-endpoints.js:6`. Assistant reads it: `addon/ai-assistant.js:15`. Page asks background: `addon/ai-assistant.js:401`. Background allow-list check: `addon/background.js:100`. Background fetch: `addon/background.js:105`. | POST JSON. Headers: `Content-Type: application/json` and `Authorization: Bearer <your OpenAI API key>`. Body: `model` (`gpt-4o-mini`), `messages` (system prompt plus user prompt), `temperature`, `max_tokens`. The prompt can include your description, current SOQL, Apex, or formula, object and field names and labels, custom-object metadata, Apex class bodies you mentioned, and full Flow metadata when you analyze a flow. No Salesforce session id is sent. | Only when you click Generate or Analyze, OpenAI is selected, and an API key is saved. | Yes. Default AI Provider is empty (`addon/options.js:806`). Clear the provider, or clear the OpenAI API key. The AI buttons then refuse to call. |
-| Mistral | `https://api.mistral.ai/v1/chat/completions` | Endpoint: `addon/ai-endpoints.js:7`. Assistant reads it: `addon/ai-assistant.js:20`. Same send path as OpenAI. | Same shape as OpenAI, with model `mistral-small` and your Mistral API key. The prompt can include the same org metadata, query, code, or flow text. | Only when you click Generate or Analyze, Mistral is selected, and an API key is saved. | Yes. Same Options control. Default is off. |
-| Anthropic | `https://api.anthropic.com/v1/messages` | Endpoint: `addon/ai-endpoints.js:8`. Assistant reads it: `addon/ai-assistant.js:25`. Page asks background: `addon/ai-assistant.js:472`. Background allow-list check: `addon/background.js:100`. Background fetch: `addon/background.js:105`. | POST JSON. Headers: `Content-Type: application/json`, `x-api-key: <your Anthropic API key>`, `anthropic-version: 2023-06-01`. Body: `model` (`claude-3-5-sonnet-20241022`), `max_tokens`, `system`, `messages`. The prompt can include the same org metadata, query, code, or flow text. | Only when you click Generate or Analyze, Anthropic is selected, and an API key is saved. | Yes. Same Options control. Default is off. |
+| OpenAI | `https://api.openai.com/v1/chat/completions` | Endpoint: `AI_ENDPOINTS.openai` in `addon/ai-endpoints.js`. Assistant reads it: the `AIAssistant` constructor in `addon/ai-assistant.js`. Page asks background: `callOpenAICompatibleAPI` in `addon/ai-assistant.js`. Background allow-list check: the `"callAIAPI"` message handler in `addon/background.js`. Background fetch: the `"callAIAPI"` message handler in `addon/background.js`. | POST JSON. Headers: `Content-Type: application/json` and `Authorization: Bearer <your OpenAI API key>`. Body: `model` (`gpt-4o-mini`), `messages` (system prompt plus user prompt), `temperature`, `max_tokens`. The prompt can include your description, current SOQL, Apex, or formula, object and field names and labels, custom-object metadata, Apex class bodies you mentioned, and full Flow metadata when you analyze a flow. No Salesforce session id is sent. | Only when you click Generate or Analyze, OpenAI is selected, and an API key is saved. | Yes. Default AI Provider is empty (`addon/options.js:806`). Clear the provider, or clear the OpenAI API key. The AI buttons then refuse to call. |
+| Mistral | `https://api.mistral.ai/v1/chat/completions` | Endpoint: `AI_ENDPOINTS.mistral` in `addon/ai-endpoints.js`. Assistant reads it: the `AIAssistant` constructor in `addon/ai-assistant.js`. Same send path as OpenAI. | Same shape as OpenAI, with model `mistral-small` and your Mistral API key. The prompt can include the same org metadata, query, code, or flow text. | Only when you click Generate or Analyze, Mistral is selected, and an API key is saved. | Yes. Same Options control. Default is off. |
+| Anthropic | `https://api.anthropic.com/v1/messages` | Endpoint: `AI_ENDPOINTS.anthropic` in `addon/ai-endpoints.js`. Assistant reads it: the `AIAssistant` constructor in `addon/ai-assistant.js`. Page asks background: `callAnthropicAPI` in `addon/ai-assistant.js`. Background allow-list check: the `"callAIAPI"` message handler in `addon/background.js`. Background fetch: the `"callAIAPI"` message handler in `addon/background.js`. | POST JSON. Headers: `Content-Type: application/json`, `x-api-key: <your Anthropic API key>`, `anthropic-version: 2023-06-01`. Body: `model` (`claude-3-5-sonnet-20241022`), `max_tokens`, `system`, `messages`. The prompt can include the same org metadata, query, code, or flow text. | Only when you click Generate or Analyze, Anthropic is selected, and an API key is saved. | Yes. Same Options control. Default is off. |
 
-Agentforce is an AI provider too. It calls your org at `/services/data/v<apiVersion>/einstein/prompt-templates/<name>/generations` (`addon/ai-assistant.js:521`). That stays on the user's own org row. It runs only when you choose Agentforce, save a prompt template name, and click Generate or Analyze.
+Agentforce is an AI provider too. It calls your org at `/services/data/v<apiVersion>/einstein/prompt-templates/<name>/generations` (`callAgentForce` in `addon/ai-assistant.js`). That stays on the user's own org row. It runs only when you choose Agentforce, save a prompt template name, and click Generate or Analyze.
 
 REST calls to the org set `Sforce-Call-Options: client=SalesforceInspectorAdvanced` (`addon/inspector.js:156`). SOAP calls set `CallOptions: client:SalesforceInspectorAdvanced` (`addon/inspector.js:349`). Those two lines are the only places that set that client name.
 
@@ -41,17 +41,17 @@ Custom links you add in Options are links you click. The extension does not fetc
 
 ### What the AI prompt can contain
 
-Data Export sends the description, up to 50 object names and labels, the current query, and custom object and field metadata gathered for the prompt (`addon/data-export.js:2337`, `addon/ai-assistant.js:107`). Apex Runner sends the description, the current script, mentioned class bodies, and mentioned object fields (`addon/apex-runner.js:982`). Formula Helper sends the description, object name, up to 100 fields, and the current formula (`addon/formula-helper.js:557`). Flow analysis sends the flow label, API name, status, and full Flow metadata (`addon/popup.js:1517`, `addon/ai-assistant.js:886`).
+Data Export sends the description, up to 50 object names and labels, the current query, and custom object and field metadata gathered for the prompt (`addon/data-export.js:2337`, `buildRAGContext` in `addon/ai-assistant.js`). Apex Runner sends the description, the current script, mentioned class bodies, and mentioned object fields (`addon/apex-runner.js:982`). Formula Helper sends the description, object name, up to 100 fields, and the current formula (`addon/formula-helper.js:557`). Flow analysis sends the flow label, API name, status, and full Flow metadata (`addon/popup.js:1517`, `buildFlowDescriptionPrompt` in `addon/ai-assistant.js`).
 
 The API keys stay in `localStorage` as `aiProvider_openai_apiKey`, `aiProvider_mistral_apiKey`, and `aiProvider_anthropic_apiKey`. They are sent only to the matching provider.
 
-The background page calls only these three exact URLs (`addon/ai-endpoints.js:5`, `addon/background.js:100`):
+The background page calls only these three exact URLs (`AI_ENDPOINTS` in `addon/ai-endpoints.js`, the `"callAIAPI"` message handler in `addon/background.js`):
 
 - `https://api.openai.com/v1/chat/completions`
 - `https://api.mistral.ai/v1/chat/completions`
 - `https://api.anthropic.com/v1/messages`
 
-Any other `endpoint` on a `callAIAPI` message is refused before `fetch`, and the page receives `{success: false, error: "AI endpoint is not allowed"}`. Firefox loads `addon/ai-endpoints.js` before `addon/background.js` (`addon/manifest-firefox.json:87`). Chrome runs `addon/background.js` as a classic service worker (`addon/manifest-chrome.json:120`), and that file loads `ai-endpoints.js` with `importScripts` (`addon/background.js:8-9`). A service worker may not use `import()`, so the manifest does not declare `"type": "module"`.
+Any other `endpoint` on a `callAIAPI` message is refused before `fetch`, and the page receives `{success: false, error: "AI endpoint is not allowed"}`. The allowed call is sent with `redirect: "error"`, so a redirect to any other address fails instead of being followed. Firefox loads `addon/ai-endpoints.js` before `addon/background.js` (`background.scripts` in `addon/manifest-firefox.json`). Chrome runs `addon/background.js` as a classic service worker (`background.service_worker` in `addon/manifest-chrome.json`), and that file loads `ai-endpoints.js` with `importScripts` (the `importScripts` call at the top in `addon/background.js`). A service worker may not use `import()`, so the manifest does not declare `"type": "module"`.
 
 ## Links only (not called)
 
@@ -75,7 +75,7 @@ These grep hits are not network calls by the extension. The appendix lists every
 | Salesforce status page links | 2 | `https://status.salesforce.com/instances/...` links on the Org tab. The fetch goes to `api.status.salesforce.com`, which is in the network table. |
 | Salesforce documentation help fields | 2 | Help URLs that are not fetched unless clicked. |
 | Flow test metadata | 2 | Sample URLs in `addon/testing/Hardcoded_Url.flow-meta.xml`. Tests are stripped from the release zip. |
-| Cookie lookup URL | 1 | `addon/background.js:76` reads the `sid` cookie. It does not fetch that URL. |
+| Cookie lookup URL | 1 | The `"getSession"` message handler in `addon/background.js` reads the `sid` cookie. It does not fetch that URL. |
 | Explore API sample CSV | 1 | `https://ft.com/...` is sample text. It goes to the user's org only if the user runs that sample. |
 | PKCE RFC comment | 1 | `addon/inspector.js:35`. |
 | Placeholders and a dummy parse URL | 3 | `addon/options.js:1275`, `addon/org-launcher.html:15`, `addon/org-launcher.js:98`. |
@@ -88,14 +88,14 @@ No permission in the Chrome or Firefox build is unused. There are no optional pe
 
 | Permission | Why it is needed | Used at |
 |---|---|---|
-| `cookies` | Read the Salesforce `sid` cookie so the tools can call the org as the logged-in user. | `addon/background.js:24`, `addon/background.js:37`, `addon/background.js:66`, `addon/background.js:76` |
+| `cookies` | Read the Salesforce `sid` cookie so the tools can call the org as the logged-in user. | `findSfHost` in `addon/background.js`, the `"getSessionHosts"` message handler in `addon/background.js`, the `"getSession"` message handler in `addon/background.js` |
 | `storage` | Save the org launcher list, the formula-editor toggle, and the metadata cache in `chrome.storage.local`. | `addon/org-launcher.js:33`, `addon/formula-inline.js:26`, `addon/cache.js:33` |
 
 ### Firefox (`addon/manifest-firefox.json`, same in `target/firefox/dist/manifest.json`)
 
 | Permission | Why it is needed | Used at |
 |---|---|---|
-| `cookies` | Same Salesforce `sid` cookie read as Chrome. | `addon/background.js:24` |
+| `cookies` | Same Salesforce `sid` cookie read as Chrome. | `findSfHost` in `addon/background.js` |
 | `storage` | Same `chrome.storage.local` use as Chrome. | `addon/org-launcher.js:33`, `addon/formula-inline.js:26`, `addon/cache.js:33` |
 | `unlimitedStorage` | Lets the metadata cache grow past the default storage quota. | `addon/cache.js:40` writes describe and dependency data to `chrome.storage.local`. Chrome does not request this permission. |
 
@@ -103,23 +103,23 @@ No permission in the Chrome or Firefox build is unused. There are no optional pe
 
 | Host | Why it is needed | Used at |
 |---|---|---|
-| `https://*.salesforce.com/*` | Call the org API, read the session cookie, and run on Salesforce pages. | `addon/inspector.js:151`, `addon/background.js:34` |
-| `https://*.force.com/*` | Lightning, Visualforce, and other Force.com hosts of the org. | `addon/inspector.js:151`, `addon/background.js:34` |
-| `https://*.cloudforce.com/*` | Older Salesforce cloud hosts. | `addon/background.js:34` |
-| `https://*.visualforce.com/*` | Visualforce pages of the org. | `addon/button.js:16`, `addon/background.js:34` |
-| `https://*.sfcrmapps.cn/*` | Salesforce China hosts. | `addon/background.js:34` |
-| `https://*.sfcrmproducts.cn/*` | Salesforce China product hosts. | `addon/background.js:34` |
-| `https://*.salesforce.mil/*` | Salesforce military hosts. | `addon/background.js:34` |
-| `https://*.force.mil/*` | Military Force.com hosts. Used for cookie lookup. Content scripts do not list this pattern; they list the Lightning and Visualforce military hosts. | `addon/background.js:34` |
-| `https://*.cloudforce.mil/*` | Military cloud hosts. | `addon/background.js:34` |
-| `https://*.visualforce.mil/*` | Military Visualforce hosts. | `addon/background.js:34` |
-| `https://*.crmforce.mil/*` | Military CRM hosts. | `addon/background.js:34` |
-| `https://*.force.com.mcas.ms/*` | Salesforce behind Microsoft Defender for Cloud Apps. | `addon/background.js:29` |
-| `https://*.salesforce-setup.com/*` | Setup pages of the org. | `addon/button.js:16`, `addon/background.js:34` |
+| `https://*.salesforce.com/*` | Call the org API, read the session cookie, and run on Salesforce pages. | `addon/inspector.js:151`, `findSfHost` in `addon/background.js` |
+| `https://*.force.com/*` | Lightning, Visualforce, and other Force.com hosts of the org. | `addon/inspector.js:151`, `findSfHost` in `addon/background.js` |
+| `https://*.cloudforce.com/*` | Older Salesforce cloud hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.visualforce.com/*` | Visualforce pages of the org. | `addon/button.js:16`, `findSfHost` in `addon/background.js` |
+| `https://*.sfcrmapps.cn/*` | Salesforce China hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.sfcrmproducts.cn/*` | Salesforce China product hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.salesforce.mil/*` | Salesforce military hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.force.mil/*` | Military Force.com hosts. Used for cookie lookup. Content scripts do not list this pattern; they list the Lightning and Visualforce military hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.cloudforce.mil/*` | Military cloud hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.visualforce.mil/*` | Military Visualforce hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.crmforce.mil/*` | Military CRM hosts. | `findSfHost` in `addon/background.js` |
+| `https://*.force.com.mcas.ms/*` | Salesforce behind Microsoft Defender for Cloud Apps. | `findSfHost` in `addon/background.js` |
+| `https://*.salesforce-setup.com/*` | Setup pages of the org. | `addon/button.js:16`, `findSfHost` in `addon/background.js` |
 | `https://*.builder.salesforce-experience.com/*` | Experience Builder pages. | `addon/button.js:16` |
-| `https://api.openai.com/*` | AI generation when you choose OpenAI and click Generate. | `addon/ai-endpoints.js:6`, `addon/background.js:105` |
-| `https://api.mistral.ai/*` | AI generation when you choose Mistral and click Generate. | `addon/ai-endpoints.js:7`, `addon/background.js:105` |
-| `https://api.anthropic.com/*` | AI generation when you choose Anthropic and click Generate. | `addon/ai-endpoints.js:8`, `addon/background.js:105` |
+| `https://api.openai.com/*` | AI generation when you choose OpenAI and click Generate. | `AI_ENDPOINTS.openai` in `addon/ai-endpoints.js`, the `"callAIAPI"` message handler in `addon/background.js` |
+| `https://api.mistral.ai/*` | AI generation when you choose Mistral and click Generate. | `AI_ENDPOINTS.mistral` in `addon/ai-endpoints.js`, the `"callAIAPI"` message handler in `addon/background.js` |
+| `https://api.anthropic.com/*` | AI generation when you choose Anthropic and click Generate. | `AI_ENDPOINTS.anthropic` in `addon/ai-endpoints.js`, the `"callAIAPI"` message handler in `addon/background.js` |
 
 `https://api.status.salesforce.com/*` is **not** in the manifest. The Org tab still requests that public status URL from the extension page (`addon/popup.js:2031`). The fetch works without a host permission because the status API answers CORS for any origin. Evidence:
 
@@ -157,6 +157,8 @@ The content scripts are `button.js`, `inspect-inline.js`, and `formula-inline.js
 
 ## Appendix: every links-only grep hit
 
+This list uses line numbers because it is a snapshot of the grep. The sections above name functions instead, so they stay right when lines move.
+
 `git grep -nE "https?://" addon/` found 761 lines. The 10 lines in the network-calls table are:
 
 - `addon/ai-endpoints.js:6` — OpenAI chat completions endpoint. Called only when the user asks the AI assistant to generate text and OpenAI is the selected provider.
@@ -176,9 +178,9 @@ The other 751 lines are links only:
 |---|---|
 | `addon/apex-code.js:167` | URL on the user's own Salesforce org, used as a link, a constructed address, or a string. Not a third-party call. |
 | `addon/apex-runner.js:1443` | Documentation link the user can click. The extension does not fetch it. |
-| `addon/background.js:16` | Comment or a check that a tab URL starts with https://. Not a network call. |
-| `addon/background.js:76` | Cookie lookup URL for the Salesforce sid cookie. The background page reads the cookie. It does not fetch this URL. |
-| `addon/background.js:134` | Comment or a check that a tab URL starts with https://. Not a network call. |
+| `addon/background.js:17` | Comment or a check that a tab URL starts with https://. Not a network call. |
+| `addon/background.js:77` | Cookie lookup URL for the Salesforce sid cookie. The background page reads the cookie. It does not fetch this URL. |
+| `addon/background.js:137` | Comment or a check that a tab URL starts with https://. Not a network call. |
 | `addon/button.js:63` | Namespace URI in SVG, SOAP, XML, or metadata. The browser does not fetch it. |
 | `addon/button.js:70` | Namespace URI in SVG, SOAP, XML, or metadata. The browser does not fetch it. |
 | `addon/button.js:200` | Namespace URI in SVG, SOAP, XML, or metadata. The browser does not fetch it. |
@@ -502,6 +504,7 @@ The other 751 lines are links only:
 | `addon/manifest-chrome.json:103` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-chrome.json:104` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-chrome.json:105` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
+| `addon/manifest-chrome.json:143` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-chrome.json:144` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-chrome.json:145` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-chrome.json:146` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
@@ -520,7 +523,6 @@ The other 751 lines are links only:
 | `addon/manifest-chrome.json:159` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-chrome.json:160` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-chrome.json:161` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
-| `addon/manifest-chrome.json:162` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-firefox.json:32` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-firefox.json:33` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest-firefox.json:34` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
@@ -593,6 +595,7 @@ The other 751 lines are links only:
 | `addon/manifest.json:103` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest.json:104` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest.json:105` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
+| `addon/manifest.json:143` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest.json:144` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest.json:145` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest.json:146` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
@@ -611,7 +614,6 @@ The other 751 lines are links only:
 | `addon/manifest.json:159` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest.json:160` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/manifest.json:161` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
-| `addon/manifest.json:162` | Manifest host permission, content-script match, or web-accessible match for the user's Salesforce org. Not a request by itself. |
 | `addon/metadata-retrieve.js:8` | Comment citing Salesforce documentation. Not a network call. |
 | `addon/metadata-retrieve.js:694` | Namespace URI in SVG, SOAP, XML, or metadata. The browser does not fetch it. |
 | `addon/options.js:1033` | Link the user can click. The extension does not fetch this URL. |

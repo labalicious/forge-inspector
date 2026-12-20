@@ -58,6 +58,7 @@ function loadBackground({chromeWorker}) {
   let listeners = [];
   let fetched = [];
   let imported = [];
+  let inits = [];
   let ctx = {
     console,
     chrome: {
@@ -65,8 +66,9 @@ function loadBackground({chromeWorker}) {
       commands: {onCommand: {addListener() {}}},
       tabs: {query() {}, reload() {}},
     },
-    fetch: url => {
+    fetch: (url, init) => {
       fetched.push(url);
+      inits.push(init);
       return Promise.resolve({ok: true, json: () => Promise.resolve({ok: 1})});
     },
   };
@@ -84,7 +86,7 @@ function loadBackground({chromeWorker}) {
     let keepOpen = listeners[0]({message: "callAIAPI", endpoint, body: {}, headers: {}}, {}, r => resolve(JSON.parse(JSON.stringify(r))));
     assert.equal(keepOpen, true);
   });
-  return {send, fetched, imported};
+  return {send, fetched, imported, inits};
 }
 
 for (let chromeWorker of [true, false]) {
@@ -102,7 +104,22 @@ for (let chromeWorker of [true, false]) {
         assert.equal((await bg.send(good)).success, true);
       }
       assert.equal(bg.fetched.length, 3);
+      for (let init of bg.inits) {
+        assert.equal(init.redirect, "error", "an allowed call must not follow a redirect to another host");
+      }
       assert.deepEqual([...bg.imported], chromeWorker ? ["ai-endpoints.js"] : []);
     });
   });
 }
+
+describe("committed manifests", () => {
+  it("addon/manifest.json matches manifest-chrome.json (README installs addon/ unbuilt)", () => {
+    let read = name => JSON.parse(readFileSync(new URL(`../addon/${name}`, import.meta.url), "utf8"));
+    assert.deepEqual(read("manifest.json"), read("manifest-chrome.json"));
+  });
+  it("Chrome runs background.js as a classic service worker, so importScripts works", () => {
+    let manifest = JSON.parse(readFileSync(new URL("../addon/manifest-chrome.json", import.meta.url), "utf8"));
+    assert.equal(manifest.background.service_worker, "background.js");
+    assert.equal(manifest.background.type, undefined);
+  });
+});

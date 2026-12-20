@@ -105,6 +105,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       }
       fetch(endpoint, {
         method: "POST",
+        // Only the exact allow-listed URL: a redirect elsewhere fails instead of being followed.
+        redirect: "error",
         headers,
         body: JSON.stringify(body)
       }).then(response => {
