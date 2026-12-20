@@ -1,36 +1,3 @@
-@font-face {
-  font-family:'Salesforce Sans';
-  src:url(fonts/SalesforceSans-Light.woff2);
-  font-weight:300
-}
-@font-face {
-  font-family:'Salesforce Sans';
-  src:url(fonts/SalesforceSans-LightItalic.woff2);
-  font-style:italic;
-  font-weight:300
-}
-@font-face {
-  font-family:'Salesforce Sans';
-  src:url(fonts/SalesforceSans-Regular.woff2);
-  font-weight:400
-}
-@font-face {
-  font-family:'Salesforce Sans';
-  src:url(fonts/SalesforceSans-Italic.woff2);
-  font-style:italic;
-  font-weight:400
-}
-@font-face {
-  font-family:'Salesforce Sans';
-  src:url(fonts/SalesforceSans-Bold.woff2);
-  font-weight:700
-}
-@font-face {
-  font-family:'Salesforce Sans';
-  src:url(fonts/SalesforceSans-BoldItalic.woff2);
-  font-style:italic;
-  font-weight:700
-}
 * {
   box-sizing: border-box;
   vertical-align: middle;
@@ -39,17 +6,14 @@ html {
   height: 100%;
 }
 body {
-  font-family: "Salesforce Sans", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: .8125rem;
   overflow-y: auto;
   margin: 0;
   min-height: 100%;
   display: flex;
   background-color: #B0C4DF !important;
-  background-image: url(images/lightning_blue_background.png) !important;
-  background-repeat: no-repeat !important;
-  background-size: contain !important;
-  background-position: 0px 48px !important;
+  background-image: linear-gradient(180deg, #c5d4e8 0%, #B0C4DF 70%) !important;
 }
 #root {
   display: flex;
@@ -150,10 +114,7 @@ body {
 
 .prod {
   background-color: #e0a4b5 !important;
-  background-image: url(images/lightning_red_background.png) !important;
-  background-repeat: no-repeat !important;
-  background-size: contain !important;
-  background-position: 0px 48px !important;
+  background-image: linear-gradient(180deg, #e8b8c4 0%, #e0a4b5 70%) !important;
 }
 
 .center-label {

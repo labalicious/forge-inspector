@@ -4,7 +4,10 @@ let sfHost = args.get("host");
 initButton(sfHost, true);
 addEventListener("message", e => {
   if (e.data.insextLoaded) {
-    parent.insextTestLoaded({getRecordId: window[0].getRecordId});
+    parent.insextTestLoaded({
+      getRecordId: window[0].getRecordId,
+      shouldShowExternalClientAppWizard: window[0].shouldShowExternalClientAppWizard
+    });
   }
 });
 document.querySelector(".insext-btn").click();

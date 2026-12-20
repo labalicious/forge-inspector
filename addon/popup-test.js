@@ -1,7 +1,29 @@
 export async function popupTest(test) {
   console.log("TEST popup");
-  let {assertEquals, loadPage} = test;
-  let {getRecordId} = await loadPage("test-page.html");
+  let {assertEquals, loadPage, sfHost} = test;
+  let {getRecordId, shouldShowExternalClientAppWizard} = await loadPage("test-page.html");
+  let clientIdKey = sfHost + "_clientId";
+  let savedClientId = localStorage.getItem(clientIdKey);
+  let savedBanner = localStorage.getItem("showExternalClientAppBanner");
+  localStorage.removeItem(clientIdKey);
+  localStorage.removeItem("showExternalClientAppBanner");
+  assertEquals(false, shouldShowExternalClientAppWizard()); // no client id: tools stay usable, no forced wizard
+  localStorage.setItem(clientIdKey, "");
+  assertEquals(false, shouldShowExternalClientAppWizard()); // empty string is no key, still no forced wizard
+  localStorage.setItem(clientIdKey, "saved-client-id");
+  assertEquals(false, shouldShowExternalClientAppWizard());
+  localStorage.setItem("showExternalClientAppBanner", "true");
+  assertEquals(true, shouldShowExternalClientAppWizard()); // asked for: shows on the first render
+  if (savedClientId == null) {
+    localStorage.removeItem(clientIdKey);
+  } else {
+    localStorage.setItem(clientIdKey, savedClientId);
+  }
+  if (savedBanner == null) {
+    localStorage.removeItem("showExternalClientAppBanner");
+  } else {
+    localStorage.setItem("showExternalClientAppBanner", savedBanner);
+  }
   // Classic & Console
   assertEquals("001i0000007BlV0", getRecordId(new URL("https://na1.salesforce.com/001i0000007BlV0"))); // classic record detail page
   assertEquals("001i0000007BlV0", getRecordId(new URL("https://cs81.salesforce.com/001i0000007BlV0"))); // in sandbox

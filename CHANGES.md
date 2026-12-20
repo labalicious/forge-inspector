@@ -1,6 +1,12 @@
 # Release Notes
 ## Version 1.0.0
 
+- Font: Salesforce Sans is removed; the UI uses the system font stack (-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif)
+- Icons: SLDS icons are shipped unmodified; recolored or edited copies were restored or replaced with Lucide; THIRD-PARTY-NOTICES.txt lists the icon inventory
+- Popup: the External Client App setup wizard opens when the person asks for it ("Secure with External Client App"), at once, and is not forced when no client id is saved
+- Favicon: Salesforce pages use the Lucide cloud in the per-org color; extension pages use The Forge Labs flame mark
+- Popup: language and locale show as Unicode flag emoji from the country code
+- Pages: Lightning background images are replaced with CSS colors of the same blue and red tones
 - Icons: toolbar and store icons at 16, 32, 48 and 128 px from The Forge Labs flame mark
 - License: keep the MIT copyright notice for Thomas Prouvot next to Olivier Dufour and The Forge Labs
 - README: drop upstream store badges and store links; install from source until Forge Inspector is published; point the icon and how-to at this repository

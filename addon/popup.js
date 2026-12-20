@@ -183,7 +183,9 @@ class App extends React.PureComponent {
       apexCodeHref: "apex-code.html?" + hostArg,
       dependencyHref: "dependency.html?" + hostArg,
       latestNotesViewed: localStorage.getItem("latestReleaseNotesVersionViewed") === this.props.addonVersion,
-      buttonTooltip: ""
+      buttonTooltip: "",
+      //first render must already know whether the External Client App wizard is showing
+      showExternalClientAppBanner: shouldShowExternalClientAppWizard()
     };
     this.onContextUrlMessage = this.onContextUrlMessage.bind(this);
     this.onShortcutKey = this.onShortcutKey.bind(this);
@@ -193,6 +195,7 @@ class App extends React.PureComponent {
     this.onCloseBanner = this.onCloseBanner.bind(this);
     this.handleSecureWithConnectedApp = this.handleSecureWithConnectedApp.bind(this);
     this.onGetNewToken = this.onGetNewToken.bind(this);
+    this.onTokenStored = this.onTokenStored.bind(this);
     this.getBannerSecureApp = this.getBannerSecureApp.bind(this);
     this.getBannerInvalidToken = this.getBannerInvalidToken.bind(this);
     this.getFlowId = this.getFlowId.bind(this);
@@ -511,12 +514,14 @@ class App extends React.PureComponent {
     let {sfHost} = this.props;
     addEventListener("message", this.onContextUrlMessage);
     addEventListener("keydown", this.onShortcutKey);
+    addEventListener("storage", this.onTokenStored);
     parent.postMessage({insextLoaded: true}, "*");
     this.setOrgInfo(sfHost);
   }
   componentWillUnmount() {
     removeEventListener("message", this.onContextUrlMessage);
     removeEventListener("keydown", this.onShortcutKey);
+    removeEventListener("storage", this.onTokenStored);
   }
   setOrgInfo(sfHost) {
     let orgInfo = JSON.parse(sessionStorage.getItem(sfHost + "_orgInfo"));
@@ -539,6 +544,9 @@ class App extends React.PureComponent {
     sfConn.authenticate(sfHost);
   }
   onTokenStored(e) {
+    if (e.key == "showExternalClientAppBanner") {
+      this.setState({showExternalClientAppBanner: e.newValue === "true"});
+    }
     if (e.key?.endsWith("_access__token") && e.newValue) {
       location.reload();
     }
@@ -546,6 +554,7 @@ class App extends React.PureComponent {
   handleSecureWithConnectedApp(e) {
     e.preventDefault();
     localStorage.setItem("showExternalClientAppBanner", "true");
+    this.setState({showExternalClientAppBanner: true});
   }
   getBannerInvalidToken(sessionError) {
     let {sfHost} = this.props;
@@ -659,6 +668,7 @@ class App extends React.PureComponent {
     parent.postMessage({showInvalidTokenBanner: false}, "*");
 
     localStorage.removeItem("showExternalClientAppBanner");
+    this.setState({showExternalClientAppBanner: false});
   }
   render() {
     let {
@@ -668,13 +678,12 @@ class App extends React.PureComponent {
       inInspector,
       addonVersion
     } = this.props;
-    let {isInSetup, contextUrl, apiVersionInput, exportHref, importHref, apexRunnerHref, streamingHref, limitsHref, apexCodeHref, dependencyHref, isFieldsPresent, latestNotesViewed, buttonTooltip} = this.state;
+    let {isInSetup, contextUrl, apiVersionInput, exportHref, importHref, apexRunnerHref, streamingHref, limitsHref, apexCodeHref, dependencyHref, isFieldsPresent, latestNotesViewed, buttonTooltip, showExternalClientAppBanner} = this.state;
     let hostArg = new URLSearchParams();
     hostArg.set("host", sfHost);
     let linkInNewTab = JSON.parse(localStorage.getItem("openLinksInNewTab"));
     let linkTarget = inDevConsole || linkInNewTab ? "_blank" : "_top";
     let bannerMessage;
-    let showExternalClientAppBanner = localStorage.getItem("showExternalClientAppBanner") === "true";
     if (showExternalClientAppBanner) {
       bannerMessage = this.getBannerSecureApp(contextUrl);
     } else {
@@ -690,16 +699,7 @@ class App extends React.PureComponent {
                 h("div", {className: "slds-media__figure popup-media__figure"},
                   h("span", {className: "popup-icon_container", title: "Close Forge Inspector"},
                     h("svg", {className: "slds-icon popup-header__icon", viewBox: "0 0 24 24", onClick: closePopup},
-                      h("path", {
-                        d: `
-                        M11 9c-.5 0-1-.5-1-1s.5-1 1-1 1 .5 1 1-.5 1-1 1z
-                        m1 5.8c0 .2-.1.3-.3.3h-1.4c-.2 0-.3-.1-.3-.3v-4.6c0-.2.1-.3.3-.3h1.4c.2.0.3.1.3.3z
-                        M11 3.8c-4 0-7.2 3.2-7.2 7.2s3.2 7.2 7.2 7.2s7.2-3.2 7.2-7.2s-3.2-7.2-7.2-7.2z
-                        m0 12.5c-2.9 0-5.3-2.4-5.3-5.3s2.4-5.3 5.3-5.3s5.3 2.4 5.3 5.3-2.4 5.3-5.3 5.3z
-                        M 17.6 15.9c-.2-.2-.3-.2-.5 0l-1.4 1.4c-.2.2-.2.3 0 .5l4 4c.2.2.3.2.5 0l1.4-1.4c.2-.2.2-.3 0-.5z
-                        `,
-                        fill: "#061c3f"
-                      })
+                      h("use", {xlinkHref: "symbols.svg#search", style: {fill: "#061c3f"}})
                     )
                   )
                 ),
@@ -2517,9 +2517,9 @@ class UserDetails extends React.PureComponent {
               h("tr", {},
                 h("th", {}, "Language:"),
                 h("td", {},
-                  h("div", {className: "flag flag-" + sfLocaleKeyToCountryCode(user.LanguageLocaleKey), title: "Language: " + user.LanguageLocaleKey}),
+                  h("span", {className: "flag", title: "Language: " + user.LanguageLocaleKey}, countryCodeToFlag(sfLocaleKeyToCountryCode(user.LanguageLocaleKey))),
                   " | ",
-                  h("div", {className: "flag flag-" + sfLocaleKeyToCountryCode(user.LocaleSidKey), title: "Locale: " + user.LocaleSidKey})
+                  h("span", {className: "flag", title: "Locale: " + user.LocaleSidKey}, countryCodeToFlag(sfLocaleKeyToCountryCode(user.LocaleSidKey)))
                 )
               )
             )
@@ -3433,6 +3433,14 @@ function sfLocaleKeyToCountryCode(localeKey) {
   const splitted = localeKey.split("_");
   return splitted[(splitted.length > 1 && !localeKey.includes("_LATN_")) ? 1 : 0].toLowerCase();
 }
+function countryCodeToFlag(countryCode) {
+  //Unicode regional-indicator flag from a 2-letter country code, or the code as text.
+  if (!countryCode || !/^[A-Za-z]{2}$/.test(countryCode)) {
+    return countryCode || "";
+  }
+  let upper = countryCode.toUpperCase();
+  return String.fromCodePoint(0x1F1E6 + upper.charCodeAt(0) - 65, 0x1F1E6 + upper.charCodeAt(1) - 65);
+}
 
 function getLinkTarget(e) {
   if (JSON.parse(localStorage.getItem("openLinksInNewTab")) || (e?.ctrlKey || e?.metaKey)) {
@@ -3442,4 +3450,13 @@ function getLinkTarget(e) {
   }
 }
 
+function shouldShowExternalClientAppWizard() {
+  //The setup wizard shows when the person asked for it ("Secure with External Client App"),
+  //read on the first render and set again by setState on click and close.
+  //An org with no saved client id does NOT get the wizard forced on it: sign-in then uses
+  //the browser's Salesforce session, and every tool must stay usable.
+  return localStorage.getItem("showExternalClientAppBanner") === "true";
+}
+
 window.getRecordId = getRecordId; // for unit tests
+window.shouldShowExternalClientAppWizard = shouldShowExternalClientAppWizard; // for unit tests

@@ -59,14 +59,15 @@ function updateFavIcon(iFrameLocalStorage) {
       if (fav.substring(0, 4).toLowerCase() == "http"){
         favicon = fav;
       } else {
-        favicon = "data:image/svg+xml;base64," + btoa(`<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="295" height="295"><path fill="${fav}" d="M 34.333589,166.26501 C -8.096967,167.82209 -9.2647804,78.289729 45.233181,89.967864 42.469356,68.402242 53.913928,55.47844 75.012424,62.874592 73.143923,13.398228 116.66444,6.041003 143.52415,27.100572 c 33.94444,-38.927115 69.67954,-9.614997 67.34391,21.838112 55.43221,-37.25325 84.82218,14.519814 52.43482,57.612136 47.41323,5.6055 32.27058,60.68737 -9.07002,60.33703" id="path2" style="stroke-width:3.89271" /> <text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:44.4313px;line-height:0.75;font-family:sans-serif;text-align:end;text-anchor:end;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1.12462" x="247.08156" y="107.29181" id="text12"><tspan style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:72.7057px;font-family:Arial;-inkscape-font-specification:'Arial Bold Italic';text-align:end;text-anchor:end;fill:#ffffff;fill-opacity:1;stroke-width:1.12462" x="247.08156" y="107.29181" id="tspan4">SFI</tspan><tspan style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial;-inkscape-font-specification:'Arial Bold Italic';text-align:end;text-anchor:end;fill:#ffffff;fill-opacity:1;stroke-width:1.12462" x="247.08156" y="159.8015" id="tspan10"><tspan style="font-size:68.6665px;fill:#ffffff;stroke-width:1.12462" id="tspan6">A</tspan><tspan style="font-size:28.2745px;fill:#ffffff;fill-opacity:1;stroke-width:1.12462" id="tspan8">dvanced</tspan></tspan></text></svg>`);
+        // The Forge Labs flame mark; the per-org color tints the charcoal square.
+        favicon = "data:image/svg+xml;base64," + btoa(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${fav}"/><path transform="translate(3.2 6.8) scale(2.4)" d="M12 2C12 2 6 7 6 13a6 6 0 0 0 12 0c0-2.3-1.2-4-2.4-5.4C14.8 9.2 14 10 13 10c1.2-2.6-1-6.4-1-8z" fill="#E8590C"/></svg>`);
       }
     } else if (iFrameLocalStorage.customFaviconSF != "false"){
       if (fav.substring(0, 4).toLowerCase() == "http"){
         favicon = fav;
       } else {
         //default fill "#00A1E0"
-        favicon = "data:image/svg+xml;base64," + btoa(`<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="295" height="295"><path d="m113 21.3c8.78-9.14 21-14.8 34.5-14.8 18 0 33.6 10 42 24.9a58 58 0 0 1 23.7-5.05c32.4 0 58.7 26.5 58.7 59.2s-26.3 59.2-58.7 59.2c-3.96 0-7.82-0.398-11.6-1.15-7.35 13.1-21.4 22-37.4 22a42.7 42.7 0 0 1-18.8-4.32c-7.45 17.5-24.8 29.8-45 29.8-21.1 0-39-13.3-45.9-32a45.1 45.1 0 0 1-9.34 0.972c-25.1 0-45.4-20.6-45.4-45.9 0-17 9.14-31.8 22.7-39.8a52.6 52.6 0 0 1-4.35-21c0-29.2 23.7-52.8 52.9-52.8 17.1 0 32.4 8.15 42 20.8" fill="${fav}"/></svg>`);
+        favicon = "data:image/svg+xml;base64," + btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="${fav}" stroke="${fav}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
       }
     }
     if (favicon != null) {
@@ -196,7 +197,7 @@ function initButton(sfHost, inInspector) {
         buttonElement.classList.remove("insext-btn-horizontal");
         buttonElement.innerText = "";
         let img = document.createElement("img");
-        img.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAPCAYAAADd/14OAAAA40lEQVQoz2P4//8/AzpWzGj6L59U/V8urgxMg/g4FUn6J/+X9E38LxWc8V8htR67IpCkuGfMfxCQjSpENRFFkXvk/1+/foGxQloDSD0DVkVfvnyBY7hCdEVv3rxBwXCFIIdKh2WDFT1+/BgDo1qd2fL/1q1bWDFcoW5xz3/Xppn/oycu/X/x4kUMDFeoWdD136R8wn+f9rlgxSdOnEDBKFajK96/fz8coyjEpnj79u1gjKEQXXFE/+L/Gzdu/G9WMfG/am4HZlzDFAf3LPwfOWEJWBPIwwzYUg9MsXXNFDAN4gMAmASShdkS4AcAAAAASUVORK5CYII=";
+        img.src = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg>");
         buttonElement.appendChild(img);
       }
     } else {
@@ -228,7 +229,7 @@ function initButton(sfHost, inInspector) {
         buttonElement.classList.remove("insext-btn-vertical");
         buttonElement.innerText = "";
         let img = document.createElement("img");
-        img.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAKCAYAAABrGwT5AAAAAXNSR0IArs4c6QAAAFBlWElmTU0AKgAAAAgAAgESAAMAAAABAAEAAIdpAAQAAAABAAAAJgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAD6ADAAQAAAABAAAACgAAAADdC3pnAAABWWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNi4wLjAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgoZXuEHAAABKElEQVQoFWNgwAI0C7r+6xb3/AdJKaTW/1fMaAKz0ZUyoguANHKzszEIcnMy3Hn+muHX2+cMLDwCDExs7Az3Z9ShqGdC1gzTKCHAyyDGz8OwszCM4c/Hdwy/P75l+PfrJwO6C+CakTXyc3EwlDnogM09M6eL4e+Xj1gNAGtG15hrrozsIIarSydjNYARXWOKnhQDJycnBubg4GBQDk5lYObhZ2DlFwaHARMocORFBRl4ONgYYtSEUGxE5zzevJDh77cvwEB8AQ4DJnZWFgY2FmaGSCU+dLVY+S+2LWZg+PeP4f+f3wwsP3//Yfj8/SdD6/G3DK/evceqAVkQFHiMwGhjZGFlYPn68xfDwzfvGX78+sPwYFYDSjwia4KxQdHF/JePgZGZmQEASqV1t0W3n+oAAAAASUVORK5CYII=";
+        img.src = "data:image/svg+xml;base64," + btoa("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 15-6-6-6 6\"/></svg>");
         buttonElement.appendChild(img);
       }
     }
