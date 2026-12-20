@@ -1,13 +1,6 @@
-<img src="https://github.com/dufoli/Salesforce-Inspector-Advanced/blob/master/addon/icon128.png?raw=true" align="right">
+<img src="addon/icon128.png" align="right">
 
 # Forge Inspector
-
-![GitHub release](https://img.shields.io/github/v/release/dufoli/Salesforce-Inspector-Advanced?sort=semver)
-[![Chrome Web Store Installs](https://img.shields.io/chrome-web-store/users/dbfimaflmomgldabcphgolbeoamjogji)](https://chromewebstore.google.com/detail/salesforce-inspector-adva/dbfimaflmomgldabcphgolbeoamjogji)
-[![Chrome Web Store Rating](https://img.shields.io/chrome-web-store/rating/dbfimaflmomgldabcphgolbeoamjogji)](https://chromewebstore.google.com/detail/salesforce-inspector-adva/dbfimaflmomgldabcphgolbeoamjogji)
-[![GitHub stars](https://img.shields.io/github/stars/dufoli/Salesforce-Inspector-Advanced?cacheSeconds=3600)](https://github.com/dufoli/Salesforce-Inspector-Advanced/stargazers/)
-[![GitHub contributors](https://img.shields.io/github/contributors/dufoli/Salesforce-Inspector-Advanced.svg)](https://github.com/dufoli/Salesforce-Inspector-Advanced/graphs/contributors/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
 Forge Inspector is a Chrome and Firefox extension that adds a metadata layer on top of the standard Salesforce UI to improve the productivity and joy of Salesforce configuration, development, and integration work. It replaces the Developer Console for day-to-day work (real code editor, Apex runner, log profiler, SOSL), goes further on data tools (export, import, inspect, transfer to sandbox) and adds analysis tools for orgs and flows — while staying a manual, ad-hoc tool (see [Design Principles](#design-principles)).
 
@@ -98,15 +91,11 @@ To validate the accuracy of this description, inspect the source code, monitor t
 
 ## Use Salesforce Inspector with an External Client App
 
-The extension authenticates with OAuth 2.0 (web server flow with PKCE). In orgs where "API Access Control" is enabled, you must create an External Client App: follow the steps (a wizard helps you) described in the [how-to documentation](https://dufoli.github.io/Salesforce-Inspector-Advanced/how-to/#use-sf-inspector-with-an-external-client-app).
+The extension authenticates with OAuth 2.0 (web server flow with PKCE). In orgs where "API Access Control" is enabled, you must create an External Client App: follow the steps (a wizard helps you) described in the [how-to documentation](docs/how-to.md#use-sf-inspector-with-an-external-client-app).
 
 ## Installation
 
-- [Chrome Web Store](https://chromewebstore.google.com/detail/salesforce-inspector-adva/dbfimaflmomgldabcphgolbeoamjogji)
-- [Firefox Browser Add-ons](https://addons.mozilla.org/fr/firefox/addon/salesforce-inspector-advanced)
-- Edge: install the extension from the Chrome Web Store.
-
-To install from source, see [Development](#development).
+Forge Inspector is not yet published to a store. To install from source, see [Development](#development).
 
 ## Troubleshooting
 
@@ -200,7 +189,7 @@ By Olivier Dufour, forked from [Thomas Prouvot](https://github.com/tprouvot/Sale
 
 ## Credits
 
-Forge Inspector is a fork of [Salesforce Inspector Advanced](https://github.com/dufoli/Salesforce-Inspector-Advanced) by dufoli and the original [Salesforce Inspector](https://github.com/sorenkrabbe/Chrome-Salesforce-inspector) by Søren Krabbe. It is a fork under the MIT license.
+Forge Inspector is a fork of [Salesforce Inspector Advanced](https://github.com/dufoli/Salesforce-Inspector-Advanced) by dufoli, which builds on [Salesforce Inspector Reloaded](https://github.com/tprouvot/Salesforce-Inspector-reloaded) by Thomas Prouvot, and the original [Salesforce Inspector](https://github.com/sorenkrabbe/Chrome-Salesforce-inspector) by Søren Krabbe. It is a fork under the MIT license.
 
 ## License
 

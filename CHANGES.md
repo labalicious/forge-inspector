@@ -1,4 +1,14 @@
 # Release Notes
+## Version 1.0.0
+
+- License: keep the MIT copyright notice for Thomas Prouvot next to Olivier Dufour and The Forge Labs
+- README: drop upstream store badges and store links; install from source until Forge Inspector is published; point the icon and how-to at this repository
+- Credits: name Salesforce Inspector Reloaded by Thomas Prouvot as the project Salesforce Inspector Advanced builds on
+- Popup: Report a bug, documentation and release notes open this repository; the Donate link is removed
+- Install: no welcome page is opened
+- OAuth: the extension no longer uses upstream connected-app client ids; OAuth starts only when a client id is stored for the org (External Client App setup in options is unchanged); the browser session path is unchanged
+- Firefox: the manifest uses `browser_specific_settings` instead of `applications`
+
 ## Version 1.44
 
 - Popup: the record of a Lightning page whose object name has 15 characters (e.g. `/lightning/r/ContentDocument/069.../view`) is detected again, instead of the object name being taken for its Id
