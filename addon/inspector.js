@@ -502,7 +502,7 @@ class XML {
   }
 }
 
-function getMyDomain(host) {
+export function getMyDomain(host) {
   if (host) {
     const myDomain = host
       .replace(/\.lightning\.force\./, ".my.salesforce.") //avoid HTTP redirect (that would cause Authorization header to be dropped)

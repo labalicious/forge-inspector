@@ -1,5 +1,5 @@
 /* global React ReactDOM */
-import {sfConn, apiVersion, sessionError} from "./inspector.js";
+import {sfConn, apiVersion, sessionError, getMyDomain} from "./inspector.js";
 import {queryActiveTraceFlags, enableTraceFlag, deleteTraceFlags} from "./trace-flag.js";
 import {getAllFieldSetupLinks} from "./setup-links.js";
 import {setupLinks} from "./links.js";
@@ -547,10 +547,16 @@ class App extends React.PureComponent {
     if (e.key == "showExternalClientAppBanner") {
       this.setState({showExternalClientAppBanner: e.newValue === "true"});
     }
-    //Keep a newly stored token even when the popup does not reload: the next open uses it.
-    if (window.shouldReloadForStorage(e.key, e.newValue, this.props.sfHost, popupHasTypedText())) {
-      location.reload();
-    }
+    //A new token for this org: reload, or, while text is typed, use it at once and keep the text.
+    window.handleTokenStorage(e.key, e.newValue, {
+      myDomainHost: getMyDomain(this.props.sfHost),
+      hasTypedText: popupHasTypedText(),
+      conn: sfConn,
+      doc: document,
+      wizardShown: this.state.showExternalClientAppBanner,
+      reload: () => location.reload(),
+      notifyParent: () => parent.postMessage({showInvalidTokenBanner: false}, "*")
+    });
   }
   handleSecureWithConnectedApp(e) {
     e.preventDefault();

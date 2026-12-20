@@ -5,7 +5,7 @@
 - Icons: SLDS icons are shipped unmodified; recolored or edited copies were restored or replaced with Lucide; THIRD-PARTY-NOTICES.txt lists the icon inventory
 - Popup: the External Client App setup wizard opens when the person asks for it ("Secure with External Client App"), at once, and is not forced when no client id is saved
 - Favicon: Salesforce pages use the Lucide cloud in the per-org color; extension pages use The Forge Labs flame mark
-- Popup: a stored access token reloads the popup only for that org, and never while an input or textarea has typed text
+- Popup: a new access token reloads the popup only for its own org. While text is typed, the popup uses the new token at once, clears the expired-token banner and keeps the text
 - Popup: language and locale show the 2-letter country code in a small badge (Windows draws flag emoji as two letters)
 - Data Export: Query Label and Filter Results placeholders and typed text start after the field icon
 - Pages: Lightning background images are replaced with CSS colors of the same blue and red tones

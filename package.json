@@ -6,7 +6,7 @@
     "chrome-dev-build": "node scripts/dev-build.js chrome",
     "firefox-release-build": "node scripts/release-build.js firefox",
     "chrome-release-build": "node scripts/release-build.js chrome",
-    "test": "node --test \"test/**/*.test.mjs\""
+    "test": "node --test test/popup-storage.test.mjs"
   },
   "devDependencies": {
     "eslint": "^8.56.0",

@@ -7,7 +7,7 @@ addEventListener("message", e => {
     parent.insextTestLoaded({
       getRecordId: window[0].getRecordId,
       shouldShowExternalClientAppWizard: window[0].shouldShowExternalClientAppWizard,
-      shouldReloadForStorage: window[0].shouldReloadForStorage
+      tokenStorageAction: window[0].tokenStorageAction
     });
   }
 });
