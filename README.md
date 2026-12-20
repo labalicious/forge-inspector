@@ -69,14 +69,12 @@ Highlights compared to Salesforce Inspector Reloaded. The full history is in [CH
 > [!NOTE]
 > User guide for using the extension.
 
-[![view - Documentation](https://img.shields.io/badge/view-Documentation-blue?style=for-the-badge)](https://dufoli.github.io/Salesforce-Inspector-Advanced/ "Go to extension documentation")
+[How-to documentation](docs/how-to.md)
 
 ## Roadmap
 
 > [!IMPORTANT]
-> Roadmap is here: https://github.com/dufoli/Salesforce-Inspector-Advanced/milestones
-
-Feedback from the community drives it: open an [issue](https://github.com/dufoli/Salesforce-Inspector-Advanced/issues) for a bug or an idea.
+> Feedback from the community drives it: send a bug or an idea to https://theforgelabs.ai/contact .
 
 ## Security and Privacy
 
@@ -91,7 +89,7 @@ To validate the accuracy of this description, inspect the source code, monitor t
 
 ## Use Salesforce Inspector with an External Client App
 
-The extension authenticates with OAuth 2.0 (web server flow with PKCE). In orgs where "API Access Control" is enabled, you must create an External Client App: follow the steps (a wizard helps you) described in the [how-to documentation](docs/how-to.md#use-sf-inspector-with-an-external-client-app).
+The extension uses the browser's Salesforce session. An org can optionally set up an External Client App: follow the steps (a wizard helps you) described in the [how-to documentation](docs/how-to.md#use-sf-inspector-with-an-external-client-app).
 
 ## Installation
 
@@ -101,7 +99,7 @@ Forge Inspector is not yet published to a store. To install from source, see [De
 
 - If Salesforce Inspector is not available after installation, the most likely issue is that your browser is not up to date. See [instructions for Google Chrome](https://productforums.google.com/forum/#!topic/chrome/YK1-o4KoSjc).
 - When you enable the My Domain feature in Salesforce, Salesforce Inspector may not work until you have restarted your browser (or until you have deleted the "sid" cookie for the old Salesforce domain by other means).
-- Something else? Use the "Report a bug" button in the popup, or open an [issue](https://github.com/dufoli/Salesforce-Inspector-Advanced/issues).
+- Something else? Use the "Report a bug" button in the popup, or contact us at https://theforgelabs.ai/contact .
 
 ## Contributions
 

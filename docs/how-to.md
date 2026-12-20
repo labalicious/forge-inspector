@@ -252,7 +252,7 @@ To create the "SF Inspector Advanced" external client app:
 1. Navigate to Setup `External Client App Manager` , and click `New External Client App`
 2. Fill `External Client App Name`, `Contact Email`, set `Distribution State` to local
 3. Expand `API (Enable OAuth Settings)` section then check `Enable OAuth`
-4. Set callback url to `{browser}-extension://{chromeExtensionId}/data-export.html` (replace `{chromeExtensionId}` by the actual ID of the extension in your web browser you can check with url of data export (example: chrome: `dbfimaflmomgldabcphgolbeoamjogji`, firefox: `6b1e983e-4f0f-4519-afb2-81d0213341d7`) and browser with `moz` for firefox and `chrome` for chrome).
+4. Set callback url to `{browser}-extension://<your-extension-id>/data-export.html` (replace `<your-extension-id>` with the ID of the extension in your browser, and `{browser}` with `moz` for Firefox and `chrome` for Chrome). Find the id on chrome://extensions with Developer mode on, or on about:debugging in Firefox.
 5. Select oauth scopes : `Manage user data via APIs (api)` and `Manage user data via web browsers (web)`
 
    > **Warning**

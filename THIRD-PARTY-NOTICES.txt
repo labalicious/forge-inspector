@@ -1,0 +1,1111 @@
+THIRD-PARTY NOTICES
+This file lists third-party components bundled with Forge Inspector.
+License texts are copied verbatim from the published npm packages named below.
+
+==============================================================================
+React 15.4.0
+Source: https://www.npmjs.com/package/react/v/15.4.0
+Files: addon/react.js, addon/react.min.js
+Match: File headers state React v15.4.0. npm pack react@15.4.0.
+
+LICENSE (react@15.4.0):
+BSD License
+
+For React software
+
+Copyright (c) 2013-present, Facebook, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook nor the names of its contributors may be used to
+   endorse or promote products derived from this software without specific
+   prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+PATENTS (react@15.4.0):
+Additional Grant of Patent Rights Version 2
+
+"Software" means the React software distributed by Facebook, Inc.
+
+Facebook, Inc. ("Facebook") hereby grants to each recipient of the Software
+("you") a perpetual, worldwide, royalty-free, non-exclusive, irrevocable
+(subject to the termination provision below) license under any Necessary
+Claims, to make, have made, use, sell, offer to sell, import, and otherwise
+transfer the Software. For avoidance of doubt, no license is granted under
+Facebook's rights in any patent claims that are infringed by (i) modifications
+to the Software made by you or any third party or (ii) the Software in
+combination with any software or other technology.
+
+The license granted hereunder will terminate, automatically and without notice,
+if you (or any of your subsidiaries, corporate affiliates or agents) initiate
+directly or indirectly, or take a direct financial interest in, any Patent
+Assertion: (i) against Facebook or any of its subsidiaries or corporate
+affiliates, (ii) against any party if such Patent Assertion arises in whole or
+in part from any software, technology, product or service of Facebook or any of
+its subsidiaries or corporate affiliates, or (iii) against any party relating
+to the Software. Notwithstanding the foregoing, if Facebook or any of its
+subsidiaries or corporate affiliates files a lawsuit alleging patent
+infringement against you in the first instance, and you respond by filing a
+patent infringement counterclaim in that lawsuit against that party that is
+unrelated to the Software, the license granted hereunder will not terminate
+under section (i) of this paragraph due to such counterclaim.
+
+A "Necessary Claim" is a claim of a patent owned by Facebook that is
+necessarily infringed by the Software standing alone.
+
+A "Patent Assertion" is any lawsuit or other action alleging direct, indirect,
+or contributory infringement or inducement to infringe any patent, including a
+cross-claim or counterclaim.
+
+==============================================================================
+ReactDOM 15.4.0
+Source: https://www.npmjs.com/package/react-dom/v/15.4.0
+Files: addon/react-dom.js, addon/react-dom.min.js
+Match: File headers state ReactDOM v15.4.0. npm pack react-dom@15.4.0. LICENSE and PATENTS are byte-identical to react@15.4.0.
+
+LICENSE (react-dom@15.4.0):
+BSD License
+
+For React software
+
+Copyright (c) 2013-present, Facebook, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook nor the names of its contributors may be used to
+   endorse or promote products derived from this software without specific
+   prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+PATENTS (react-dom@15.4.0):
+Additional Grant of Patent Rights Version 2
+
+"Software" means the React software distributed by Facebook, Inc.
+
+Facebook, Inc. ("Facebook") hereby grants to each recipient of the Software
+("you") a perpetual, worldwide, royalty-free, non-exclusive, irrevocable
+(subject to the termination provision below) license under any Necessary
+Claims, to make, have made, use, sell, offer to sell, import, and otherwise
+transfer the Software. For avoidance of doubt, no license is granted under
+Facebook's rights in any patent claims that are infringed by (i) modifications
+to the Software made by you or any third party or (ii) the Software in
+combination with any software or other technology.
+
+The license granted hereunder will terminate, automatically and without notice,
+if you (or any of your subsidiaries, corporate affiliates or agents) initiate
+directly or indirectly, or take a direct financial interest in, any Patent
+Assertion: (i) against Facebook or any of its subsidiaries or corporate
+affiliates, (ii) against any party if such Patent Assertion arises in whole or
+in part from any software, technology, product or service of Facebook or any of
+its subsidiaries or corporate affiliates, or (iii) against any party relating
+to the Software. Notwithstanding the foregoing, if Facebook or any of its
+subsidiaries or corporate affiliates files a lawsuit alleging patent
+infringement against you in the first instance, and you respond by filing a
+patent infringement counterclaim in that lawsuit against that party that is
+unrelated to the Software, the license granted hereunder will not terminate
+under section (i) of this paragraph due to such counterclaim.
+
+A "Necessary Claim" is a claim of a patent owned by Facebook that is
+necessarily infringed by the Software standing alone.
+
+A "Patent Assertion" is any lawsuit or other action alleging direct, indirect,
+or contributory infringement or inducement to infringe any patent, including a
+cross-claim or counterclaim.
+
+==============================================================================
+escape-html 1.0.3
+Source: https://www.npmjs.com/package/escape-html/v/1.0.3
+Files: addon/react-dom.js (embedded; copyright notice at the escape-html section)
+Match: The ReactDOM bundle includes the escape-html copyright notice (TJ Holowaychuk, Andreas Lubbe, Tiancheng Gu). npm pack escape-html@1.0.3.
+
+LICENSE (escape-html@1.0.3):
+(The MIT License)
+
+Copyright (c) 2012-2013 TJ Holowaychuk
+Copyright (c) 2015 Andreas Lubbe
+Copyright (c) 2015 Tiancheng "Timothy" Gu
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+flame-chart-js 3.3.0
+Source: https://www.npmjs.com/package/flame-chart-js/v/3.3.0
+Files: addon/flamechart/ (engine, plugins, patterns, and the React wrapper; not the color or events files)
+Match: Compared distinctive strings in the vendored TypeScript-compiled sources with every published flame-chart-js package from 2.0.0 through 3.3.0. 3.3.0 contained the most (174 of 248), including pattern names (verticalSpicing), FlameChartComponent, and hotkey handling that 3.2.1 does not. The published package ships a bundle, so this is a closest-version match, not a byte-for-byte copy. npm pack flame-chart-js@3.3.0.
+
+LICENSE (flame-chart-js@3.3.0):
+MIT License
+
+Copyright (c) 2021 Nikolay Ryabov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+color 3.2.1
+Source: https://www.npmjs.com/package/color/v/3.2.1
+Files: addon/flamechart/color.js
+Match: After dropping the ESM import/export wrapper added for the browser, the file is identical to color@3.2.1 index.js. color@4.2.3 and color@5.0.3 do not match. flame-chart-js@3.3.0 depends on color ^3.1.3. npm pack color@3.2.1.
+
+LICENSE (color@3.2.1):
+Copyright (c) 2012 Heather Arthur
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+==============================================================================
+color-convert 1.9.3
+Source: https://www.npmjs.com/package/color-convert/v/1.9.3
+Files: addon/flamechart/color-convert.js, addon/flamechart/conversions.js, addon/flamechart/route.js
+Match: color@3.2.1 depends on color-convert ^1.9.3. After dropping ESM wrappers, conversions.js and route.js differ from color-convert@1.9.3 only by the export binding; color-convert@2.0.1 does not match. npm pack color-convert@1.9.3.
+
+LICENSE (color-convert@1.9.3):
+Copyright (c) 2011-2016 Heather Arthur <fayearthur@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+==============================================================================
+color-name 1.1.4
+Source: https://www.npmjs.com/package/color-name/v/1.1.4
+Files: addon/flamechart/color-name.js
+Match: The color-name object is identical to color-name@1.1.4 (and to 1.1.3, whose index.js is the same file). color-name@2.1.1 does not match. npm pack color-name@1.1.4.
+
+LICENSE (color-name@1.1.4):
+The MIT License (MIT)
+Copyright (c) 2015 Dmitry Ivanov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+color-string 1.9.1
+Source: https://www.npmjs.com/package/color-string/v/1.9.1
+Files: addon/flamechart/color-string.js
+Match: After dropping the ESM wrapper, the file matches color-string@1.9.1 and not color-string@2.1.4. color@3.2.1 depends on color-string ^1.6.0; 1.9.1 is the latest 1.x. npm pack color-string@1.9.1.
+
+LICENSE (color-string@1.9.1):
+Copyright (c) 2011 Heather Arthur <fayearthur@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+==============================================================================
+simple-swizzle 0.2.4
+Source: https://www.npmjs.com/package/simple-swizzle/v/0.2.4
+Files: addon/flamechart/simple-swizzle.js
+Match: color-string@1.9.1 depends on simple-swizzle ^0.2.2. The vendored file inlines is-arrayish and uses an ESM export; the rest matches simple-swizzle@0.2.4. simple-swizzle@0.2.2 index.js is identical to 0.2.4. npm pack simple-swizzle@0.2.4.
+
+LICENSE (simple-swizzle@0.2.4):
+The MIT License (MIT)
+
+Copyright (c) 2015 Josh Junon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==============================================================================
+is-arrayish 0.3.4
+Source: https://www.npmjs.com/package/is-arrayish/v/0.3.4
+Files: addon/flamechart/simple-swizzle.js (inlined isArrayish function)
+Match: simple-swizzle depends on is-arrayish ^0.3.1. The inlined function matches is-arrayish@0.3.4 index.js. is-arrayish@0.3.2 index.js and LICENSE are identical to 0.3.4. npm pack is-arrayish@0.3.4.
+
+LICENSE (is-arrayish@0.3.4):
+The MIT License (MIT)
+
+Copyright (c) 2015 JD Ballard
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==============================================================================
+events 3.2.0
+Source: https://www.npmjs.com/package/events/v/3.2.0
+Files: addon/flamechart/events.js
+Match: The file header is the Node events copyright. After dropping the ESM export, it matches events@3.2.0 and not events@3.3.0. flame-chart-js@3.3.0 depends on events ^3.2.0. npm pack events@3.2.0.
+
+LICENSE (events@3.2.0):
+MIT
+
+Copyright Joyent, Inc. and other Node contributors.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+Salesforce Lightning Design System 2.21.1 and 2.21.5
+Source: https://www.npmjs.com/package/@salesforce-ux/design-system/v/2.21.1
+Files: addon/styles/slds/slds.css
+Match: The file header states Current versions used: 2.21.1, and 2.21.5 for AlertBanner. Those banners in the file are marked Lightning Design System 2.21.5. The package has no root LICENSE file; package.json says BSD-3-Clause and package/scss/License-for-Sass.txt is the BSD text. License-for-Sass.txt is identical in 2.21.1 and 2.21.5. npm pack @salesforce-ux/design-system@2.21.1 and @2.21.5.
+
+License-for-Sass.txt (@salesforce-ux/design-system@2.21.1):
+Copyright (c) 2015, salesforce.com, inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+Redistributions of source code must retain the above copyright notice, this
+list of conditions and the following disclaimer. Redistributions in binary
+form must reproduce the above copyright notice, this list of conditions and
+the following disclaimer in the documentation and/or other materials provided
+with the distribution. Neither the name of salesforce.com, inc. nor the names
+of its contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+==============================================================================
+Salesforce Lightning Design System icons 2.21.1
+Source: https://www.npmjs.com/package/@salesforce-ux/design-system/v/2.21.1
+Files: addon/images/*.svg utility icons whose path data matches package/assets/icons (settings.svg is a byte match of utility/settings.svg; other icons match by path data, some recolored)
+Match: Path data was compared with the utility icons in @salesforce-ux/design-system@2.21.1. The package license for icons is License-for-icons.txt (Creative Commons Attribution-NoDerivatives 4.0). The same file is in 2.5.2 and 2.14.3. npm pack @salesforce-ux/design-system@2.21.1.
+
+License-for-icons.txt (@salesforce-ux/design-system@2.21.1):
+Creative Commons Attribution-NoDerivatives 4.0 International Public License
+https://creativecommons.org/licenses/by-nd/4.0/legalcode
+
+
+
+SUMMARY OF THE LICENSE:
+
+You are free to:
+
+* Share — copy and redistribute the material in any medium or format
+  for any purpose, even commercially.
+* The licensor cannot revoke these freedoms as long as you follow the
+  license terms.
+
+Under the following terms:
+
+* Attribution — You must give appropriate credit, provide a link to
+  the license, and indicate if changes were made. You may do so in any
+  reasonable manner, but not in any way that suggests the licensor
+  endorses you or your use.
+* NoDerivatives — If you remix, transform, or build upon the material,
+  you may not distribute the modified material.
+
+No additional restrictions — You may not apply legal terms or
+technological measures that legally restrict others from doing
+anything the license permits.
+
+
+
+FULL LICENSE TEXT:
+
+By exercising the Licensed Rights (defined below), You accept and
+agree to be bound by the terms and conditions of this Creative Commons
+Attribution-NoDerivatives 4.0 International Public License ("Public
+License"). To the extent this Public License may be interpreted as a
+contract, You are granted the Licensed Rights in consideration of Your
+acceptance of these terms and conditions, and the Licensor grants You
+such rights in consideration of benefits the Licensor receives from
+making the Licensed Material available under these terms and
+conditions.
+
+Section 1 – Definitions.
+a. Adapted Material means material subject to Copyright and Similar
+   Rights that is derived from or based upon the Licensed Material and
+   in which the Licensed Material is translated, altered, arranged,
+   transformed, or otherwise modified in a manner requiring permission
+   under the Copyright and Similar Rights held by the Licensor. For
+   purposes of this Public License, where the Licensed Material is a
+   musical work, performance, or sound recording, Adapted Material is
+   always produced where the Licensed Material is synched in timed
+   relation with a moving image.
+b. Copyright and Similar Rights means copyright and/or similar rights
+   closely related to copyright including, without limitation,
+   performance, broadcast, sound recording, and Sui Generis Database
+   Rights, without regard to how the rights are labeled or
+   categorized. For purposes of this Public License, the rights
+   specified in Section 2(b)(1)-(2) (#s2b) are not Copyright and
+   Similar Rights.
+c. Effective Technological Measures means those measures that, in the
+   absence of proper authority, may not be circumvented under laws
+   fulfilling obligations under Article 11 of the WIPO Copyright
+   Treaty adopted on December 20, 1996, and/or similar international
+   agreements.
+d. Exceptions and Limitations means fair use, fair dealing, and/or any
+   other exception or limitation to Copyright and Similar Rights that
+   applies to Your use of the Licensed Material.
+e. Licensed Material means the artistic or literary work, database, or
+   other material to which the Licensor applied this Public License.
+f. Licensed Rights means the rights granted to You subject to the
+   terms and conditions of this Public License, which are limited to
+   all Copyright and Similar Rights that apply to Your use of the
+   Licensed Material and that the Licensor has authority to license.
+g. Licensor means the individual(s) or entity(ies) granting rights
+   under this Public License.
+h. Share means to provide material to the public by any means or
+   process that requires permission under the Licensed Rights, such as
+   reproduction, public display, public performance, distribution,
+   dissemination, communication, or importation, and to make material
+   available to the public including in ways that members of the
+   public may access the material from a place and at a time
+   individually chosen by them.
+i. Sui Generis Database Rights means rights other than copyright
+   resulting from Directive 96/9/EC of the European Parliament and of
+   the Council of 11 March 1996 on the legal protection of databases,
+   as amended and/or succeeded, as well as other essentially
+   equivalent rights anywhere in the world.
+j. You means the individual or entity exercising the Licensed Rights
+   under this Public License. Your has a corresponding meaning.
+
+Section 2 – Scope.
+a. License grant.
+  1. Subject to the terms and conditions of this Public License, the
+     Licensor hereby grants You a worldwide, royalty-free, non-
+     sublicensable, non-exclusive, irrevocable license to exercise the
+     Licensed Rights in the Licensed Material to:
+    A. reproduce and Share the Licensed Material, in whole or in part;
+       and
+    B. produce and reproduce, but not Share, Adapted Material.
+  2. Exceptions and Limitations. For the avoidance of doubt, where
+     Exceptions and Limitations apply to Your use, this Public License
+     does not apply, and You do not need to comply with its terms and
+     conditions.
+  3. Term. The term of this Public License is specified in Section
+     6(a) (#s6a) .
+  4. Media and formats; technical modifications allowed. The Licensor
+     authorizes You to exercise the Licensed Rights in all media and
+     formats whether now known or hereafter created, and to make
+     technical modifications necessary to do so. The Licensor waives
+     and/or agrees not to assert any right or authority to forbid You
+     from making technical modifications necessary to exercise the
+     Licensed Rights, including technical modifications necessary to
+     circumvent Effective Technological Measures. For purposes of this
+     Public License, simply making modifications authorized by this
+     Section 2(a)(4) (#s2a4) never produces Adapted Material.
+  5. Downstream recipients.
+    A. Offer from the Licensor – Licensed Material. Every recipient of
+       the Licensed Material automatically receives an offer from the
+       Licensor to exercise the Licensed Rights under the terms and
+       conditions of this Public License.
+    B. No downstream restrictions. You may not offer or impose any
+       additional or different terms or conditions on, or apply any
+       Effective Technological Measures to, the Licensed Material if
+       doing so restricts exercise of the Licensed Rights by any
+       recipient of the Licensed Material.
+  6. No endorsement. Nothing in this Public License constitutes or may
+     be construed as permission to assert or imply that You are, or
+     that Your use of the Licensed Material is, connected with, or
+     sponsored, endorsed, or granted official status by, the Licensor
+     or others designated to receive attribution as provided in
+     Section 3(a)(1)(A)(i) (#s3a1Ai) .
+b. Other rights.
+  1. Moral rights, such as the right of integrity, are not licensed
+     under this Public License, nor are publicity, privacy, and/or
+     other similar personality rights; however, to the extent
+     possible, the Licensor waives and/or agrees not to assert any
+     such rights held by the Licensor to the limited extent necessary
+     to allow You to exercise the Licensed Rights, but not otherwise.
+  2. Patent and trademark rights are not licensed under this Public
+     License.
+  3. To the extent possible, the Licensor waives any right to collect
+     royalties from You for the exercise of the Licensed Rights,
+     whether directly or through a collecting society under any
+     voluntary or waivable statutory or compulsory licensing scheme.
+     In all other cases the Licensor expressly reserves any right to
+     collect such royalties.
+
+Section 3 – License Conditions.
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+a. Attribution.
+  1. If You Share the Licensed Material, You must:
+    A. retain the following if it is supplied by the Licensor with the
+       Licensed Material:
+      i. identification of the creator(s) of the Licensed Material and
+         any others designated to receive attribution, in any
+         reasonable manner requested by the Licensor (including by
+         pseudonym if designated); ii. a copyright notice; iii. a
+         notice that refers to this Public License; iv. a notice that
+         refers to the disclaimer of warranties;
+      v. a URI or hyperlink to the Licensed Material to the extent
+         reasonably practicable;
+    B. indicate if You modified the Licensed Material and retain an
+       indication of any previous modifications; and
+    C. indicate the Licensed Material is licensed under this Public
+       License, and include the text of, or the URI or hyperlink to,
+       this Public License. For the avoidance of doubt, You do not
+       have permission under this Public License to Share Adapted
+       Material.
+  2. You may satisfy the conditions in Section 3(a)(1) (#s3a1) in any
+     reasonable manner based on the medium, means, and context in
+     which You Share the Licensed Material. For example, it may be
+     reasonable to satisfy the conditions by providing a URI or
+     hyperlink to a resource that includes the required information.
+  3. If requested by the Licensor, You must remove any of the
+     information required by Section 3(a)(1)(A) (#s3a1A) to the extent
+     reasonably practicable.
+
+Section 4 – Sui Generis Database Rights.
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+  a. for the avoidance of doubt, Section 2(a)(1) (#s2a1) grants You
+     the right to extract, reuse, reproduce, and Share all or a
+     substantial portion of the contents of the database, provided You
+     do not Share Adapted Material;
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+  c. You must comply with the conditions in Section 3(a) (#s3a) if You
+     Share all or a substantial portion of the contents of the
+     database.
+
+For the avoidance of doubt, this Section 4 (#s4) supplements and does
+not replace Your obligations under this Public License where the
+Licensed Rights include other Copyright and Similar Rights.
+
+Section 5 – Disclaimer of Warranties and Limitation of Liability.
+a. Unless otherwise separately undertaken by the Licensor, to the
+   extent possible, the Licensor offers the Licensed Material as-is
+   and as-available, and makes no representations or warranties of any
+   kind concerning the Licensed Material, whether express, implied,
+   statutory, or other. This includes, without limitation, warranties
+   of title, merchantability, fitness for a particular purpose, non-
+   infringement, absence of latent or other defects, accuracy, or the
+   presence or absence of errors, whether or not known or
+   discoverable. Where disclaimers of warranties are not allowed in
+   full or in part, this disclaimer may not apply to You.
+b. To the extent possible, in no event will the Licensor be liable to
+   You on any legal theory (including, without limitation, negligence)
+   or otherwise for any direct, special, indirect, incidental,
+   consequential, punitive, exemplary, or other losses, costs,
+   expenses, or damages arising out of this Public License or use of
+   the Licensed Material, even if the Licensor has been advised of the
+   possibility of such losses, costs, expenses, or damages. Where a
+   limitation of liability is not allowed in full or in part, this
+   limitation may not apply to You.
+
+c. The disclaimer of warranties and limitation of liability provided
+   above shall be interpreted in a manner that, to the extent
+   possible, most closely approximates an absolute disclaimer and
+   waiver of all liability.
+
+Section 6 – Term and Termination.
+a. This Public License applies for the term of the Copyright and
+   Similar Rights licensed here. However, if You fail to comply with
+   this Public License, then Your rights under this Public License
+   terminate automatically.
+b. Where Your right to use the Licensed Material has terminated under
+   Section 6(a) (#s6a) , it reinstates:
+  1. automatically as of the date the violation is cured, provided it
+     is cured within 30 days of Your discovery of the violation; or
+  2. upon express reinstatement by the Licensor. For the avoidance of
+     doubt, this Section 6(b) (#s6b) does not affect any right the
+     Licensor may have to seek remedies for Your violations of this
+     Public License.
+c. For the avoidance of doubt, the Licensor may also offer the
+   Licensed Material under separate terms or conditions or stop
+   distributing the Licensed Material at any time; however, doing so
+   will not terminate this Public License.
+d. Sections 1 (#s1) , 5 (#s5) , 6 (#s6) , 7 (#s7) , and 8 (#s8)
+   survive termination of this Public License.
+
+Section 7 – Other Terms and Conditions.
+a. The Licensor shall not be bound by any additional or different
+   terms or conditions communicated by You unless expressly agreed.
+b. Any arrangements, understandings, or agreements regarding the
+   Licensed Material not stated herein are separate from and
+   independent of the terms and conditions of this Public License.
+
+Section 8 – Interpretation.
+a. For the avoidance of doubt, this Public License does not, and shall
+   not be interpreted to, reduce, limit, restrict, or impose
+   conditions on any use of the Licensed Material that could lawfully
+   be made without permission under this Public License.
+b. To the extent possible, if any provision of this Public License is
+   deemed unenforceable, it shall be automatically reformed to the
+   minimum extent necessary to make it enforceable. If the provision
+   cannot be reformed, it shall be severed from this Public License
+   without affecting the enforceability of the remaining terms and
+   conditions.
+c. No term or condition of this Public License will be waived and no
+   failure to comply consented to unless expressly agreed to by the
+   Licensor.
+d. Nothing in this Public License constitutes or may be interpreted as
+   a limitation upon, or waiver of, any privileges and immunities that
+   apply to the Licensor or You, including from the legal processes of
+   any jurisdiction or authority.
+
+==============================================================================
+Salesforce Lightning Design System utility sprite 2.5.2
+Source: https://www.npmjs.com/package/@salesforce-ux/design-system/v/2.5.2
+Files: addon/symbols.svg
+Match: 238 of 241 path strings match package/assets/icons/utility-sprite/svg/symbols.svg in @salesforce-ux/design-system@2.5.2 (the highest path overlap among 2.0.3 through 2.14.3). Later sprites use different path geometry. Icon license text is the same License-for-icons.txt as 2.21.1. npm pack @salesforce-ux/design-system@2.5.2.
+
+License-for-icons.txt (@salesforce-ux/design-system@2.5.2):
+Creative Commons Attribution-NoDerivatives 4.0 International Public License
+https://creativecommons.org/licenses/by-nd/4.0/legalcode
+
+
+
+SUMMARY OF THE LICENSE:
+
+You are free to:
+
+* Share — copy and redistribute the material in any medium or format
+  for any purpose, even commercially.
+* The licensor cannot revoke these freedoms as long as you follow the
+  license terms.
+
+Under the following terms:
+
+* Attribution — You must give appropriate credit, provide a link to
+  the license, and indicate if changes were made. You may do so in any
+  reasonable manner, but not in any way that suggests the licensor
+  endorses you or your use.
+* NoDerivatives — If you remix, transform, or build upon the material,
+  you may not distribute the modified material.
+
+No additional restrictions — You may not apply legal terms or
+technological measures that legally restrict others from doing
+anything the license permits.
+
+
+
+FULL LICENSE TEXT:
+
+By exercising the Licensed Rights (defined below), You accept and
+agree to be bound by the terms and conditions of this Creative Commons
+Attribution-NoDerivatives 4.0 International Public License ("Public
+License"). To the extent this Public License may be interpreted as a
+contract, You are granted the Licensed Rights in consideration of Your
+acceptance of these terms and conditions, and the Licensor grants You
+such rights in consideration of benefits the Licensor receives from
+making the Licensed Material available under these terms and
+conditions.
+
+Section 1 – Definitions.
+a. Adapted Material means material subject to Copyright and Similar
+   Rights that is derived from or based upon the Licensed Material and
+   in which the Licensed Material is translated, altered, arranged,
+   transformed, or otherwise modified in a manner requiring permission
+   under the Copyright and Similar Rights held by the Licensor. For
+   purposes of this Public License, where the Licensed Material is a
+   musical work, performance, or sound recording, Adapted Material is
+   always produced where the Licensed Material is synched in timed
+   relation with a moving image.
+b. Copyright and Similar Rights means copyright and/or similar rights
+   closely related to copyright including, without limitation,
+   performance, broadcast, sound recording, and Sui Generis Database
+   Rights, without regard to how the rights are labeled or
+   categorized. For purposes of this Public License, the rights
+   specified in Section 2(b)(1)-(2) (#s2b) are not Copyright and
+   Similar Rights.
+c. Effective Technological Measures means those measures that, in the
+   absence of proper authority, may not be circumvented under laws
+   fulfilling obligations under Article 11 of the WIPO Copyright
+   Treaty adopted on December 20, 1996, and/or similar international
+   agreements.
+d. Exceptions and Limitations means fair use, fair dealing, and/or any
+   other exception or limitation to Copyright and Similar Rights that
+   applies to Your use of the Licensed Material.
+e. Licensed Material means the artistic or literary work, database, or
+   other material to which the Licensor applied this Public License.
+f. Licensed Rights means the rights granted to You subject to the
+   terms and conditions of this Public License, which are limited to
+   all Copyright and Similar Rights that apply to Your use of the
+   Licensed Material and that the Licensor has authority to license.
+g. Licensor means the individual(s) or entity(ies) granting rights
+   under this Public License.
+h. Share means to provide material to the public by any means or
+   process that requires permission under the Licensed Rights, such as
+   reproduction, public display, public performance, distribution,
+   dissemination, communication, or importation, and to make material
+   available to the public including in ways that members of the
+   public may access the material from a place and at a time
+   individually chosen by them.
+i. Sui Generis Database Rights means rights other than copyright
+   resulting from Directive 96/9/EC of the European Parliament and of
+   the Council of 11 March 1996 on the legal protection of databases,
+   as amended and/or succeeded, as well as other essentially
+   equivalent rights anywhere in the world.
+j. You means the individual or entity exercising the Licensed Rights
+   under this Public License. Your has a corresponding meaning.
+
+Section 2 – Scope.
+a. License grant.
+  1. Subject to the terms and conditions of this Public License, the
+     Licensor hereby grants You a worldwide, royalty-free, non-
+     sublicensable, non-exclusive, irrevocable license to exercise the
+     Licensed Rights in the Licensed Material to:
+    A. reproduce and Share the Licensed Material, in whole or in part;
+       and
+    B. produce and reproduce, but not Share, Adapted Material.
+  2. Exceptions and Limitations. For the avoidance of doubt, where
+     Exceptions and Limitations apply to Your use, this Public License
+     does not apply, and You do not need to comply with its terms and
+     conditions.
+  3. Term. The term of this Public License is specified in Section
+     6(a) (#s6a) .
+  4. Media and formats; technical modifications allowed. The Licensor
+     authorizes You to exercise the Licensed Rights in all media and
+     formats whether now known or hereafter created, and to make
+     technical modifications necessary to do so. The Licensor waives
+     and/or agrees not to assert any right or authority to forbid You
+     from making technical modifications necessary to exercise the
+     Licensed Rights, including technical modifications necessary to
+     circumvent Effective Technological Measures. For purposes of this
+     Public License, simply making modifications authorized by this
+     Section 2(a)(4) (#s2a4) never produces Adapted Material.
+  5. Downstream recipients.
+    A. Offer from the Licensor – Licensed Material. Every recipient of
+       the Licensed Material automatically receives an offer from the
+       Licensor to exercise the Licensed Rights under the terms and
+       conditions of this Public License.
+    B. No downstream restrictions. You may not offer or impose any
+       additional or different terms or conditions on, or apply any
+       Effective Technological Measures to, the Licensed Material if
+       doing so restricts exercise of the Licensed Rights by any
+       recipient of the Licensed Material.
+  6. No endorsement. Nothing in this Public License constitutes or may
+     be construed as permission to assert or imply that You are, or
+     that Your use of the Licensed Material is, connected with, or
+     sponsored, endorsed, or granted official status by, the Licensor
+     or others designated to receive attribution as provided in
+     Section 3(a)(1)(A)(i) (#s3a1Ai) .
+b. Other rights.
+  1. Moral rights, such as the right of integrity, are not licensed
+     under this Public License, nor are publicity, privacy, and/or
+     other similar personality rights; however, to the extent
+     possible, the Licensor waives and/or agrees not to assert any
+     such rights held by the Licensor to the limited extent necessary
+     to allow You to exercise the Licensed Rights, but not otherwise.
+  2. Patent and trademark rights are not licensed under this Public
+     License.
+  3. To the extent possible, the Licensor waives any right to collect
+     royalties from You for the exercise of the Licensed Rights,
+     whether directly or through a collecting society under any
+     voluntary or waivable statutory or compulsory licensing scheme.
+     In all other cases the Licensor expressly reserves any right to
+     collect such royalties.
+
+Section 3 – License Conditions.
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+a. Attribution.
+  1. If You Share the Licensed Material, You must:
+    A. retain the following if it is supplied by the Licensor with the
+       Licensed Material:
+      i. identification of the creator(s) of the Licensed Material and
+         any others designated to receive attribution, in any
+         reasonable manner requested by the Licensor (including by
+         pseudonym if designated); ii. a copyright notice; iii. a
+         notice that refers to this Public License; iv. a notice that
+         refers to the disclaimer of warranties;
+      v. a URI or hyperlink to the Licensed Material to the extent
+         reasonably practicable;
+    B. indicate if You modified the Licensed Material and retain an
+       indication of any previous modifications; and
+    C. indicate the Licensed Material is licensed under this Public
+       License, and include the text of, or the URI or hyperlink to,
+       this Public License. For the avoidance of doubt, You do not
+       have permission under this Public License to Share Adapted
+       Material.
+  2. You may satisfy the conditions in Section 3(a)(1) (#s3a1) in any
+     reasonable manner based on the medium, means, and context in
+     which You Share the Licensed Material. For example, it may be
+     reasonable to satisfy the conditions by providing a URI or
+     hyperlink to a resource that includes the required information.
+  3. If requested by the Licensor, You must remove any of the
+     information required by Section 3(a)(1)(A) (#s3a1A) to the extent
+     reasonably practicable.
+
+Section 4 – Sui Generis Database Rights.
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+  a. for the avoidance of doubt, Section 2(a)(1) (#s2a1) grants You
+     the right to extract, reuse, reproduce, and Share all or a
+     substantial portion of the contents of the database, provided You
+     do not Share Adapted Material;
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+  c. You must comply with the conditions in Section 3(a) (#s3a) if You
+     Share all or a substantial portion of the contents of the
+     database.
+
+For the avoidance of doubt, this Section 4 (#s4) supplements and does
+not replace Your obligations under this Public License where the
+Licensed Rights include other Copyright and Similar Rights.
+
+Section 5 – Disclaimer of Warranties and Limitation of Liability.
+a. Unless otherwise separately undertaken by the Licensor, to the
+   extent possible, the Licensor offers the Licensed Material as-is
+   and as-available, and makes no representations or warranties of any
+   kind concerning the Licensed Material, whether express, implied,
+   statutory, or other. This includes, without limitation, warranties
+   of title, merchantability, fitness for a particular purpose, non-
+   infringement, absence of latent or other defects, accuracy, or the
+   presence or absence of errors, whether or not known or
+   discoverable. Where disclaimers of warranties are not allowed in
+   full or in part, this disclaimer may not apply to You.
+b. To the extent possible, in no event will the Licensor be liable to
+   You on any legal theory (including, without limitation, negligence)
+   or otherwise for any direct, special, indirect, incidental,
+   consequential, punitive, exemplary, or other losses, costs,
+   expenses, or damages arising out of this Public License or use of
+   the Licensed Material, even if the Licensor has been advised of the
+   possibility of such losses, costs, expenses, or damages. Where a
+   limitation of liability is not allowed in full or in part, this
+   limitation may not apply to You.
+
+c. The disclaimer of warranties and limitation of liability provided
+   above shall be interpreted in a manner that, to the extent
+   possible, most closely approximates an absolute disclaimer and
+   waiver of all liability.
+
+Section 6 – Term and Termination.
+a. This Public License applies for the term of the Copyright and
+   Similar Rights licensed here. However, if You fail to comply with
+   this Public License, then Your rights under this Public License
+   terminate automatically.
+b. Where Your right to use the Licensed Material has terminated under
+   Section 6(a) (#s6a) , it reinstates:
+  1. automatically as of the date the violation is cured, provided it
+     is cured within 30 days of Your discovery of the violation; or
+  2. upon express reinstatement by the Licensor. For the avoidance of
+     doubt, this Section 6(b) (#s6b) does not affect any right the
+     Licensor may have to seek remedies for Your violations of this
+     Public License.
+c. For the avoidance of doubt, the Licensor may also offer the
+   Licensed Material under separate terms or conditions or stop
+   distributing the Licensed Material at any time; however, doing so
+   will not terminate this Public License.
+d. Sections 1 (#s1) , 5 (#s5) , 6 (#s6) , 7 (#s7) , and 8 (#s8)
+   survive termination of this Public License.
+
+Section 7 – Other Terms and Conditions.
+a. The Licensor shall not be bound by any additional or different
+   terms or conditions communicated by You unless expressly agreed.
+b. Any arrangements, understandings, or agreements regarding the
+   Licensed Material not stated herein are separate from and
+   independent of the terms and conditions of this Public License.
+
+Section 8 – Interpretation.
+a. For the avoidance of doubt, this Public License does not, and shall
+   not be interpreted to, reduce, limit, restrict, or impose
+   conditions on any use of the Licensed Material that could lawfully
+   be made without permission under this Public License.
+b. To the extent possible, if any provision of this Public License is
+   deemed unenforceable, it shall be automatically reformed to the
+   minimum extent necessary to make it enforceable. If the provision
+   cannot be reformed, it shall be severed from this Public License
+   without affecting the enforceability of the remaining terms and
+   conditions.
+c. No term or condition of this Public License will be waived and no
+   failure to comply consented to unless expressly agreed to by the
+   Licensor.
+d. Nothing in this Public License constitutes or may be interpreted as
+   a limitation upon, or waiver of, any privileges and immunities that
+   apply to the Licensor or You, including from the legal processes of
+   any jurisdiction or authority.
+
+==============================================================================
+Salesforce Sans 2.14.3
+Source: https://www.npmjs.com/package/@salesforce-ux/design-system/v/2.14.3
+Files: addon/fonts/SalesforceSans-*.woff2
+Match: SHA-256 of all six vendored woff2 files matches package/assets/fonts/webfonts/ in @salesforce-ux/design-system from 2.5.2 through 2.14.3. 2.15.9 and later do not ship these files. 2.14.3 is the latest published version whose font bytes match. License-for-font.txt is identical from 2.5.2 through 2.14.3. npm pack @salesforce-ux/design-system@2.14.3.
+
+License-for-font.txt (@salesforce-ux/design-system@2.14.3):
+FONT LICENSE AGREEMENT
+
+THIS FONT LICENSE AGREEMENT (“AGREEMENT”) IS A LEGAL AGREEMENT BETWEEN YOU AND
+SALESFORCE.COM, INC. (“WE”, “US”, “OUR”, AND “SALESFORCE”) THAT GOVERNS YOUR
+ACQUISITION AND USE OF THE SALESFORCE SANS FONT (E.G., TYPEFACE, TYPOGRAPHIC
+CHARACTERS, ALPHANUMERICS, SYMBOLS, DESIGNS, AND ORNAMENTS) AND THE RELATED
+FONT FILES (E.G., TRUETYPE (TTF), WEB OPEN FONT FORMAT (WOFF,WOFF2), EMBEDDED
+OPENTYPE (EOT), AND SCALABLE VECTOR GRAPHICS (SVG) FILES) (COLLECTIVELY, THE
+“FONT”). BY DOWNLOADING OR USING THE FONT, YOU AGREE TO THE TERMS OF THIS
+AGREEMENT.  IF YOU ARE DOWNLOADING OR USING THE FONT ON BEHALF OF A COMPANY OR
+OTHER LEGAL ENTITY, YOU REPRESENT THAT YOU HAVE THE AUTHORITY TO BIND SUCH
+ENTITY AND ITS AFFILIATES TO THIS AGREEMENT, IN WHICH CASE THE TERMS “YOU” OR
+“YOUR” WILL REFER TO SUCH ENTITY AND ITS AFFILIATES.  IF YOU DO NOT HAVE SUCH
+AUTHORITY, OR IF YOU DO NOT AGREE WITH THE TERMS OF THIS AGREEMENT, YOU MUST
+NOT DOWNLOAD OR USE THE FONT. This Agreement was last updated on August 21,
+2015.  It is effective between You and Us as of the date You accept this
+Agreement by downloading or using the Font.
+
+1. License Grant
+Subject to the terms of this Agreement and any other
+applicable Salesforce terms, conditions, and acceptable use policies (AUPs),
+We hereby grant to You a revocable, non-transferable, non-exclusive, and non-
+sublicenseable limited license to, without modification, reproduce and use the
+Font solely to create applications with the Salesforce Lightning Design System
+that run in Salesforce or on a Salesforce platform (e.g., Lightning, Heroku,
+Visualforce) (“Applications”).
+
+2. Restrictions
+To the extent your Application contains copyright notices,
+together with all other copyright notices included with each Application, You
+will include the following copyright notice: “The Salesforce Sans Font is used
+under license from salesforce.com, inc.  Copyright 2015 Salesforce.com, Inc.”
+You may not modify, adapt, translate, reverse engineer, decompile,
+disassemble, or create derivative works based on the Font.  You must include
+the Font in an Application in a manner that does not allow a user to access
+the Font outside of the Application.  You will not use the Font on a
+standalone basis and will only use the Font as part of the Salesforce
+Lightning Design System.  You must not take any action which will have the
+direct or indirect effect of causing the Font to become subject to the terms
+of an open source license or any similar terms.  You may refer to the Font as
+“Salesforce Sans”, but You may not use any other Salesforce trademark in
+connection with the Font except as may be expressly agreed to by Salesforce in
+writing or as set forth in other applicable Salesforce terms, conditions, and
+acceptable use policies (AUPs) and in any event You must comply at all times
+with the Salesforce Trademark and Copyright Usage Guidelines located at http:/
+/www2.sfdcstatic.com/assets/pdf/misc/salesforce_Trademark_Usage_Guidelines.pdf
+and any other supplemental guidelines that may apply to you.  You must not
+license, sublicense, sell, resell, rent, lease, transfer, assign, distribute,
+time share, or otherwise commercially exploit the Font nor make the Font
+available to any third party, other than as expressly permitted by this
+Agreement.  To the extent any Font documentation, style guides, or other
+applicable Salesforce terms, conditions, and acceptable use policies (AUPs)
+impose guidelines or restrictions for the use of the Font, You will abide by
+those guidelines and restrictions.
+
+3. Ownership
+Subject to the limited rights expressly granted hereunder, We
+reserve all rights, title, and interest in and to the Font, including all
+related intellectual property rights.  No rights are granted to You hereunder
+other than as expressly set forth herein.  We shall have a royalty-free,
+worldwide, irrevocable, perpetual license to use and incorporate into the Font
+any suggestions, enhancement requests, recommendations, or other feedback
+provided by You.
+
+4. Term and Termination
+This Agreement will take effect when you download or
+use the Font and will terminate upon the earlier of:  (a) Your failure to
+comply with any term of this Agreement or any other applicable Salesforce
+terms, conditions, and acceptable use policies (AUPs); (b) return,
+destruction, or deletion of all copies of the Font in your possession; or, (c)
+60 days after Salesforce provides You with written notice of termination.
+Salesforce’s rights and your obligations will survive the termination of this
+Agreement.  Upon termination of this Agreement by Salesforce, if requested by
+Salesforce, you will destroy or delete all copies of the Font in your
+possession and cease using the Font in all Applications.
+
+5. No Warranty
+THE FONT IS PROVIDED “AS-IS,” EXCLUSIVE OF ANY WARRANTY
+WHATSOEVER.  WE DISCLAIM ALL IMPLIED WARRANTIES, INCLUDING WITHOUT LIMITATION
+ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+TITLE, AND NON-INFRINGEMENT.  The Font may contain bugs or errors.  Any use of
+the Font is at Your sole risk.  You acknowledge that We may discontinue making
+the Font available to You at any time in Our sole discretion.
+
+6. No Damages
+IN NO EVENT SHALL WE HAVE ANY LIABILITY HEREUNDER TO YOU FOR
+ANY DAMAGES WHATSOEVER, INCLUDING BUT NOT LIMITED TO DIRECT, INDIRECT,
+SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR DAMAGES BASED ON
+LOST PROFITS, DATA OR USE, HOWEVER CAUSED AND, WHETHER IN CONTRACT, TORT OR
+UNDER ANY OTHER THEORY OF LIABILITY, WHETHER OR NOT YOU HAVE BEEN ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGES.
+
+7. General Provisions
+You may not assign any of Your rights or obligations
+hereunder, whether by operation of law or otherwise, without Our prior written
+consent.  This Agreement shall be governed exclusively by the internal laws of
+the State of California, without regard to its conflicts of laws rules.  Each
+party hereby consents to the exclusive jurisdiction of the state and federal
+courts located in San Francisco County, California to adjudicate any dispute
+arising out of or relating to this Agreement.  This Agreement constitutes the
+entire agreement between the parties, and supersedes all prior and
+contemporaneous agreements, proposals or representations, written or oral,
+concerning its subject matter.  No modification, amendment, or waiver of any
+provision of this Agreement shall be effective unless in writing and either
+signed or accepted electronically by the party against whom the modification,
+amendment or waiver is to be asserted.
+
+==============================================================================
+Origin not confirmed
+
+These files look like third-party material, but the published package, version, or license text could not be determined. No license text is copied for them.
+
+- normalize.css, stated in addon/styles/slds/slds.css as "normalize.css v3.0.2 | MIT License | git.io/normalize". npm pack normalize.css@3.0.2 contains package.json, README.md, and normalize.css only. There is no LICENSE file in that published package, so the license text is not copied here.
+- addon/slds-spinner.css. The selectors are Salesforce Lightning Design System spinner classes, but no published @salesforce-ux/design-system CSS file matches this copy (the closest overlap, 2.8.3, still differs in prefixes and numeric formatting). Version not confirmed.
+- addon/flags.css and addon/images/flags.png. flags.css says it was generated with CSS Flag Sprite generator (https://www.flag-sprites.com/). No published npm package with a LICENSE file was identified.
+- addon/images/lightning_blue_background.png and addon/images/lightning_red_background.png. They were not found by hash in the @salesforce-ux/design-system packages checked (2.5.2 through 2.21.1).
+- addon/images/copy.svg. The file says "A solid styled icon from Orion Icon Library." No published npm package and LICENSE file were identified.
+- addon/images/save.svg. No copyright header and no matching published package were found.
+- A comment inside addon/react-dom.js says "@license Modernizr 3.0.0pre (Custom Build) | MIT" on a small helper. That is a snippet inside the ReactDOM bundle, not a separate file, and no matching published Modernizr package was packed.

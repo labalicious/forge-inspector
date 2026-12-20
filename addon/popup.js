@@ -680,7 +680,7 @@ class App extends React.PureComponent {
     } else {
       bannerMessage = this.getBannerInvalidToken(sessionError);
     }
-    let withCustomerKey = localStorage.getItem(sfHost + "_clientId") !== null;
+    let withCustomerKey = !!localStorage.getItem(sfHost + "_clientId");
     return (
       h("div", {},
         h("div", {className: "slds-page-header slds-theme_shade popup-header"},
@@ -922,7 +922,7 @@ class App extends React.PureComponent {
             h("a",
               {
                 ref: "bugBtn",
-                href: "https://github.com/labalicious/forge-inspector/issues",
+                href: "https://theforgelabs.ai/contact",
                 title: "Report a bug",
                 onMouseEnter: () => { this.setButtonTooltip("Report issue or feature request"); },
                 onMouseLeave: () => { this.setButtonTooltip(""); },

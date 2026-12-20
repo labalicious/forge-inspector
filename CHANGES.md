@@ -8,6 +8,9 @@
 - Install: no welcome page is opened
 - OAuth: the extension no longer uses upstream connected-app client ids; OAuth starts only when a client id is stored for the org (External Client App setup in options is unchanged); the browser session path is unchanged
 - Firefox: the manifest uses `browser_specific_settings` instead of `applications`
+- Popup: Report a bug opens https://theforgelabs.ai/contact; an empty saved Consumer Key is treated as no key
+- README and docs: remaining upstream documentation, roadmap, and issue links are removed; bug reports go to https://theforgelabs.ai/contact
+- Release zips include LICENSE and THIRD-PARTY-NOTICES.txt
 
 ## Version 1.44
 
