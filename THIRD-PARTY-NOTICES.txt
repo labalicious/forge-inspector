@@ -1098,14 +1098,77 @@ signed or accepted electronically by the party against whom the modification,
 amendment or waiver is to be asserted.
 
 ==============================================================================
+object-assign 4.1.0
+Source: https://www.npmjs.com/package/object-assign/v/4.1.0
+Files: inlined in addon/react.js (module 30, the Object.assign ponyfill), and in the shipped addon/react.min.js and addon/react-dom.min.js
+Match: React 15.4.0 depends on object-assign ^4.1.0. npm pack object-assign@4.1.0.
+
+LICENSE (object-assign@4.1.0):
+The MIT License (MIT)
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==============================================================================
+normalize.css 3.0.2
+Source: https://github.com/necolas/normalize.css/tree/3.0.2
+Files: inside addon/styles/slds/slds.css (banner "normalize.css v3.0.2 | MIT License | git.io/normalize")
+Match: version from the banner. The npm package has no license file, so the text is taken from LICENSE.md at the project's own 3.0.2 tag.
+
+LICENSE.md (necolas/normalize.css, tag 3.0.2):
+Copyright (c) Nicolas Gallagher and Jonathan Neal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+Modernizr 3.0.0pre (Custom Build)
+Source: https://www.npmjs.com/package/modernizr/v/3.0.0
+Files: a small helper inside addon/react-dom.js (banner "@license Modernizr 3.0.0pre (Custom Build) | MIT")
+Match: the published modernizr packages 3.0.0, 3.1.0 and 3.3.1 all ship this one-line LICENSE file, and it is the whole license notice the project publishes. It is kept in the bundle and copied here.
+
+LICENSE (modernizr@3.0.0):
+/*! Modernizr 3.0.0pre (Custom Build) | MIT  */
+
+==============================================================================
 Origin not confirmed
 
 These files look like third-party material, but the published package, version, or license text could not be determined. No license text is copied for them.
 
-- normalize.css, stated in addon/styles/slds/slds.css as "normalize.css v3.0.2 | MIT License | git.io/normalize". npm pack normalize.css@3.0.2 contains package.json, README.md, and normalize.css only. There is no LICENSE file in that published package, so the license text is not copied here.
 - addon/slds-spinner.css. The selectors are Salesforce Lightning Design System spinner classes, but no published @salesforce-ux/design-system CSS file matches this copy (the closest overlap, 2.8.3, still differs in prefixes and numeric formatting). Version not confirmed.
 - addon/flags.css and addon/images/flags.png. flags.css says it was generated with CSS Flag Sprite generator (https://www.flag-sprites.com/). No published npm package with a LICENSE file was identified.
 - addon/images/lightning_blue_background.png and addon/images/lightning_red_background.png. They were not found by hash in the @salesforce-ux/design-system packages checked (2.5.2 through 2.21.1).
 - addon/images/copy.svg. The file says "A solid styled icon from Orion Icon Library." No published npm package and LICENSE file were identified.
 - addon/images/save.svg. No copyright header and no matching published package were found.
-- A comment inside addon/react-dom.js says "@license Modernizr 3.0.0pre (Custom Build) | MIT" on a small helper. That is a snippet inside the ReactDOM bundle, not a separate file, and no matching published Modernizr package was packed.
