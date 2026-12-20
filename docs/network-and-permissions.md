@@ -51,7 +51,7 @@ The background page calls only these three exact URLs (`addon/ai-endpoints.js:5`
 - `https://api.mistral.ai/v1/chat/completions`
 - `https://api.anthropic.com/v1/messages`
 
-Any other `endpoint` on a `callAIAPI` message is refused before `fetch`, and the page receives `{success: false, error: "AI endpoint is not allowed"}`. Firefox loads `addon/ai-endpoints.js` before `addon/background.js` (`addon/manifest-firefox.json:87`). Chrome loads `addon/background.js` as a module service worker (`addon/manifest-chrome.json:120`), and that file imports `./ai-endpoints.js` (`addon/background.js:8`).
+Any other `endpoint` on a `callAIAPI` message is refused before `fetch`, and the page receives `{success: false, error: "AI endpoint is not allowed"}`. Firefox loads `addon/ai-endpoints.js` before `addon/background.js` (`addon/manifest-firefox.json:87`). Chrome runs `addon/background.js` as a classic service worker (`addon/manifest-chrome.json:120`), and that file loads `ai-endpoints.js` with `importScripts` (`addon/background.js:8-9`). A service worker may not use `import()`, so the manifest does not declare `"type": "module"`.
 
 ## Links only (not called)
 

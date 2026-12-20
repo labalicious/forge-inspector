@@ -1,12 +1,13 @@
 "use strict";
 let sfHost = "";
 
-// Firefox lists ai-endpoints.js before this file, which sets self.isAllowedAIEndpoint.
-// Chrome loads this file as a module service worker, so the allow-list is imported here.
-// Use self.isAllowedAIEndpoint: a module does not see a bare global assigned on self.
-let aiEndpointsReady = typeof self.isAllowedAIEndpoint == "function"
-  ? Promise.resolve()
-  : import("./ai-endpoints.js");
+// The AI endpoint allow-list (ai-endpoints.js) sets self.isAllowedAIEndpoint.
+// Firefox lists ai-endpoints.js before this file in background.scripts.
+// Chrome runs this file as a classic service worker and loads it here; a service
+// worker may not use import(), so the manifest does not declare "type": "module".
+if (typeof self.isAllowedAIEndpoint != "function" && typeof importScripts == "function") {
+  importScripts("ai-endpoints.js"); // eslint-disable-line no-undef
+}
 
 // Resolves the API host of the org a page belongs to, or null when the page has no Salesforce session (e.g. Trailhead).
 // When on a *.visual.force.com page, the session in the cookie does not have API access,
@@ -97,8 +98,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   } else if (request.message == "callAIAPI") {
     // Faire les appels API IA depuis le background script pour éviter les problèmes CORS
     const {endpoint, body, headers} = request;
-    aiEndpointsReady.then(() => {
-      if (!self.isAllowedAIEndpoint(endpoint)) {
+    Promise.resolve().then(() => {
+      if (typeof self.isAllowedAIEndpoint != "function" || !self.isAllowedAIEndpoint(endpoint)) {
         sendResponse({success: false, error: "AI endpoint is not allowed"});
         return;
       }

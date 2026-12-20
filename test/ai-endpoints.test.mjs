@@ -1,5 +1,6 @@
 import {createRequire} from "node:module";
 import {readFileSync} from "node:fs";
+import vm from "node:vm";
 import {describe, it} from "node:test";
 import assert from "node:assert/strict";
 
@@ -43,9 +44,65 @@ describe("allow-list matches the AI assistant", () => {
   });
   it("background.js refuses a disallowed endpoint before fetch", () => {
     let src = readFileSync(new URL("../addon/background.js", import.meta.url), "utf8");
-    let refuseAt = src.indexOf("if (!self.isAllowedAIEndpoint(endpoint))");
+    let refuseAt = src.indexOf("!self.isAllowedAIEndpoint(endpoint)");
     let fetchAt = src.indexOf("fetch(endpoint,");
     assert.ok(refuseAt >= 0);
     assert.ok(fetchAt > refuseAt);
   });
 });
+
+// Runs the real background.js in a sandbox the way each browser loads it.
+function loadBackground({chromeWorker}) {
+  let dir = new URL("../addon/", import.meta.url);
+  let read = name => readFileSync(new URL(name, dir), "utf8");
+  let listeners = [];
+  let fetched = [];
+  let imported = [];
+  let ctx = {
+    console,
+    chrome: {
+      runtime: {onMessage: {addListener: fn => listeners.push(fn)}},
+      commands: {onCommand: {addListener() {}}},
+      tabs: {query() {}, reload() {}},
+    },
+    fetch: url => {
+      fetched.push(url);
+      return Promise.resolve({ok: true, json: () => Promise.resolve({ok: 1})});
+    },
+  };
+  ctx.self = ctx;
+  vm.createContext(ctx);
+  if (chromeWorker) {
+    // Chrome: a classic service worker; background.js calls importScripts itself.
+    ctx.importScripts = name => { imported.push(name); vm.runInContext(read(name), ctx); };
+  } else {
+    // Firefox: manifest-firefox.json lists ai-endpoints.js before background.js.
+    vm.runInContext(read("ai-endpoints.js"), ctx);
+  }
+  vm.runInContext(read("background.js"), ctx);
+  let send = endpoint => new Promise(resolve => {
+    let keepOpen = listeners[0]({message: "callAIAPI", endpoint, body: {}, headers: {}}, {}, r => resolve(JSON.parse(JSON.stringify(r))));
+    assert.equal(keepOpen, true);
+  });
+  return {send, fetched, imported};
+}
+
+for (let chromeWorker of [true, false]) {
+  describe(`background.js callAIAPI (${chromeWorker ? "Chrome service worker" : "Firefox background scripts"})`, () => {
+    it("refuses an endpoint outside the allow-list without fetching", async () => {
+      let bg = loadBackground({chromeWorker});
+      for (let bad of ["https://api.openai.com.evil.example/v1/chat/completions", "https://evil.example/", ""]) {
+        assert.deepEqual(await bg.send(bad), {success: false, error: "AI endpoint is not allowed"});
+      }
+      assert.equal(bg.fetched.length, 0);
+    });
+    it("calls each allowed endpoint", async () => {
+      let bg = loadBackground({chromeWorker});
+      for (let good of ["https://api.openai.com/v1/chat/completions", "https://api.mistral.ai/v1/chat/completions", "https://api.anthropic.com/v1/messages"]) {
+        assert.equal((await bg.send(good)).success, true);
+      }
+      assert.equal(bg.fetched.length, 3);
+      assert.deepEqual([...bg.imported], chromeWorker ? ["ai-endpoints.js"] : []);
+    });
+  });
+}
