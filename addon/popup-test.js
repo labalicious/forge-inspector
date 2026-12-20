@@ -1,7 +1,29 @@
 export async function popupTest(test) {
   console.log("TEST popup");
-  let {assertEquals, loadPage} = test;
-  let {getRecordId} = await loadPage("test-page.html");
+  let {assertEquals, loadPage, sfHost} = test;
+  let {getRecordId, shouldShowExternalClientAppWizard} = await loadPage("test-page.html");
+  let clientIdKey = sfHost + "_clientId";
+  let savedClientId = localStorage.getItem(clientIdKey);
+  let savedBanner = localStorage.getItem("showExternalClientAppBanner");
+  localStorage.removeItem(clientIdKey);
+  localStorage.removeItem("showExternalClientAppBanner");
+  assertEquals(true, shouldShowExternalClientAppWizard(sfHost)); // empty client id: wizard on first render
+  localStorage.setItem(clientIdKey, "");
+  assertEquals(true, shouldShowExternalClientAppWizard(sfHost)); // empty string is no key
+  localStorage.setItem(clientIdKey, "saved-client-id");
+  assertEquals(false, shouldShowExternalClientAppWizard(sfHost));
+  localStorage.setItem("showExternalClientAppBanner", "true");
+  assertEquals(true, shouldShowExternalClientAppWizard(sfHost));
+  if (savedClientId == null) {
+    localStorage.removeItem(clientIdKey);
+  } else {
+    localStorage.setItem(clientIdKey, savedClientId);
+  }
+  if (savedBanner == null) {
+    localStorage.removeItem("showExternalClientAppBanner");
+  } else {
+    localStorage.setItem("showExternalClientAppBanner", savedBanner);
+  }
   // Classic & Console
   assertEquals("001i0000007BlV0", getRecordId(new URL("https://na1.salesforce.com/001i0000007BlV0"))); // classic record detail page
   assertEquals("001i0000007BlV0", getRecordId(new URL("https://cs81.salesforce.com/001i0000007BlV0"))); // in sandbox

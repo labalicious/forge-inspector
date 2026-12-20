@@ -183,7 +183,9 @@ class App extends React.PureComponent {
       apexCodeHref: "apex-code.html?" + hostArg,
       dependencyHref: "dependency.html?" + hostArg,
       latestNotesViewed: localStorage.getItem("latestReleaseNotesVersionViewed") === this.props.addonVersion,
-      buttonTooltip: ""
+      buttonTooltip: "",
+      //first render must already know whether the External Client App wizard is showing
+      showExternalClientAppBanner: shouldShowExternalClientAppWizard(sfHost)
     };
     this.onContextUrlMessage = this.onContextUrlMessage.bind(this);
     this.onShortcutKey = this.onShortcutKey.bind(this);
@@ -546,6 +548,7 @@ class App extends React.PureComponent {
   handleSecureWithConnectedApp(e) {
     e.preventDefault();
     localStorage.setItem("showExternalClientAppBanner", "true");
+    this.setState({showExternalClientAppBanner: true});
   }
   getBannerInvalidToken(sessionError) {
     let {sfHost} = this.props;
@@ -659,6 +662,7 @@ class App extends React.PureComponent {
     parent.postMessage({showInvalidTokenBanner: false}, "*");
 
     localStorage.removeItem("showExternalClientAppBanner");
+    this.setState({showExternalClientAppBanner: false});
   }
   render() {
     let {
@@ -668,13 +672,12 @@ class App extends React.PureComponent {
       inInspector,
       addonVersion
     } = this.props;
-    let {isInSetup, contextUrl, apiVersionInput, exportHref, importHref, apexRunnerHref, streamingHref, limitsHref, apexCodeHref, dependencyHref, isFieldsPresent, latestNotesViewed, buttonTooltip} = this.state;
+    let {isInSetup, contextUrl, apiVersionInput, exportHref, importHref, apexRunnerHref, streamingHref, limitsHref, apexCodeHref, dependencyHref, isFieldsPresent, latestNotesViewed, buttonTooltip, showExternalClientAppBanner} = this.state;
     let hostArg = new URLSearchParams();
     hostArg.set("host", sfHost);
     let linkInNewTab = JSON.parse(localStorage.getItem("openLinksInNewTab"));
     let linkTarget = inDevConsole || linkInNewTab ? "_blank" : "_top";
     let bannerMessage;
-    let showExternalClientAppBanner = localStorage.getItem("showExternalClientAppBanner") === "true";
     if (showExternalClientAppBanner) {
       bannerMessage = this.getBannerSecureApp(contextUrl);
     } else {
@@ -690,16 +693,7 @@ class App extends React.PureComponent {
                 h("div", {className: "slds-media__figure popup-media__figure"},
                   h("span", {className: "popup-icon_container", title: "Close Forge Inspector"},
                     h("svg", {className: "slds-icon popup-header__icon", viewBox: "0 0 24 24", onClick: closePopup},
-                      h("path", {
-                        d: `
-                        M11 9c-.5 0-1-.5-1-1s.5-1 1-1 1 .5 1 1-.5 1-1 1z
-                        m1 5.8c0 .2-.1.3-.3.3h-1.4c-.2 0-.3-.1-.3-.3v-4.6c0-.2.1-.3.3-.3h1.4c.2.0.3.1.3.3z
-                        M11 3.8c-4 0-7.2 3.2-7.2 7.2s3.2 7.2 7.2 7.2s7.2-3.2 7.2-7.2s-3.2-7.2-7.2-7.2z
-                        m0 12.5c-2.9 0-5.3-2.4-5.3-5.3s2.4-5.3 5.3-5.3s5.3 2.4 5.3 5.3-2.4 5.3-5.3 5.3z
-                        M 17.6 15.9c-.2-.2-.3-.2-.5 0l-1.4 1.4c-.2.2-.2.3 0 .5l4 4c.2.2.3.2.5 0l1.4-1.4c.2-.2.2-.3 0-.5z
-                        `,
-                        fill: "#061c3f"
-                      })
+                      h("use", {xlinkHref: "symbols.svg#search", style: {fill: "#061c3f"}})
                     )
                   )
                 ),
@@ -3442,4 +3436,14 @@ function getLinkTarget(e) {
   }
 }
 
+function hasSavedClientId(sfHost) {
+  return !!localStorage.getItem(sfHost + "_clientId");
+}
+
+function shouldShowExternalClientAppWizard(sfHost) {
+  //empty saved client id: show the setup wizard on the first render, not after a later redraw
+  return !hasSavedClientId(sfHost) || localStorage.getItem("showExternalClientAppBanner") === "true";
+}
+
 window.getRecordId = getRecordId; // for unit tests
+window.shouldShowExternalClientAppWizard = shouldShowExternalClientAppWizard; // for unit tests

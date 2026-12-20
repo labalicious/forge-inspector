@@ -436,8 +436,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ==============================================================================
 Salesforce Lightning Design System icons 2.21.1
 Source: https://www.npmjs.com/package/@salesforce-ux/design-system/v/2.21.1
-Files: addon/images/*.svg utility icons whose path data matches package/assets/icons (settings.svg is a byte match of utility/settings.svg; other icons match by path data, some recolored)
-Match: Path data was compared with the utility icons in @salesforce-ux/design-system@2.21.1. The package license for icons is License-for-icons.txt (Creative Commons Attribution-NoDerivatives 4.0). The same file is in 2.5.2 and 2.14.3. npm pack @salesforce-ux/design-system@2.21.1.
+Files: addon/images/settings.svg (byte match of utility/settings.svg). Other unmodified utility SVG files under addon/images/ are byte matches of @salesforce-ux/design-system@2.14.3, listed in the Icon inventory.
+Match: Path data and file bytes were compared with the utility icons in @salesforce-ux/design-system@2.21.1 and @2.14.3. The package license for icons is License-for-icons.txt (Creative Commons Attribution-NoDerivatives 4.0). The same file is in 2.5.2 and 2.14.3. npm pack @salesforce-ux/design-system@2.21.1.
 
 License-for-icons.txt (@salesforce-ux/design-system@2.21.1):
 Creative Commons Attribution-NoDerivatives 4.0 International Public License
@@ -712,7 +712,7 @@ d. Nothing in this Public License constitutes or may be interpreted as
 Salesforce Lightning Design System utility sprite 2.5.2
 Source: https://www.npmjs.com/package/@salesforce-ux/design-system/v/2.5.2
 Files: addon/symbols.svg
-Match: 238 of 241 path strings match package/assets/icons/utility-sprite/svg/symbols.svg in @salesforce-ux/design-system@2.5.2 (the highest path overlap among 2.0.3 through 2.14.3). Later sprites use different path geometry. Icon license text is the same License-for-icons.txt as 2.21.1. npm pack @salesforce-ux/design-system@2.5.2.
+Match: 237 of 239 path strings match package/assets/icons/utility-sprite/svg/symbols.svg in @salesforce-ux/design-system@2.5.2 (the highest path overlap among 2.0.3 through 2.14.3). The search symbol path was restored to the 2.5.2 path. Later sprites use different path geometry. heart and bug are path matches of @salesforce-ux/design-system@2.30.7 utility-sprite symbols.svg (viewBox 0 0 520 520). Icon license text is the same License-for-icons.txt as 2.21.1. npm pack @salesforce-ux/design-system@2.5.2 and @2.30.7.
 
 License-for-icons.txt (@salesforce-ux/design-system@2.5.2):
 Creative Commons Attribution-NoDerivatives 4.0 International Public License
@@ -984,120 +984,6 @@ d. Nothing in this Public License constitutes or may be interpreted as
    any jurisdiction or authority.
 
 ==============================================================================
-Salesforce Sans 2.14.3
-Source: https://www.npmjs.com/package/@salesforce-ux/design-system/v/2.14.3
-Files: addon/fonts/SalesforceSans-*.woff2
-Match: SHA-256 of all six vendored woff2 files matches package/assets/fonts/webfonts/ in @salesforce-ux/design-system from 2.5.2 through 2.14.3. 2.15.9 and later do not ship these files. 2.14.3 is the latest published version whose font bytes match. License-for-font.txt is identical from 2.5.2 through 2.14.3. npm pack @salesforce-ux/design-system@2.14.3.
-
-License-for-font.txt (@salesforce-ux/design-system@2.14.3):
-FONT LICENSE AGREEMENT
-
-THIS FONT LICENSE AGREEMENT (“AGREEMENT”) IS A LEGAL AGREEMENT BETWEEN YOU AND
-SALESFORCE.COM, INC. (“WE”, “US”, “OUR”, AND “SALESFORCE”) THAT GOVERNS YOUR
-ACQUISITION AND USE OF THE SALESFORCE SANS FONT (E.G., TYPEFACE, TYPOGRAPHIC
-CHARACTERS, ALPHANUMERICS, SYMBOLS, DESIGNS, AND ORNAMENTS) AND THE RELATED
-FONT FILES (E.G., TRUETYPE (TTF), WEB OPEN FONT FORMAT (WOFF,WOFF2), EMBEDDED
-OPENTYPE (EOT), AND SCALABLE VECTOR GRAPHICS (SVG) FILES) (COLLECTIVELY, THE
-“FONT”). BY DOWNLOADING OR USING THE FONT, YOU AGREE TO THE TERMS OF THIS
-AGREEMENT.  IF YOU ARE DOWNLOADING OR USING THE FONT ON BEHALF OF A COMPANY OR
-OTHER LEGAL ENTITY, YOU REPRESENT THAT YOU HAVE THE AUTHORITY TO BIND SUCH
-ENTITY AND ITS AFFILIATES TO THIS AGREEMENT, IN WHICH CASE THE TERMS “YOU” OR
-“YOUR” WILL REFER TO SUCH ENTITY AND ITS AFFILIATES.  IF YOU DO NOT HAVE SUCH
-AUTHORITY, OR IF YOU DO NOT AGREE WITH THE TERMS OF THIS AGREEMENT, YOU MUST
-NOT DOWNLOAD OR USE THE FONT. This Agreement was last updated on August 21,
-2015.  It is effective between You and Us as of the date You accept this
-Agreement by downloading or using the Font.
-
-1. License Grant
-Subject to the terms of this Agreement and any other
-applicable Salesforce terms, conditions, and acceptable use policies (AUPs),
-We hereby grant to You a revocable, non-transferable, non-exclusive, and non-
-sublicenseable limited license to, without modification, reproduce and use the
-Font solely to create applications with the Salesforce Lightning Design System
-that run in Salesforce or on a Salesforce platform (e.g., Lightning, Heroku,
-Visualforce) (“Applications”).
-
-2. Restrictions
-To the extent your Application contains copyright notices,
-together with all other copyright notices included with each Application, You
-will include the following copyright notice: “The Salesforce Sans Font is used
-under license from salesforce.com, inc.  Copyright 2015 Salesforce.com, Inc.”
-You may not modify, adapt, translate, reverse engineer, decompile,
-disassemble, or create derivative works based on the Font.  You must include
-the Font in an Application in a manner that does not allow a user to access
-the Font outside of the Application.  You will not use the Font on a
-standalone basis and will only use the Font as part of the Salesforce
-Lightning Design System.  You must not take any action which will have the
-direct or indirect effect of causing the Font to become subject to the terms
-of an open source license or any similar terms.  You may refer to the Font as
-“Salesforce Sans”, but You may not use any other Salesforce trademark in
-connection with the Font except as may be expressly agreed to by Salesforce in
-writing or as set forth in other applicable Salesforce terms, conditions, and
-acceptable use policies (AUPs) and in any event You must comply at all times
-with the Salesforce Trademark and Copyright Usage Guidelines located at http:/
-/www2.sfdcstatic.com/assets/pdf/misc/salesforce_Trademark_Usage_Guidelines.pdf
-and any other supplemental guidelines that may apply to you.  You must not
-license, sublicense, sell, resell, rent, lease, transfer, assign, distribute,
-time share, or otherwise commercially exploit the Font nor make the Font
-available to any third party, other than as expressly permitted by this
-Agreement.  To the extent any Font documentation, style guides, or other
-applicable Salesforce terms, conditions, and acceptable use policies (AUPs)
-impose guidelines or restrictions for the use of the Font, You will abide by
-those guidelines and restrictions.
-
-3. Ownership
-Subject to the limited rights expressly granted hereunder, We
-reserve all rights, title, and interest in and to the Font, including all
-related intellectual property rights.  No rights are granted to You hereunder
-other than as expressly set forth herein.  We shall have a royalty-free,
-worldwide, irrevocable, perpetual license to use and incorporate into the Font
-any suggestions, enhancement requests, recommendations, or other feedback
-provided by You.
-
-4. Term and Termination
-This Agreement will take effect when you download or
-use the Font and will terminate upon the earlier of:  (a) Your failure to
-comply with any term of this Agreement or any other applicable Salesforce
-terms, conditions, and acceptable use policies (AUPs); (b) return,
-destruction, or deletion of all copies of the Font in your possession; or, (c)
-60 days after Salesforce provides You with written notice of termination.
-Salesforce’s rights and your obligations will survive the termination of this
-Agreement.  Upon termination of this Agreement by Salesforce, if requested by
-Salesforce, you will destroy or delete all copies of the Font in your
-possession and cease using the Font in all Applications.
-
-5. No Warranty
-THE FONT IS PROVIDED “AS-IS,” EXCLUSIVE OF ANY WARRANTY
-WHATSOEVER.  WE DISCLAIM ALL IMPLIED WARRANTIES, INCLUDING WITHOUT LIMITATION
-ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
-TITLE, AND NON-INFRINGEMENT.  The Font may contain bugs or errors.  Any use of
-the Font is at Your sole risk.  You acknowledge that We may discontinue making
-the Font available to You at any time in Our sole discretion.
-
-6. No Damages
-IN NO EVENT SHALL WE HAVE ANY LIABILITY HEREUNDER TO YOU FOR
-ANY DAMAGES WHATSOEVER, INCLUDING BUT NOT LIMITED TO DIRECT, INDIRECT,
-SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR DAMAGES BASED ON
-LOST PROFITS, DATA OR USE, HOWEVER CAUSED AND, WHETHER IN CONTRACT, TORT OR
-UNDER ANY OTHER THEORY OF LIABILITY, WHETHER OR NOT YOU HAVE BEEN ADVISED OF
-THE POSSIBILITY OF SUCH DAMAGES.
-
-7. General Provisions
-You may not assign any of Your rights or obligations
-hereunder, whether by operation of law or otherwise, without Our prior written
-consent.  This Agreement shall be governed exclusively by the internal laws of
-the State of California, without regard to its conflicts of laws rules.  Each
-party hereby consents to the exclusive jurisdiction of the state and federal
-courts located in San Francisco County, California to adjudicate any dispute
-arising out of or relating to this Agreement.  This Agreement constitutes the
-entire agreement between the parties, and supersedes all prior and
-contemporaneous agreements, proposals or representations, written or oral,
-concerning its subject matter.  No modification, amendment, or waiver of any
-provision of this Agreement shall be effective unless in writing and either
-signed or accepted electronically by the party against whom the modification,
-amendment or waiver is to be asserted.
-
-==============================================================================
 object-assign 4.1.0
 Source: https://www.npmjs.com/package/object-assign/v/4.1.0
 Files: inlined in addon/react.js (module 30, the Object.assign ponyfill), and in the shipped addon/react.min.js and addon/react-dom.min.js
@@ -1169,6 +1055,321 @@ These files look like third-party material, but the published package, version, 
 
 - addon/slds-spinner.css. The selectors are Salesforce Lightning Design System spinner classes, but no published @salesforce-ux/design-system CSS file matches this copy (the closest overlap, 2.8.3, still differs in prefixes and numeric formatting). Version not confirmed.
 - addon/flags.css and addon/images/flags.png. flags.css says it was generated with CSS Flag Sprite generator (https://www.flag-sprites.com/). No published npm package with a LICENSE file was identified.
-- addon/images/lightning_blue_background.png and addon/images/lightning_red_background.png. They were not found by hash in the @salesforce-ux/design-system packages checked (2.5.2 through 2.21.1).
-- addon/images/copy.svg. The file says "A solid styled icon from Orion Icon Library." No published npm package and LICENSE file were identified.
-- addon/images/save.svg. No copyright header and no matching published package were found.
+- addon/images/lightning_blue_background.png and addon/images/lightning_red_background.png. They were not found by hash in the @salesforce-ux/design-system packages checked (2.0.3 through 2.30.7).
+
+==============================================================================
+Lucide static 0.469.0
+Source: https://www.npmjs.com/package/lucide-static/v/0.469.0
+Files: addon/images/copy.svg (unmodified icons/copy.svg), addon/images/save.svg (icons/save.svg with stroke recolored to #706E6B), addon/images/search.svg (icons/search.svg with stroke recolored to #B0ADAB)
+Match: npm pack lucide-static@0.469.0. copy.svg is the published file. save.svg and search.svg keep the Lucide path data; only the stroke color was changed, which the ISC license allows.
+
+LICENSE (lucide-static@0.469.0):
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+==============================================================================
+Icon inventory
+
+Each shipped icon file and sprite symbol, classified after comparing path data with published @salesforce-ux/design-system packages (npm pack). Classes: (A) byte-identical or symbol path-identical to SLDS; (B) SLDS but changed; (C) not SLDS; (D) origin unknown.
+
+File or symbol | Class | Source package and version | Action taken
+--- | --- | --- | ---
+addon/images/advanced_function.svg | A | @salesforce-ux/design-system@2.14.3 utility/advanced_function.svg | keep (byte-identical)
+addon/images/anchor.svg | A | @salesforce-ux/design-system@2.14.3 utility/anchor.svg | keep (byte-identical)
+addon/images/boolean.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/crossfilter.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/call.svg | A | @salesforce-ux/design-system@2.14.3 utility/call.svg | keep (byte-identical)
+addon/images/checkin.svg | A | @salesforce-ux/design-system@2.14.3 utility/checkin.svg | keep (byte-identical)
+addon/images/clock.svg | A | @salesforce-ux/design-system@2.14.3 utility/clock.svg | keep (byte-identical)
+addon/images/copy.svg | C | lucide-static@0.469.0 icons/copy.svg (ISC) | replaced Orion copy; kept Lucide file; CSS mask colors it
+addon/images/currency.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/currency.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/date-time.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/date_time.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/date.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/event.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/down.svg | A | @salesforce-ux/design-system@2.14.3 utility/down.svg | keep (byte-identical)
+addon/images/edit.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/edit.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/email.svg | A | @salesforce-ux/design-system@2.14.3 utility/email.svg | keep (byte-identical)
+addon/images/flags.png | C | CSS Flag Sprite generator (flag-sprites.com); npm LICENSE not found | keep; not SLDS
+addon/images/help.svg | A | @salesforce-ux/design-system@2.14.3 utility/help.svg | keep (byte-identical)
+addon/images/home.svg | A | @salesforce-ux/design-system@2.14.3 utility/home.svg | keep (byte-identical)
+addon/images/light_bulb.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/light_bulb.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/lightning_blue_background.png | D | origin unknown; not in packed SLDS assets by hash | kept: full-page background, not a replaceable glyph
+addon/images/lightning_red_background.png | D | origin unknown; not in packed SLDS assets by hash | kept: full-page background, not a replaceable glyph
+addon/images/link.svg | A | @salesforce-ux/design-system@2.14.3 utility/link.svg | keep (byte-identical)
+addon/images/location.svg | A | @salesforce-ux/design-system@2.14.3 utility/location.svg | keep (byte-identical)
+addon/images/lock.svg | A | @salesforce-ux/design-system@2.14.3 utility/lock.svg | keep (byte-identical)
+addon/images/multi-picklist.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/multi_picklist.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/number.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/topic2.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/percent.svg | A | @salesforce-ux/design-system@2.14.3 utility/percent.svg | keep (byte-identical)
+addon/images/picklist.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/picklist_type.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/question_mark.svg | A | @salesforce-ux/design-system@2.14.3 utility/question_mark.svg | keep (byte-identical)
+addon/images/quotation_marks.svg | A | @salesforce-ux/design-system@2.14.3 utility/quotation_marks.svg | keep (byte-identical)
+addon/images/record_lookup.svg | A | @salesforce-ux/design-system@2.14.3 utility/record_lookup.svg | keep (byte-identical)
+addon/images/relate.svg | A | @salesforce-ux/design-system@2.14.3 utility/relate.svg | keep (byte-identical)
+addon/images/salesforce-inspector-logo.svg | C | Forge Inspector / Salesforce Inspector logo (own) | keep
+addon/images/salesforce1.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/salesforce1.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/save.svg | D | lucide-static@0.469.0 icons/save.svg (ISC) | replaced unknown save icon; Lucide stroke recolored to #706E6B
+addon/images/search.svg | B | was SLDS search, now lucide-static@0.469.0 icons/search.svg (ISC) | SLDS original is white and the file is used as background-image, so replaced with Lucide; stroke recolored to #B0ADAB
+addon/images/settings.svg | A | @salesforce-ux/design-system@2.21.1 utility/settings.svg | keep (byte-identical)
+addon/images/sobject.svg | A | @salesforce-ux/design-system@2.14.3 utility/sobject.svg | keep (byte-identical)
+addon/images/steps.svg | A | @salesforce-ux/design-system@2.14.3 utility/steps.svg | keep (byte-identical)
+addon/images/string.svg | B->A | @salesforce-ux/design-system@2.14.3 utility/text.svg | restored exact SLDS original bytes; color via CSS mask
+addon/images/textarea.svg | A | @salesforce-ux/design-system@2.14.3 utility/textarea.svg | keep (byte-identical)
+addon/images/up.svg | A | @salesforce-ux/design-system@2.14.3 utility/up.svg | keep (byte-identical)
+addon/images/variable.svg | A | @salesforce-ux/design-system@2.14.3 utility/variable.svg | keep (byte-identical)
+addon/icon128.png | C | The Forge Labs flame mark (own, TFL-11043) | keep
+addon/icon16.png | C | The Forge Labs flame mark (own, TFL-11043) | keep
+addon/icon32.png | C | The Forge Labs flame mark (own, TFL-11043) | keep
+addon/icon48.png | C | The Forge Labs flame mark (own, TFL-11043) | keep
+addon/popup.js header close icon (inline path) | B | was merged SLDS info+search paths, fill #061c3f | replaced with symbols.svg#search and CSS/inline fill
+symbols.svg#add | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#add | keep (path-identical)
+symbols.svg#adduser | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#adduser | keep (path-identical)
+symbols.svg#announcement | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#announcement | keep (path-identical)
+symbols.svg#answer | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#answer | keep (path-identical)
+symbols.svg#apex | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#apex | keep (path-identical)
+symbols.svg#approval | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#approval | keep (path-identical)
+symbols.svg#apps | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#apps | keep (path-identical)
+symbols.svg#arrowdown | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#arrowdown | keep (path-identical)
+symbols.svg#arrowup | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#arrowup | keep (path-identical)
+symbols.svg#attach | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#attach | keep (path-identical)
+symbols.svg#back | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#back | keep (path-identical)
+symbols.svg#ban | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#ban | keep (path-identical)
+symbols.svg#bold | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#bold | keep (path-identical)
+symbols.svg#bookmark | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#bookmark | keep (path-identical)
+symbols.svg#breadcrumbs | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#breadcrumbs | keep (path-identical)
+symbols.svg#broadcast | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#broadcast | keep (path-identical)
+symbols.svg#brush | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#brush | keep (path-identical)
+symbols.svg#bucket | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#bucket | keep (path-identical)
+symbols.svg#bug | A | @salesforce-ux/design-system@2.30.7 utility-sprite symbols.svg#bug | restored path to 2.30.7 (zm vs m); now path-identical
+symbols.svg#builder | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#builder | keep (path-identical)
+symbols.svg#call | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#call | keep (path-identical)
+symbols.svg#capslock | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#capslock | keep (path-identical)
+symbols.svg#cases | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#cases | keep (path-identical)
+symbols.svg#center_align_text | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#center_align_text | keep (path-identical)
+symbols.svg#change_owner | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#change_owner | keep (path-identical)
+symbols.svg#change_record_type | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#change_record_type | keep (path-identical)
+symbols.svg#chart | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#chart | keep (path-identical)
+symbols.svg#chat | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#chat | keep (path-identical)
+symbols.svg#check | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#check | keep (path-identical)
+symbols.svg#checkin | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#checkin | keep (path-identical)
+symbols.svg#chevrondown | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#chevrondown | keep (path-identical)
+symbols.svg#chevronleft | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#chevronleft | keep (path-identical)
+symbols.svg#chevronright | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#chevronright | keep (path-identical)
+symbols.svg#chevronup | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#chevronup | keep (path-identical)
+symbols.svg#clear | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#clear | keep (path-identical)
+symbols.svg#clock | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#clock | keep (path-identical)
+symbols.svg#close | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#close | keep (path-identical)
+symbols.svg#comments | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#comments | keep (path-identical)
+symbols.svg#company | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#company | keep (path-identical)
+symbols.svg#connected_apps | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#connected_apps | keep (path-identical)
+symbols.svg#contract | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#contract | keep (path-identical)
+symbols.svg#contract_alt | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#contract_alt | keep (path-identical)
+symbols.svg#copy | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#copy | keep (path-identical)
+symbols.svg#crossfilter | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#crossfilter | keep (path-identical)
+symbols.svg#custom_apps | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#custom_apps | keep (path-identical)
+symbols.svg#cut | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#cut | keep (path-identical)
+symbols.svg#dash | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#dash | keep (path-identical)
+symbols.svg#database | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#database | keep (path-identical)
+symbols.svg#datadotcom | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#datadotcom | keep (path-identical)
+symbols.svg#dayview | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#dayview | keep (path-identical)
+symbols.svg#delete | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#delete | keep (path-identical)
+symbols.svg#deprecate | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#deprecate | keep (path-identical)
+symbols.svg#description | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#description | keep (path-identical)
+symbols.svg#desktop | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#desktop | keep (path-identical)
+symbols.svg#dislike | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#dislike | keep (path-identical)
+symbols.svg#dock_panel | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#dock_panel | keep (path-identical)
+symbols.svg#down | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#down | keep (path-identical)
+symbols.svg#download | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#download | keep (path-identical)
+symbols.svg#edit | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#edit | keep (path-identical)
+symbols.svg#edit_form | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#edit_form | keep (path-identical)
+symbols.svg#email | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#email | keep (path-identical)
+symbols.svg#emoji | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#emoji | keep (path-identical)
+symbols.svg#end_call | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#end_call | keep (path-identical)
+symbols.svg#erect_window | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#erect_window | keep (path-identical)
+symbols.svg#error | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#error | keep (path-identical)
+symbols.svg#event | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#event | keep (path-identical)
+symbols.svg#expand | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#expand | keep (path-identical)
+symbols.svg#expand_alt | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#expand_alt | keep (path-identical)
+symbols.svg#fallback | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#fallback | keep (path-identical)
+symbols.svg#favorite | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#favorite | keep (path-identical)
+symbols.svg#feed | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#feed | keep (path-identical)
+symbols.svg#file | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#file | keep (path-identical)
+symbols.svg#filter | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#filter | keep (path-identical)
+symbols.svg#filterList | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#filterList | keep (path-identical)
+symbols.svg#flow | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#flow | keep (path-identical)
+symbols.svg#forward | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#forward | keep (path-identical)
+symbols.svg#frozen | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#frozen | keep (path-identical)
+symbols.svg#full_width_view | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#full_width_view | keep (path-identical)
+symbols.svg#groups | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#groups | keep (path-identical)
+symbols.svg#heart | A | @salesforce-ux/design-system@2.30.7 utility-sprite symbols.svg#heart | restored path to 2.30.7 (had extra z); now path-identical
+symbols.svg#help | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#help | keep (path-identical)
+symbols.svg#home | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#home | keep (path-identical)
+symbols.svg#identity | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#identity | keep (path-identical)
+symbols.svg#image | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#image | keep (path-identical)
+symbols.svg#inbox | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#inbox | keep (path-identical)
+symbols.svg#info | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#info | keep (path-identical)
+symbols.svg#info_alt | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#info_alt | keep (path-identical)
+symbols.svg#insert_tag_field | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#insert_tag_field | keep (path-identical)
+symbols.svg#insert_template | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#insert_template | keep (path-identical)
+symbols.svg#italic | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#italic | keep (path-identical)
+symbols.svg#jump_to_bottom | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#jump_to_bottom | keep (path-identical)
+symbols.svg#jump_to_top | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#jump_to_top | keep (path-identical)
+symbols.svg#justify_text | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#justify_text | keep (path-identical)
+symbols.svg#kanban | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#kanban | keep (path-identical)
+symbols.svg#keyboard_dismiss | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#keyboard_dismiss | keep (path-identical)
+symbols.svg#knowledge_base | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#knowledge_base | keep (path-identical)
+symbols.svg#layers | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#layers | keep (path-identical)
+symbols.svg#layout | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#layout | keep (path-identical)
+symbols.svg#left | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#left | keep (path-identical)
+symbols.svg#left_align_text | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#left_align_text | keep (path-identical)
+symbols.svg#level_up | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#level_up | keep (path-identical)
+symbols.svg#light_bulb | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#light_bulb | keep (path-identical)
+symbols.svg#like | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#like | keep (path-identical)
+symbols.svg#link | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#link | keep (path-identical)
+symbols.svg#list | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#list | keep (path-identical)
+symbols.svg#location | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#location | keep (path-identical)
+symbols.svg#lock | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#lock | keep (path-identical)
+symbols.svg#log_a_call | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#log_a_call | keep (path-identical)
+symbols.svg#logout | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#logout | keep (path-identical)
+symbols.svg#magicwand | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#magicwand | keep (path-identical)
+symbols.svg#mark_all_as_read | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#mark_all_as_read | keep (path-identical)
+symbols.svg#matrix | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#matrix | keep (path-identical)
+symbols.svg#merge | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#merge | keep (path-identical)
+symbols.svg#metrics | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#metrics | keep (path-identical)
+symbols.svg#minimize_window | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#minimize_window | keep (path-identical)
+symbols.svg#moneybag | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#moneybag | keep (path-identical)
+symbols.svg#monthlyview | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#monthlyview | keep (path-identical)
+symbols.svg#move | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#move | keep (path-identical)
+symbols.svg#muted | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#muted | keep (path-identical)
+symbols.svg#new | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#new | keep (path-identical)
+symbols.svg#new_direct_message | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#new_direct_message | keep (path-identical)
+symbols.svg#new_window | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#new_window | keep (path-identical)
+symbols.svg#news | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#news | keep (path-identical)
+symbols.svg#note | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#note | keep (path-identical)
+symbols.svg#notebook | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#notebook | keep (path-identical)
+symbols.svg#notification | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#notification | keep (path-identical)
+symbols.svg#office365 | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#office365 | keep (path-identical)
+symbols.svg#offline | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#offline | keep (path-identical)
+symbols.svg#offline_cached | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#offline_cached | keep (path-identical)
+symbols.svg#open | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#open | keep (path-identical)
+symbols.svg#open_folder | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#open_folder | keep (path-identical)
+symbols.svg#opened_folder | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#opened_folder | keep (path-identical)
+symbols.svg#overflow | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#overflow | keep (path-identical)
+symbols.svg#package | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#package | keep (path-identical)
+symbols.svg#package_org | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#package_org | keep (path-identical)
+symbols.svg#package_org_beta | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#package_org_beta | keep (path-identical)
+symbols.svg#page | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#page | keep (path-identical)
+symbols.svg#palette | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#palette | keep (path-identical)
+symbols.svg#paste | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#paste | keep (path-identical)
+symbols.svg#people | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#people | keep (path-identical)
+symbols.svg#phone_landscape | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#phone_landscape | keep (path-identical)
+symbols.svg#phone_portrait | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#phone_portrait | keep (path-identical)
+symbols.svg#photo | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#photo | keep (path-identical)
+symbols.svg#picklist | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#picklist | keep (path-identical)
+symbols.svg#power | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#power | keep (path-identical)
+symbols.svg#preview | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#preview | keep (path-identical)
+symbols.svg#priority | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#priority | keep (path-identical)
+symbols.svg#process | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#process | keep (path-identical)
+symbols.svg#push | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#push | keep (path-identical)
+symbols.svg#puzzle | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#puzzle | keep (path-identical)
+symbols.svg#question | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#question | keep (path-identical)
+symbols.svg#questions_and_answers | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#questions_and_answers | keep (path-identical)
+symbols.svg#quotation_marks | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#quotation_marks | keep (path-identical)
+symbols.svg#record | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#record | keep (path-identical)
+symbols.svg#record_create | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#record_create | keep (path-identical)
+symbols.svg#redo | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#redo | keep (path-identical)
+symbols.svg#refresh | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#refresh | keep (path-identical)
+symbols.svg#relate | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#relate | keep (path-identical)
+symbols.svg#remove_formatting | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#remove_formatting | keep (path-identical)
+symbols.svg#remove_link | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#remove_link | keep (path-identical)
+symbols.svg#replace | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#replace | keep (path-identical)
+symbols.svg#reply | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#reply | keep (path-identical)
+symbols.svg#reply_all | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#reply_all | keep (path-identical)
+symbols.svg#reset_password | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#reset_password | keep (path-identical)
+symbols.svg#resource_absence | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#resource_absence | keep (path-identical)
+symbols.svg#resource_capacity | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#resource_capacity | keep (path-identical)
+symbols.svg#resource_territory | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#resource_territory | keep (path-identical)
+symbols.svg#retweet | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#retweet | keep (path-identical)
+symbols.svg#richtextbulletedlist | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#richtextbulletedlist | keep (path-identical)
+symbols.svg#richtextindent | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#richtextindent | keep (path-identical)
+symbols.svg#richtextnumberedlist | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#richtextnumberedlist | keep (path-identical)
+symbols.svg#richtextoutdent | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#richtextoutdent | keep (path-identical)
+symbols.svg#right | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#right | keep (path-identical)
+symbols.svg#right_align_text | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#right_align_text | keep (path-identical)
+symbols.svg#rotate | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#rotate | keep (path-identical)
+symbols.svg#rows | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#rows | keep (path-identical)
+symbols.svg#salesforce1 | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#salesforce1 | keep (path-identical)
+symbols.svg#search | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#search | restored 2.5.2 path (circle shorthand); now path-identical
+symbols.svg#settings | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#settings | keep (path-identical)
+symbols.svg#setup | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#setup | keep (path-identical)
+symbols.svg#setup_assistant_guide | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#setup_assistant_guide | keep (path-identical)
+symbols.svg#share | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#share | keep (path-identical)
+symbols.svg#share_mobile | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#share_mobile | keep (path-identical)
+symbols.svg#share_post | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#share_post | keep (path-identical)
+symbols.svg#shield | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#shield | keep (path-identical)
+symbols.svg#side_list | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#side_list | keep (path-identical)
+symbols.svg#signpost | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#signpost | keep (path-identical)
+symbols.svg#sms | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#sms | keep (path-identical)
+symbols.svg#snippet | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#snippet | keep (path-identical)
+symbols.svg#socialshare | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#socialshare | keep (path-identical)
+symbols.svg#sort | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#sort | keep (path-identical)
+symbols.svg#spinner | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#spinner | keep (path-identical)
+symbols.svg#standard_objects | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#standard_objects | keep (path-identical)
+symbols.svg#stop | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#stop | keep (path-identical)
+symbols.svg#strikethrough | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#strikethrough | keep (path-identical)
+symbols.svg#success | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#success | keep (path-identical)
+symbols.svg#summary | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#summary | keep (path-identical)
+symbols.svg#summarydetail | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#summarydetail | keep (path-identical)
+symbols.svg#switch | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#switch | keep (path-identical)
+symbols.svg#sync | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#sync | keep (path-identical)
+symbols.svg#table | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#table | keep (path-identical)
+symbols.svg#tablet_landscape | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#tablet_landscape | keep (path-identical)
+symbols.svg#tablet_portrait | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#tablet_portrait | keep (path-identical)
+symbols.svg#tabset | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#tabset | keep (path-identical)
+symbols.svg#task | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#task | keep (path-identical)
+symbols.svg#text_background_color | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#text_background_color | keep (path-identical)
+symbols.svg#text_color | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#text_color | keep (path-identical)
+symbols.svg#threedots | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#threedots | keep (path-identical)
+symbols.svg#threedots_vertical | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#threedots_vertical | keep (path-identical)
+symbols.svg#thunder | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#thunder | keep (path-identical)
+symbols.svg#tile_card_list | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#tile_card_list | keep (path-identical)
+symbols.svg#topic | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#topic | keep (path-identical)
+symbols.svg#touch_action | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#touch_action | keep (path-identical)
+symbols.svg#trail | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#trail | keep (path-identical)
+symbols.svg#trending | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#trending | keep (path-identical)
+symbols.svg#turn_off_notifications | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#turn_off_notifications | keep (path-identical)
+symbols.svg#type_tool | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#type_tool | keep (path-identical)
+symbols.svg#undelete | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#undelete | keep (path-identical)
+symbols.svg#undeprecate | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#undeprecate | keep (path-identical)
+symbols.svg#underline | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#underline | keep (path-identical)
+symbols.svg#undo | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#undo | keep (path-identical)
+symbols.svg#unlock | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#unlock | keep (path-identical)
+symbols.svg#unmuted | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#unmuted | keep (path-identical)
+symbols.svg#up | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#up | keep (path-identical)
+symbols.svg#upload | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#upload | keep (path-identical)
+symbols.svg#user | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#user | keep (path-identical)
+symbols.svg#user_role | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#user_role | keep (path-identical)
+symbols.svg#video | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#video | keep (path-identical)
+symbols.svg#volume_high | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#volume_high | keep (path-identical)
+symbols.svg#volume_low | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#volume_low | keep (path-identical)
+symbols.svg#volume_off | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#volume_off | keep (path-identical)
+symbols.svg#warning | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#warning | keep (path-identical)
+symbols.svg#weeklyview | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#weeklyview | keep (path-identical)
+symbols.svg#wifi | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#wifi | keep (path-identical)
+symbols.svg#work_order_type | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#work_order_type | keep (path-identical)
+symbols.svg#world | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#world | keep (path-identical)
+symbols.svg#yubi_key | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#yubi_key | keep (path-identical)
+symbols.svg#zoomin | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#zoomin | keep (path-identical)
+symbols.svg#zoomout | A | @salesforce-ux/design-system@2.5.2 utility-sprite symbols.svg#zoomout | keep (path-identical)
+
